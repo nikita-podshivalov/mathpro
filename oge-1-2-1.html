@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f7fff" />
+  <title>1.2.1. План местности | МатематикаPro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= Переменные ================= */
+    :root {
+      --primary: #4f7fff; --primary-dark: #2d5be3; --primary-light: #eaf0ff;
+      --violet: #7c5cff; --violet-light: #f0ecff; --mint: #00c896; --mint-light: #e0fbf1;
+      --accent: #ff9f43; --accent-light: #fff3e2; --error: #ff5b6e; --error-light: #ffe8eb;
+      --bg: #f7f9fc; --surface: #ffffff; --text: #141a2e; --muted: #5a6678; --border: #e4e9f2;
+      --radius: 16px; --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(20,40,80,0.05); --shadow: 0 8px 28px rgba(20,40,80,0.08); --shadow-lg: 0 20px 50px rgba(20,40,80,0.12);
+      --font-body: "Inter", sans-serif; --font-head: "Unbounded", sans-serif;
+    }
+
+    /* ================= Базовые стили ================= */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.65; font-size: 17px; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 16px; }
+    h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; }
+    h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; }
+    h3 { font-size: 19px; font-weight: 600; }
+    p { margin: 0 0 14px; }
+    a { color: var(--primary); text-decoration: none; transition: color .15s ease; }
+    .container { width: 100%; max-width: 940px; margin: 0 auto; padding: 0 20px; }
+
+    /* ================= Шапка ================= */
+    header.site-header { position: sticky; top: 0; background: rgba(255,255,255,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 940px; margin: 0 auto; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--text); }
+    .logo-mark { width: 38px; height: 38px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border-radius: 11px; display: grid; place-items: center; font-size: 19px; }
+    .logo-pro { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-ghost { color: var(--text); font-weight: 600; font-size: 15px; padding: 11px 18px; border-radius: 10px; transition: 0.2s; }
+    .btn-ghost:hover { background: var(--bg); color: var(--primary-dark); }
+
+    /* ================= Breadcrumbs ================= */
+    .breadcrumbs-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .breadcrumbs { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .breadcrumbs a { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; transition: all .15s ease; }
+    .breadcrumbs a:hover { color: var(--primary); background: var(--primary-light); }
+    .breadcrumbs .sep { color: var(--border); font-weight: 700; }
+    .breadcrumbs .current { color: var(--text); font-weight: 600; padding: 4px 8px; }
+
+    /* ================= Прогресс ================= */
+    .reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--violet)); z-index: 101; width: 0; transition: width .1s linear; }
+    .sticky-modules { position: sticky; top: 66px; background: var(--bg); z-index: 90; padding: 10px 0; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .modules-track { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .modules-track::-webkit-scrollbar { display: none; }
+    .module-pill { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; transition: all 0.3s; }
+    .module-pill.active { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+    .module-pill.done { background: var(--mint-light); color: #00875f; border-color: var(--mint); }
+
+    /* ================= Контент ================= */
+    .lesson-header { padding: 30px 0 20px; }
+    .lesson-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-light); color: var(--primary-dark); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
+    .lesson-header h1 .num { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .lesson-lead { color: var(--muted); font-size: 18px; max-width: 720px; }
+    
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+    .card h2 { display: flex; align-items: center; gap: 12px; }
+    .card h2 .h2-num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; font-family: var(--font-head); font-size: 15px; font-weight: 800; flex-shrink: 0; }
+
+    /* Callout */
+    .callout { margin-top: 24px; padding: 20px 22px; background: var(--accent-light); border: 1px solid #ffe2b8; border-radius: var(--radius); border-left: 4px solid var(--accent); display: flex; gap: 14px; }
+    .callout .callout-icon { font-size: 22px; flex-shrink: 0; }
+    .callout .callout-body { font-size: 15px; line-height: 1.6; }
+    .callout .callout-title { display: block; font-family: var(--font-head); font-weight: 700; font-size: 14px; color: #8a4a00; text-transform: uppercase; margin-bottom: 4px; }
+
+    /* ================= ИНТЕРАКТИВНАЯ КАРТА ================= */
+    .map-wrapper { 
+      background: #fff; border: 2px solid var(--border); border-radius: var(--radius); 
+      padding: 60px 20px 20px; margin: 20px 0; overflow-x: auto; 
+    }
+    
+    .map-grid { 
+      display: grid; grid-template-columns: repeat(10, 40px); grid-template-rows: repeat(10, 40px); gap: 1px; 
+      background: #e0e0e0; border: 2px solid #ccc; margin: 0 auto; width: max-content; position: relative;
+    }
+    
+    .cell { background: #f0f8e8; position: relative; transition: all 0.2s; }
+    .cell::after { content: "2м"; position: absolute; bottom: 2px; right: 2px; font-size: 9px; color: #9cb08e; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+    .map-wrapper.show-grid .cell::after { opacity: 1; }
+    
+    /* Объекты */
+    .obj { 
+      position: relative; border: 2px solid; display: flex; align-items: center; justify-content: center; 
+      font-family: var(--font-head); font-size: 24px; font-weight: 800; color: var(--text); cursor: pointer; 
+      transition: transform 0.2s, box-shadow 0.2s; z-index: 10; 
+    }
+    .obj:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 20; }
+    .obj.active { border-width: 4px; box-shadow: 0 0 0 4px rgba(79,127,255,0.4); z-index: 30; }
+    
+    /* Размещение объектов */
+    .obj-house { grid-area: 1 / 1 / 5 / 4; background: #ffe0b2; border-color: #ff9800; }
+    .obj-bath { grid-area: 1 / 8 / 3 / 11; background: #b3e5fc; border-color: #03a9f4; }
+    .obj-garage { grid-area: 6 / 1 / 8 / 3; background: #d1c4e9; border-color: #673ab7; }
+    .obj-greenhouse { grid-area: 8 / 8 / 11 / 10; background: #c8e6c9; border-color: #4caf50; }
+    .obj-gate { grid-area: 10 / 1 / 11 / 3; background: #f5f5f5; border-color: #888; border-style: dashed; font-size: 14px; font-family: var(--font-body); font-weight: 700; color: #555; }
+    
+    /* Тултипы */
+    .obj-label { 
+      position: absolute; bottom: calc(100% + 12px); left: 50%; transform: translateX(-50%); 
+      background: var(--text); color: #fff; padding: 6px 10px; border-radius: 6px; font-size: 12px; 
+      font-weight: 600; font-family: var(--font-body); white-space: nowrap; pointer-events: none; 
+      opacity: 0; transition: opacity 0.2s, transform 0.2s; z-index: 40; 
+    }
+    .obj-label::after { 
+      content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); 
+      border-width: 5px; border-style: solid; border-color: var(--text) transparent transparent transparent; 
+    }
+    .obj:hover .obj-label, .obj.active .obj-label { opacity: 1; transform: translateX(-50%) translateY(-2px); }
+
+    /* Путь */
+    .path-overlay { position: absolute; background: rgba(255, 159, 67, 0.4); border: 2px dashed var(--accent); z-index: 15; pointer-events: none; display: none; }
+    .path-overlay.show { display: block; }
+
+    /* ================= МОДАЛЬНОЕ ОКНО С КАРТОЙ ================= */
+    .map-modal-overlay {
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(20, 26, 46, 0.7); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.3s ease;
+    }
+    .map-modal-overlay.show { opacity: 1; visibility: visible; }
+    
+    .map-modal-content {
+      background: #fff; border-radius: var(--radius-lg); padding: 30px;
+      position: relative; max-width: 95vw; max-height: 95vh; overflow-y: auto;
+      transform: translateY(20px); transition: transform 0.3s ease;
+      box-shadow: var(--shadow-lg);
+    }
+    .map-modal-overlay.show .map-modal-content { transform: translateY(0); }
+    
+    .map-modal-close {
+      position: absolute; top: 15px; right: 15px;
+      background: var(--bg); border: 2px solid var(--border); border-radius: 50%;
+      width: 40px; height: 40px; font-size: 20px; font-weight: bold; color: var(--muted);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .map-modal-close:hover { background: var(--error-light); color: var(--error); border-color: var(--error); }
+
+    /* ================= СТИЛЬ ОГЭ (5 МОДУЛЬ) ================= */
+    .oge-exam-block {
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 30px;
+      border-radius: 4px;
+      font-family: "Times New Roman", serif;
+      font-size: 16px;
+      color: #000;
+      margin-bottom: 24px;
+    }
+    .oge-exam-block p { margin-bottom: 16px; line-height: 1.4; text-indent: 24px; }
+    .oge-exam-block .oge-map-img {
+      display: block;
+      margin: 20px auto;
+      max-width: 100%;
+      border: 1px solid #ddd;
+    }
+
+    /* Таблица ОГЭ */
+    .oge-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-family: "Times New Roman", serif;
+      font-size: 15px;
+      text-align: center;
+    }
+    .oge-table th, .oge-table td {
+      border: 1px solid #000;
+      padding: 8px;
+    }
+    .oge-table th {
+      background: #f0f0f0;
+      font-weight: bold;
+    }
+
+    /* ================= Практика ================= */
+    .practice-box { background: linear-gradient(160deg, #f4f7ff 0%, #ffffff 100%); border: 2px solid var(--primary-light); border-radius: var(--radius-lg); padding: 28px; margin-top: 32px; }
+    .practice-box h3 { color: var(--primary-dark); font-size: 18px; display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+    
+    /* Кнопка вызова карты */
+    .btn-open-map {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--primary-light); color: var(--primary-dark);
+      border: 2px dashed var(--primary); padding: 10px 20px; border-radius: 10px;
+      font-weight: 700; font-size: 15px; cursor: pointer; margin-bottom: 20px; transition: all 0.2s;
+    }
+    .btn-open-map:hover { background: var(--primary); color: #fff; border-style: solid; }
+
+    .question { background: var(--surface); padding: 20px; border-radius: var(--radius); margin-bottom: 16px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+    .question > p { font-weight: 600; margin-bottom: 12px; font-size: 16px; }
+    .input-answer { width: 100%; max-width: 300px; padding: 12px 16px; border-radius: 10px; border: 2px solid var(--border); font-size: 16px; font-family: inherit; transition: all 0.2s; }
+    .input-answer:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+    
+    .quiz-feedback { margin-top: 10px; font-weight: 600; font-size: 14px; display: none; padding: 8px 12px; border-radius: 8px; }
+    .quiz-feedback.show { display: block; }
+    .feedback-success { color: #00875f; background: var(--mint-light); }
+    .feedback-error { color: #c92a2a; background: var(--error-light); }
+
+    .btn-check { background: var(--primary); color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; width: 100%; margin-top: 12px; }
+    .btn-check:hover { background: var(--primary-dark); }
+    .btn-check:disabled { background: var(--mint); cursor: default; }
+    .btn-action { background: var(--accent); color: var(--text); border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-right: 10px; margin-bottom: 10px; transition: 0.2s; }
+    .btn-action:hover { background: #ffb765; }
+
+    /* ================= Навигация ================= */
+    .lesson-nav { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 64px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .btn { display: inline-flex; justify-content: center; align-items: center; padding: 14px 26px; border-radius: 12px; font-weight: 700; font-size: 16px; transition: all .2s; text-decoration: none; flex: 1; }
+    .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-light); border-color: var(--primary); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border: 2px solid transparent; box-shadow: 0 4px 12px rgba(79,127,255,0.2); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79,127,255,0.3); color: #fff; }
+    #nextBtn:disabled { background: #e4e9f2; color: #a5b1c6; cursor: not-allowed; box-shadow: none; }
+
+    /* ================= Reveal ================= */
+    .reveal { opacity: 0; transform: translateY(20px); transition: all .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Мобильная версия */
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+      .practice-box { padding: 20px; }
+      .oge-exam-block { padding: 16px; font-size: 14px; }
+      .oge-table { font-size: 13px; }
+      .oge-table th, .oge-table td { padding: 4px; }
+      .lesson-nav { flex-direction: column-reverse; }
+      .map-wrapper, .map-modal-content { padding-top: 60px; padding-left: 10px; padding-right: 10px; }
+      .map-grid { grid-template-columns: repeat(10, 30px); grid-template-rows: repeat(10, 30px); }
+    }
+    /* ================= Стиль для логотипа-картинки ================= */
+    .logo-img {
+      height: 38px; /* Высота под размер старого квадратика */
+      width: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 8px; /* Скругление, если нужно */
+    }
+    
+    /* Настройка для темного подвала (чтобы логотип не слился с фоном) */
+    footer .logo-img {
+      height: 42px;
+      background-color: #ffffff; /* Белая подложка */
+      padding: 4px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Логотип" class="logo-img">
+        <span>Математика<span class="logo-pro">Pro</span></span>
+      </a>
+      <a href="dashboard.html" class="btn-ghost">В личный кабинет</a>
+    </div>
+  </header>
+
+  <div class="breadcrumbs-bar">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="dashboard.html">Личный кабинет</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="oge-block-1.html">Блок 1. Числа</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="current" aria-current="page">1.2.1. План местности</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Прогресс по модулям -->
+  <div class="sticky-modules">
+    <div class="container">
+      <div class="modules-track">
+        <div class="module-pill" id="pill-1">1. Читаем карту</div>
+        <div class="module-pill" id="pill-2">2. Расстояния</div>
+        <div class="module-pill" id="pill-3">3. Площадь</div>
+        <div class="module-pill" id="pill-4">4. Задачи ОГЭ</div>
+        <div class="module-pill" id="pill-5">5. Полный формат</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    
+    <div class="lesson-header reveal">
+      <span class="lesson-tag">Блок 1. Числа и вычисления</span>
+      <h1><span class="num">1.2.1.</span> Практические задачи: План местности</h1>
+      <p class="lesson-lead">Задания 1–5 ОГЭ. Учимся читать план участка, находить расстояния по клеточкам и вычислять площади зданий.</p>
+    </div>
+
+    <!-- ================= МОДУЛЬ 1: ЧИТАЕМ КАРТУ ================= -->
+    <article class="card reveal" id="module-1">
+      <h2><span class="h2-num">1</span> Знакомство с планом</h2>
+      <p>На рисунке изображён план дачного участка. Каждая клетка на плане имеет размер <b>2 метра на 2 метра</b>. Объекты на плане пронумерованы, а внизу слева расположены <b>ворота</b> (пунктирная линия).</p>
+      
+      <div class="map-wrapper" id="mapWrapper">
+        <div class="map-grid" id="mapGrid">
+          <!-- Объекты с цифрами -->
+          <div class="obj obj-house" data-id="1">
+            1
+            <div class="obj-label">1. Жилой дом</div>
+          </div>
+          <div class="obj obj-bath" data-id="2">
+            2
+            <div class="obj-label">2. Баня</div>
+          </div>
+          <div class="obj obj-garage" data-id="3">
+            3
+            <div class="obj-label">3. Гараж</div>
+          </div>
+          <div class="obj obj-greenhouse" data-id="4">
+            4
+            <div class="obj-label">4. Теплица</div>
+          </div>
+          <div class="obj obj-gate">
+            Ворота
+            <div class="obj-label">Ворота</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="callout-icon">🖱️</span>
+        <div class="callout-body">
+          <span class="callout-title">Интерактив</span>
+          Наведите курсор на цифры, чтобы увидеть расшифровку. На экзамене цифры на плане нужно сопоставлять с текстом задания.
+        </div>
+      </div>
+
+      <!-- Практика 1 -->
+      <div class="practice-box" id="practice-1">
+        <h3>✍️ Практика №1</h3>
+        <div class="question" data-topic="m1">
+          <p>1. Объект с каким номером на плане — это <b>Гараж</b>?</p>
+          <input type="text" class="input-answer" data-correct="3" placeholder="Введите номер">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m1">
+          <p>2. Сколько всего <b>зданий</b> (дом, баня, гараж, теплица) на участке?</p>
+          <input type="text" class="input-answer" data-correct="4" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(1)">Проверить модуль 1</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 2: РАССТОЯНИЯ ================= -->
+    <article class="card reveal" id="module-2" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">2</span> Как искать расстояния</h2>
+      <p>Чтобы найти расстояние между объектами, нужно посчитать количество клеток по прямой и умножить на масштаб одной клетки (2 метра).</p>
+      
+      <p>Давайте найдем расстояние от <b>Жилого дома (1)</b> до <b>Гаража (3)</b>. 
+      Жилой дом занимает клетки сверху, гараж — ниже.</p>
+      
+      <button class="btn-action" onclick="showPath()">Показать кратчайший путь</button>
+      <button class="btn-action" onclick="toggleGrid()">Показать сетку 2х2м</button>
+      
+      <p style="margin-top: 20px; font-weight: 600;">Посмотрите на карту: между нижней границей дома и верхней границей гаража ровно <b>1 пустая клетка</b>. <br>
+      Расстояние = 1 клетка × 2 метра = <b>2 метра</b>.</p>
+
+      <!-- Практика 2 -->
+      <div class="practice-box" id="practice-2">
+        <h3>✍️ Практика №2</h3>
+        <button class="btn-open-map" onclick="openMapModal()">🗺️ Открыть план участка</button>
+        
+        <div class="question" data-topic="m2">
+          <p>1. Найдите расстояние (в метрах) от ворот до Гаража, если между ними ровно 2 пустые клетки.</p>
+          <input type="text" class="input-answer" data-correct="4" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m2">
+          <p>2. Сколько метров по прямой от Бани до Теплицы? (Посчитайте количество клеток между ними и умножьте на 2).</p>
+          <input type="text" class="input-answer" data-correct="10" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(2)">Проверить модуль 2</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 3: ПЛОЩАДЬ ================= -->
+    <article class="card reveal" id="module-3" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">3</span> Как искать площадь</h2>
+      <p>Площадь объекта ищется в квадратных метрах. Нужно посчитать, сколько <b>клеток</b> занимает объект, и умножить на площадь одной клетки.</p>
+      
+      <div class="callout">
+        <span class="callout-icon">🧮</span>
+        <div class="callout-body">
+          <span class="callout-title">Формула</span>
+          Площадь одной клетки = 2м × 2м = <b>4 м²</b>.<br>
+          Площадь объекта = (Количество клеток) × 4.
+        </div>
+      </div>
+
+      <p>Давайте найдем площадь <b>Жилого дома (1)</b>. Если присмотреться, он занимает прямоугольник: 3 клетки в ширину и 4 клетки в высоту. Значит, он занимает 3 × 4 = <b>12 клеток</b>.</p>
+      <p>Площадь дома = 12 × 4 = <b>48 м²</b>.</p>
+
+      <!-- Практика 3 -->
+      <div class="practice-box" id="practice-3">
+        <h3>✍️ Практика №3</h3>
+        <button class="btn-open-map" onclick="openMapModal()">🗺️ Открыть план участка</button>
+
+        <div class="question" data-topic="m3">
+          <p>1. Найдите площадь Гаража (объект №3), если он занимает 2 клетки в ширину и 2 клетки в высоту. Ответ дайте в м².</p>
+          <input type="text" class="input-answer" data-correct="16" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m3">
+          <p>2. Найдите площадь Бани (объект №2).</p>
+          <input type="text" class="input-answer" data-correct="24" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(3)">Проверить модуль 3</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 4: ЗАДАЧИ ОГЭ ================= -->
+    <article class="card reveal" id="module-4" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">4</span> Комбинированные задачи ОГЭ</h2>
+      <p>Теперь применим все знания. В реальном экзамене к этому плану прилагается текст. Вот некоторые вопросы оттуда:</p>
+
+      <p style="background: #fff; padding: 16px; border: 1px dashed var(--primary); border-radius: 8px; font-style: italic;">
+        Хозяин участка планирует устроить на территории гаража тёплый пол. Плитка для пола продаётся в упаковках по 10 штук. Каждая плитка имеет размеры 0,5 м × 0,5 м.
+      </p>
+
+      <!-- Практика 4 -->
+      <div class="practice-box" id="practice-4">
+        <h3>✍️ Практика №4</h3>
+        <button class="btn-open-map" onclick="openMapModal()">🗺️ Открыть план участка</button>
+        
+        <div class="question" data-topic="m4">
+          <p>1. Сколько упаковок плитки понадобится, чтобы выложить пол в гараже? (Сначала найдите площадь в м², затем сколько плиток нужно, затем переведите в упаковки).</p>
+          <input type="text" class="input-answer" data-correct="7" placeholder="Введите количество упаковок">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="question" data-topic="m4">
+          <p>2. Найдите площадь участка (в м²), если его размеры — 10 на 10 клеток.</p>
+          <input type="text" class="input-answer" data-correct="400" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="question" data-topic="m4">
+          <p>3. Хозяин хочет поставить забор по периметру всего участка (не считая ворот). Сколько метров забора ему понадобится?</p>
+          <input type="text" class="input-answer" data-correct="76" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <button class="btn-check" onclick="checkModule(4)">Проверить модуль 4</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 5: ПОЛНЫЙ ФОРМАТ ОГЭ ================= -->
+    <article class="card reveal" id="module-5" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">5</span> Полный пример задания 1–5 (Формат ОГЭ)</h2>
+      <p>А теперь давайте проверим силы на полноценном блоке заданий, который выглядит точно так же, как на настоящем экзамене. Прочитайте текст и рассмотрите план.</p>
+
+      <!-- Имитация бланка ОГЭ -->
+      <div class="oge-exam-block">
+        <p>На рисунке изображён план сельской местности. Сторона каждой клетки на плане равна 2 м. Участок имеет прямоугольную форму. Выезд и въезд осуществляются через единственные ворота.</p>
+        <p>На плане цифрами обозначены: <br>
+          1 — дом, <br>
+          2 — гараж, <br>
+          3 — теплица, <br>
+          4 — баня.</p>
+        <p>Помимо гаража, жилого дома и бани, на участке имеется теплица, расположенная на территории огорода (огород отмечен цифрой 5). Перед жилым домом имеются яблоневые посадки. Все дорожки внутри участка имеют ширину 1 м и вымощены тротуарной плиткой размером 1 м × 1 м. Между баней и гаражом имеется площадка площадью 64 кв. м, вымощенная такой же плиткой.</p>
+        
+        <!-- SVG Карта, имитирующая ОГЭ -->
+        <svg class="oge-map-img" viewBox="0 0 400 430" width="400" height="430" xmlns="http://www.w3.org/2000/svg">
+          <!-- Фон (сетка) -->
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ddd" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="400" fill="url(#grid)" />
+          
+          <!-- Забор (рамка) -->
+          <rect x="0" y="0" width="400" height="400" fill="none" stroke="#333" stroke-width="4"/>
+
+          <!-- Ворота (разрыв в заборе внизу) -->
+          <line x1="40" y1="400" x2="120" y2="400" stroke="#fff" stroke-width="6"/>
+          <line x1="40" y1="400" x2="120" y2="400" stroke="#333" stroke-width="4" stroke-dasharray="8"/>
+          <text x="80" y="420" font-family="Arial" font-size="14" font-weight="bold" text-anchor="middle" fill="#333">Ворота</text>
+          
+          <!-- Дом (1) -->
+          <rect x="0" y="0" width="120" height="80" fill="#f4f4f4" stroke="#333" stroke-width="2"/>
+          <text x="60" y="45" font-family="Arial" font-size="20" font-weight="bold" text-anchor="middle" fill="#333">1</text>
+          
+          <!-- Гараж (2) -->
+          <rect x="0" y="240" width="80" height="80" fill="#e0e0e0" stroke="#333" stroke-width="2"/>
+          <text x="40" y="285" font-family="Arial" font-size="20" font-weight="bold" text-anchor="middle" fill="#333">2</text>
+
+          <!-- Теплица (3) -->
+          <rect x="280" y="280" width="120" height="80" fill="#dcedc8" stroke="#333" stroke-width="2"/>
+          <text x="340" y="325" font-family="Arial" font-size="20" font-weight="bold" text-anchor="middle" fill="#333">3</text>
+
+          <!-- Баня (4) -->
+          <rect x="280" y="0" width="80" height="80" fill="#bbdefb" stroke="#333" stroke-width="2"/>
+          <text x="320" y="45" font-family="Arial" font-size="20" font-weight="bold" text-anchor="middle" fill="#333">4</text>
+
+          <!-- Огород (5) -->
+          <text x="200" y="360" font-family="Arial" font-size="20" font-weight="bold" text-anchor="middle" fill="#888">5</text>
+
+          <!-- Площадка с плиткой (64 кв.м = 4х4 клетки) -->
+          <rect x="120" y="160" width="160" height="160" fill="#ffe082" opacity="0.5" stroke="#888" stroke-dasharray="4"/>
+          <text x="200" y="245" font-family="Arial" font-size="14" text-anchor="middle" fill="#666">Площадка</text>
+        </svg>
+      </div>
+
+      <!-- Практика 5 -->
+      <div class="practice-box" id="practice-5">
+        <h3>✍️ Практика №5 (Экзаменационный блок)</h3>
+        
+        <div class="question" data-topic="m5">
+          <p>1. Для объектов, указанных в таблице, определите, какими цифрами они обозначены на плане. Заполните таблицу. В ответе запишите последовательность четырёх цифр без пробелов и запятых (например: 1234), если порядок объектов: Дом, Гараж, Теплица, Баня.</p>
+          <input type="text" class="input-answer" data-correct="1234" placeholder="Введите 4 цифры">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="question" data-topic="m5">
+          <p>2. Тротуарная плитка продаётся в упаковках по 4 штуки. Сколько упаковок понадобится, чтобы выложить площадку перед гаражом? (Площадка 64 кв. м, плитка 1х1 м).</p>
+          <input type="text" class="input-answer" data-correct="16" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="question" data-topic="m5">
+          <p>3. Найдите площадь, которую занимает жилой дом. Ответ дайте в квадратных метрах. (Посчитайте клетки: 3 на 2. Каждая клетка 2х2 м).</p>
+          <input type="text" class="input-answer" data-correct="24" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="question" data-topic="m5">
+          <p>4. Найдите расстояние от жилого дома до гаража (расстояние между двумя ближайшими точками по прямой) в метрах. (Дом занимает строки 1-2, гараж — строки 7-8. Между ними 4 пустые клетки по 2 м).</p>
+          <input type="text" class="input-answer" data-correct="8" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="question" data-topic="m5" style="background: #f9f9f9; padding: 20px; border-radius: 8px;">
+          <p>5. Хозяин участка планирует установить в жилом доме систему отопления. Он рассматривает два варианта: электрическое или газовое отопление. Цены на оборудование и стоимость его установки, данные о расходе газа, электроэнергии и их стоимости даны в таблице. Через сколько часов непрерывной работы отопления экономия от использования газа вместо электричества компенсирует разность в стоимости оборудования и установки?</p>
+          
+          <table class="oge-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Электрическое отопление</th>
+                <th>Газовое отопление</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Оборудование, руб.</td>
+                <td>20 000</td>
+                <td>30 000</td>
+              </tr>
+              <tr>
+                <td>Установка (монтаж), руб.</td>
+                <td>12 000</td>
+                <td>18 000</td>
+              </tr>
+              <tr>
+                <td>Средний расход в час</td>
+                <td>4 кВт·ч</td>
+                <td>1 куб. м</td>
+              </tr>
+              <tr>
+                <td>Стоимость (тариф), руб.</td>
+                <td>5 руб. за 1 кВт·ч</td>
+                <td>4 руб. за 1 куб. м</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <input type="text" class="input-answer" data-correct="1000" placeholder="Введите число часов" style="margin-top: 10px;">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <button class="btn-check" onclick="checkModule(5)">Завершить обучение 🎉</button>
+      </div>
+    </article>
+
+    <!-- Навигация -->
+    <div class="lesson-nav">
+      <a href="oge-block-1.html" class="btn btn-outline">← К оглавлению</a>
+      <a href="oge-1-2-2.html" class="btn btn-primary" id="nextBtn" disabled style="opacity: 0.6;">Следующий подраздел →</a>
+    </div>
+
+  </main>
+
+  <!-- ================= МОДАЛЬНОЕ ОКНО КАРТЫ ================= -->
+  <div class="map-modal-overlay" id="mapModal" onclick="closeMapModal(event)">
+    <div class="map-modal-content" onclick="event.stopPropagation()">
+      <button class="map-modal-close" onclick="closeMapModal()">✕</button>
+      <h3 style="margin-bottom: 20px; text-align: center;">План местности</h3>
+      
+      <!-- Копия карты для модалки -->
+      <div class="map-wrapper" id="modalMapWrapper" style="margin: 0; padding-top: 40px;">
+        <div class="map-grid">
+          <div class="obj obj-house" data-id="1">1<div class="obj-label">1. Жилой дом</div></div>
+          <div class="obj obj-bath" data-id="2">2<div class="obj-label">2. Баня</div></div>
+          <div class="obj obj-garage" data-id="3">3<div class="obj-label">3. Гараж</div></div>
+          <div class="obj obj-greenhouse" data-id="4">4<div class="obj-label">4. Теплица</div></div>
+          <div class="obj obj-gate">Ворота<div class="obj-label">Ворота</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Прогресс чтения
+    const progressBar = document.getElementById('readingProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(pct, 100) + '%';
+    });
+
+    // Анимация появления
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    // === ГЕНЕРАЦИЯ СЕТКИ (Для всех карт на странице) ===
+    document.querySelectorAll('.map-grid').forEach(grid => {
+      for (let i = 0; i < 100; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        grid.appendChild(cell);
+      }
+    });
+
+    // === ИНТЕРАКТИВ ===
+    function toggleGrid() {
+      document.getElementById('mapWrapper').classList.toggle('show-grid');
+    }
+
+    function showPath() {
+      let path = document.querySelector('#mapGrid .path-overlay');
+      if (!path) {
+        path = document.createElement('div');
+        path.className = 'path-overlay';
+        document.getElementById('mapGrid').appendChild(path);
+      }
+      
+      path.style.top = '160px'; // 4 * 40px
+      path.style.left = '40px'; // 2-я колонка
+      path.style.width = '40px';
+      path.style.height = '40px'; // 1 клетка
+      
+      path.classList.add('show');
+      setTimeout(() => { path.classList.remove('show'); }, 3000);
+    }
+
+    // === МОДАЛЬНОЕ ОКНО ===
+    function openMapModal() {
+      document.getElementById('mapModal').classList.add('show');
+      document.body.style.overflow = 'hidden'; 
+    }
+
+    function closeMapModal(e) {
+      if (e && e.target !== e.currentTarget && !e.target.classList.contains('map-modal-close')) return;
+      document.getElementById('mapModal').classList.remove('show');
+      document.body.style.overflow = ''; 
+    }
+
+    // === ЛОГИКА МОДУЛЕЙ ===
+    let completedModules = new Set();
+
+    function normalizeInput(str) {
+      let val = str.trim().toLowerCase();
+      val = val.replace(/\s+/g, '');
+      val = val.replace(/,/g, '.');
+      return val;
+    }
+
+    function checkModule(moduleId) {
+      const practiceBox = document.getElementById(`practice-${moduleId}`);
+      const questions = practiceBox.querySelectorAll('.question');
+      let allCorrect = true;
+      let allAnswered = true;
+
+      questions.forEach(qBlock => {
+        const feedback = qBlock.querySelector('.quiz-feedback');
+        const textInput = qBlock.querySelector('.input-answer');
+        
+        feedback.textContent = '';
+        feedback.className = 'quiz-feedback';
+
+        if (textInput) {
+          if (textInput.value.trim() === '') {
+            allAnswered = false;
+            feedback.textContent = 'Введите ответ.';
+            feedback.classList.add('show', 'feedback-error');
+            return;
+          }
+          
+          const userVal = normalizeInput(textInput.value);
+          const correctVal = normalizeInput(textInput.dataset.correct);
+          
+          if (userVal === correctVal) {
+            textInput.style.borderColor = 'var(--mint)';
+            textInput.style.background = 'var(--mint-light)';
+            feedback.textContent = 'Верно!';
+            feedback.classList.add('show', 'feedback-success');
+          } else {
+            textInput.style.borderColor = 'var(--error)';
+            textInput.style.background = 'var(--error-light)';
+            feedback.textContent = `Ошибка. Правильный ответ: ${textInput.dataset.correct}`;
+            feedback.classList.add('show', 'feedback-error');
+            allCorrect = false;
+          }
+        }
+      });
+
+      if (!allAnswered) return;
+
+      if (allCorrect) {
+        completedModules.add(moduleId);
+        
+        const btn = practiceBox.querySelector('.btn-check');
+        btn.textContent = 'Модуль пройден ✓';
+        btn.disabled = true;
+        btn.style.background = 'var(--mint)';
+
+        document.getElementById(`pill-${moduleId}`).classList.add('done');
+        document.getElementById(`pill-${moduleId}`).classList.remove('active');
+
+        const nextModule = document.getElementById(`module-${moduleId + 1}`);
+        if (nextModule) {
+          nextModule.style.opacity = '1';
+          nextModule.style.pointerEvents = 'auto';
+          document.getElementById(`pill-${moduleId + 1}`).classList.add('active');
+          
+          setTimeout(() => {
+            nextModule.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 300);
+        }
+
+        // Если пройдены все 5 модулей
+        if (completedModules.size === 5) {
+          const nextBtn = document.getElementById('nextBtn');
+          nextBtn.removeAttribute('disabled');
+          nextBtn.style.opacity = '1';
+          nextBtn.style.background = 'linear-gradient(135deg, var(--primary), var(--violet))';
+          
+          localStorage.setItem('oge-1-2-1-completed', 'true');
+        }
+      } else {
+        practiceBox.querySelector('.btn-check').textContent = 'Исправить ошибки';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('pill-1').classList.add('active');
+    });
+  </script>
+</body>
+</html>

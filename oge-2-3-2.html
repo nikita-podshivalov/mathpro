@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f7fff" />
+  <title>2.3.2. Секреты оформления второй части | МатематикаPro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= Переменные ================= */
+    :root {
+      --primary: #4f7fff; --primary-dark: #2d5be3; --primary-light: #eaf0ff;
+      --violet: #7c5cff; --violet-light: #f0ecff; --mint: #00c896; --mint-light: #e0fbf1;
+      --accent: #ff9f43; --accent-light: #fff3e2; --error: #ff5b6e; --error-light: #ffe8eb;
+      --bg: #f7f9fc; --surface: #ffffff; --text: #141a2e; --muted: #5a6678; --border: #e4e9f2;
+      --radius: 16px; --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(20,40,80,0.05); --shadow: 0 8px 28px rgba(20,40,80,0.08); --shadow-lg: 0 20px 50px rgba(20,40,80,0.12);
+      --font-body: "Inter", sans-serif; --font-head: "Unbounded", sans-serif;
+    }
+
+    /* ================= Базовые стили ================= */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.65; font-size: 17px; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 16px; }
+    h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; }
+    h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; }
+    h3 { font-size: 19px; font-weight: 600; }
+    p { margin: 0 0 14px; }
+    a { color: var(--primary); text-decoration: none; transition: color .15s ease; }
+    .container { width: 100%; max-width: 940px; margin: 0 auto; padding: 0 20px; }
+
+    /* ================= Логотип ================= */
+    .logo-img { height: 40px; width: 40px; object-fit: cover; border-radius: 50%; display: block; }
+    footer .logo-img { height: 46px; width: 46px; }
+
+    /* ================= Шапка ================= */
+    header.site-header { position: sticky; top: 0; background: rgba(255,255,255,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 940px; margin: 0 auto; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--text); }
+    .logo-pro { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-ghost { color: var(--text); font-weight: 600; font-size: 15px; padding: 11px 18px; border-radius: 10px; transition: 0.2s; }
+    .btn-ghost:hover { background: var(--bg); color: var(--primary-dark); }
+
+    /* ================= Breadcrumbs ================= */
+    .breadcrumbs-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .breadcrumbs { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .breadcrumbs a { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; transition: all .15s ease; }
+    .breadcrumbs a:hover { color: var(--primary); background: var(--primary-light); }
+    .breadcrumbs .sep { color: var(--border); font-weight: 700; }
+    .breadcrumbs .current { color: var(--text); font-weight: 600; padding: 4px 8px; }
+
+    /* ================= Прогресс ================= */
+    .reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--violet)); z-index: 101; width: 0; transition: width .1s linear; }
+    .sticky-modules { position: sticky; top: 66px; background: var(--bg); z-index: 90; padding: 10px 0; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .modules-track { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .modules-track::-webkit-scrollbar { display: none; }
+    .module-pill { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; transition: all 0.3s; }
+    .module-pill.active { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+    .module-pill.done { background: var(--mint-light); color: #00875f; border-color: var(--mint); }
+
+    /* ================= Контент ================= */
+    .lesson-header { padding: 30px 0 20px; }
+    .lesson-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-light); color: var(--primary-dark); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
+    .lesson-header h1 .num { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .lesson-lead { color: var(--muted); font-size: 18px; max-width: 720px; }
+    
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+    .card h2 { display: flex; align-items: center; gap: 12px; }
+    .card h2 .h2-num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; font-family: var(--font-head); font-size: 15px; font-weight: 800; flex-shrink: 0; }
+
+    /* Стили для математических выражений */
+    .math { font-family: 'Times New Roman', serif; font-size: 19px; font-style: italic; line-height: 2; }
+    .formula-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 24px 16px; text-align: center; font-size: 20px; margin: 16px 0; font-family: 'Times New Roman', serif; font-style: italic; line-height: 2.2; }
+    
+    /* Фикс для верхних индексов */
+    sup { font-size: 0.75em; line-height: 0; position: relative; vertical-align: baseline; top: -0.5em; }
+
+    /* Дроби */
+    .frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 6px; font-family: 'Times New Roman', serif; font-style: italic; font-size: 20px; line-height: 1.1; }
+    .frac-top { display: block; border-bottom: 1.5px solid var(--text); padding: 0 6px; }
+    .frac-bottom { display: block; padding: 0 6px; }
+
+    /* ================= СТИЛИ ДЛЯ БЛАНКА ================= */
+    .exam-paper {
+      background: #fff;
+      border: 2px solid #000;
+      padding: 24px;
+      font-family: 'Times New Roman', serif;
+      font-size: 18px;
+      line-height: 1.5;
+      color: #000;
+      margin: 20px 0;
+      position: relative;
+    }
+    .exam-paper::before {
+      content: "Бланк ответов №2";
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      background: #fff;
+      padding: 0 10px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      color: #666;
+    }
+    .exam-paper p { margin: 0 0 10px; text-indent: 0; }
+    .exam-paper .strike { text-decoration: line-through; color: #999; }
+    .exam-paper .highlight { background: #fff3d6; }
+    
+    /* Пометки эксперта */
+    .expert-note {
+      display: inline-block;
+      background: #ffe8eb;
+      color: #c92a2a;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: bold;
+      font-family: var(--font-body);
+      margin-bottom: 10px;
+    }
+    .expert-ok {
+      background: #e0fbf1;
+      color: #00875f;
+    }
+
+    /* Callout */
+    .callout { margin-top: 24px; padding: 20px 22px; background: var(--accent-light); border: 1px solid #ffe2b8; border-radius: var(--radius); border-left: 4px solid var(--accent); display: flex; gap: 14px; }
+    .callout .callout-icon { font-size: 22px; flex-shrink: 0; }
+    .callout .callout-body { font-size: 15px; line-height: 1.6; }
+    .callout .callout-title { display: block; font-family: var(--font-head); font-weight: 700; font-size: 14px; color: #8a4a00; text-transform: uppercase; margin-bottom: 4px; }
+
+    /* ================= Практика ================= */
+    .practice-box { background: linear-gradient(160deg, #f4f7ff 0%, #ffffff 100%); border: 2px solid var(--primary-light); border-radius: var(--radius-lg); padding: 28px; margin-top: 32px; }
+    .practice-box h3 { color: var(--primary-dark); font-size: 18px; display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .question { background: var(--surface); padding: 20px; border-radius: var(--radius); margin-bottom: 16px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+    .question > p { font-weight: 600; margin-bottom: 12px; font-size: 16px; }
+    
+    /* Варианты ответа */
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-label { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border: 2px solid var(--border); border-radius: 12px; cursor: pointer; font-size: 17px; background: #fff; transition: all 0.2s; line-height: 1.2; }
+    .option-label:hover { background: var(--bg); border-color: #c9d6ea; }
+    .option-label input[type="radio"] { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; margin: 0; flex-shrink: 0; }
+    .option-label.correct { border-color: var(--mint); background: var(--mint-light); }
+    .option-label.incorrect { border-color: var(--error); background: var(--error-light); }
+
+    .quiz-feedback { margin-top: 10px; font-weight: 600; font-size: 14px; display: none; padding: 8px 12px; border-radius: 8px; }
+    .quiz-feedback.show { display: block; }
+    .feedback-success { color: #00875f; background: var(--mint-light); }
+    .feedback-error { color: #c92a2a; background: var(--error-light); }
+
+    .btn-check { background: var(--primary); color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; width: 100%; margin-top: 12px; }
+    .btn-check:hover { background: var(--primary-dark); }
+    .btn-check:disabled { background: var(--mint); cursor: default; }
+
+    /* ================= Навигация ================= */
+    .lesson-nav { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 64px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .btn { display: inline-flex; justify-content: center; align-items: center; padding: 14px 26px; border-radius: 12px; font-weight: 700; font-size: 16px; transition: all .2s; text-decoration: none; flex: 1; }
+    .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-light); border-color: var(--primary); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border: 2px solid transparent; box-shadow: 0 4px 12px rgba(79,127,255,0.2); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79,127,255,0.3); color: #fff; }
+    #nextBtn:disabled { background: #e4e9f2; color: #a5b1c6; cursor: not-allowed; box-shadow: none; }
+
+    /* ================= Reveal ================= */
+    .reveal { opacity: 0; transform: translateY(20px); transition: all .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Мобильная версия */
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+      .practice-box { padding: 20px; }
+      .lesson-nav { flex-direction: column-reverse; }
+      .option-label { font-size: 16px; padding: 12px 14px; }
+      .exam-paper { padding: 16px; font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Логотип" class="logo-img">
+        <span class="logo-text">Математика<span class="logo-pro">Pro</span></span>
+      </a>
+      <a href="dashboard.html" class="btn-ghost">В личный кабинет</a>
+    </div>
+  </header>
+
+  <div class="breadcrumbs-bar">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="dashboard.html">Личный кабинет</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="oge-block-2.html">Блок 2. Алгебра</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="current" aria-current="page">2.3.2. Оформление</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Прогресс по модулям -->
+  <div class="sticky-modules">
+    <div class="container">
+      <div class="modules-track">
+        <div class="module-pill" id="pill-1">1. Общие правила</div>
+        <div class="module-pill" id="pill-2">2. Уравнения</div>
+        <div class="module-pill" id="pill-3">3. Текстовые задачи</div>
+        <div class="module-pill" id="pill-4">4. Что снижает балл</div>
+        <div class="module-pill" id="pill-5">5. Тест эксперта</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    
+    <div class="lesson-header reveal">
+      <span class="lesson-tag">Блок 2. Алгебраические выражения</span>
+      <h1><span class="num">2.3.2.</span> Секреты оформления второй части</h1>
+      <p class="lesson-lead">Вы можете решить задачу правильно, но получить 0 баллов, если эксперт не поймет ваш почерк или логику. Этот урок научит оформлять решения так, чтобы придраться было невозможно.</p>
+    </div>
+
+    <!-- ================= МОДУЛЬ 1: ОБЩИЕ ПРАВИЛА ================= -->
+    <article class="card reveal" id="module-1">
+      <h2><span class="h2-num">1</span> Общие требования к Бланку №2</h2>
+      <p>Задания 20–25 проверяют люди (эксперты), а не компьютер. Ваша задача — сделать так, чтобы эксперт быстро и легко нашел все этапы решения.</p>
+      
+      <ul>
+        <li><b>Пишите разборчиво.</b> Если эксперт не разберет цифру, он засчитает ее за ошибку.</li>
+        <li><b>Используйте черную гелевую ручку.</b> Бланк сканируется, бледные чернила могут пропасть.</li>
+        <li><b>Пишите в пределах полей.</b> То, что вышло за рамки, при сканировании будет обрезано.</li>
+        <li><b>Запрещено писать на обратной стороне бланка</b> и в полях для кодировки.</li>
+      </ul>
+
+      <div class="callout">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <span class="callout-title">Главный лайфхак</span>
+          Оформляйте решение так, как будто его будет читать человек, который не знает условия задачи. Если вы пишете просто «x = 5», эксперт не поймет, откуда взялось это число.
+        </div>
+      </div>
+
+      <!-- Практика 1 -->
+      <div class="practice-box" id="practice-1">
+        <h3>✍️ Практика №1</h3>
+        <div class="question">
+          <p>1. Где можно выполнять черновые вычисления на экзамене?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m1_q1" value="1"> На полях Бланка №2</label>
+            <label class="option-label"><input type="radio" name="m1_q1" value="2" data-correct="true"> На черновике (он не проверяется)</label>
+            <label class="option-label"><input type="radio" name="m1_q1" value="3"> На обратной стороне Бланка №2</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>2. Что делать, если вы ошиблись в решении?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m1_q2" value="1"> Аккуратно зачеркнуть и написать «Ошибочно»</label>
+            <label class="option-label"><input type="radio" name="m1_q2" value="2" data-correct="true"> Зачеркнуть крест-накрест и написать рядом новое</label>
+            <label class="option-label"><input type="radio" name="m1_q2" value="3"> Стереть ластиком</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(1)">Проверить модуль 1</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 2: УРАВНЕНИЯ ================= -->
+    <article class="card reveal" id="module-2" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">2</span> Оформление уравнений (Задание 20)</h2>
+      <p>В задании 20 недостаточно просто написать «x = 3». Нужно показать, <b>как</b> вы к этому пришли.</p>
+
+      <p><strong>Посмотрите на два примера решения уравнения:</strong></p>
+
+      <div class="exam-paper">
+        <div class="expert-note">❌ 0 баллов (нет обоснования)</div>
+        <p>x = 3</p>
+        <p>Ответ: 3.</p>
+      </div>
+
+      <div class="exam-paper">
+        <div class="expert-note expert-ok">✅ 2 балла (полное решение)</div>
+        <p>Пусть <span class="math">x - 1 = t</span>. Тогда уравнение примет вид:</p>
+        <p><span class="math">t<sup>2</sup> - 4t = 0</span></p>
+        <p><span class="math">t(t - 4) = 0</span></p>
+        <p><span class="math">t₁ = 0</span> или <span class="math">t₂ = 4</span></p>
+        <p>Вернемся к переменной x:</p>
+        <p>1) <span class="math">x - 1 = 0 ⟹ x = 1</span></p>
+        <p>2) <span class="math">x - 1 = 4 ⟹ x = 5</span></p>
+        <p><b>Ответ:</b> 1; 5.</p>
+      </div>
+
+      <div class="callout">
+        <span class="callout-icon">✍️</span>
+        <div class="callout-body">
+          <span class="callout-title">Обязательные элементы</span>
+          Если вы вводите замену переменной, обязательно пишите фразу <b>«Вернемся к исходной переменной»</b>. За нее дают балл. И не забудьте про «Ответ».
+        </div>
+      </div>
+
+      <!-- Практика 2 -->
+      <div class="practice-box" id="practice-2">
+        <h3>✍️ Практика №2</h3>
+        <div class="question">
+          <p>1. Какой элемент решения чаще всего забывают написать?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m2_q1" value="1"> Условие</label>
+            <label class="option-label"><input type="radio" name="m2_q1" value="2" data-correct="true"> Слово «Ответ:»</label>
+            <label class="option-label"><input type="radio" name="m2_q1" value="3"> Дату</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(2)">Проверить модуль 2</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 3: ТЕКСТОВЫЕ ЗАДАЧИ ================= -->
+    <article class="card reveal" id="module-3" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">3</span> Оформление текстовых задач (Задание 21)</h2>
+      <p>В задачах на движение, работу или проценты эксперт смотрит не только на вычисления, но и на то, как вы составили уравнение.</p>
+
+      <p><strong>Что обязательно должно быть в решении:</strong></p>
+      <ul>
+        <li><b>Ввод переменной:</b> «Пусть x — скорость первого автомобиля...»</li>
+        <li><b>Пояснения к уравнению:</b> «Тогда скорость второго — (x + 20) км/ч».</li>
+        <li><b>Таблица или краткая запись:</b> если решаете задачу на движение, лучше нарисовать таблицу.</li>
+        <li><b>Ссылка на ОДЗ:</b> если в задаче есть дроби, обязательно укажите, почему x не равен нулю.</li>
+      </ul>
+
+      <div class="exam-paper">
+        <div class="expert-note expert-ok">✅ Правильный старт текстовой задачи</div>
+        <p>Пусть <span class="math">x</span> км/ч — скорость второго автомобиля, тогда <span class="math">(x + 30)</span> км/ч — скорость первого.</p>
+        <p>Расстояние 120 км.</p>
+        <p>Первый автомобиль был в пути <span class="frac"><span class="frac-top">120</span><span class="frac-bottom">x + 30</span></span> часов, а второй — <span class="frac"><span class="frac-top">120</span><span class="frac-bottom">x</span></span> часов.</p>
+        <p>По условию задачи первый выехал на 20 минут (1/3 часа) позже и прибыл одновременно...</p>
+      </div>
+
+      <!-- Практика 3 -->
+      <div class="practice-box" id="practice-3">
+        <h3>✍️ Практика №3</h3>
+        <div class="question">
+          <p>1. С чего нужно начинать решение текстовой задачи?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m3_q1" value="1"> С решения уравнения</label>
+            <label class="option-label"><input type="radio" name="m3_q1" value="2" data-correct="true"> С ввода переменной (Пусть x...)</label>
+            <label class="option-label"><input type="radio" name="m3_q1" value="3"> С ответа</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(3)">Проверить модуль 3</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 4: ЧТО СНИЖАЕТ БАЛЛ ================= -->
+    <article class="card reveal" id="module-4" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">4</span> За что эксперты снижают баллы?</h2>
+      <p>Даже правильный ответ может быть оценен в 0 или 1 балл, если допущены следующие ошибки:</p>
+
+      <div class="callout" style="background: var(--error-light); border-color: #ffc9d1; border-left-color: var(--error);">
+        <span class="callout-icon">🚨</span>
+        <div class="callout-body">
+          <span class="callout-title" style="color: #c92a2a;">Топ-5 обидных ошибок</span>
+          <ul style="margin-bottom: 0; padding-left: 20px;">
+            <li>Отсутствие пояснений к переменным.</li>
+            <li>Не указано, почему корень отброшен (например, из-за ОДЗ).</li>
+            <li>Нарушена логика: из одного уравнения не следует другое.</li>
+            <li>Вычислительная ошибка, которая привела к неверному ответу.</li>
+            <li>Нет фразы «Ответ» (эксперт может не увидеть ваш итог).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Практика 4 -->
+      <div class="practice-box" id="practice-4">
+        <h3>✍️ Практика №4</h3>
+        <div class="question">
+          <p>1. Вы нашли два корня уравнения, один из которых обнуляет знаменатель. Что нужно написать в решении?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m4_q1" value="1"> Просто написать один ответ</label>
+            <label class="option-label"><input type="radio" name="m4_q1" value="2" data-correct="true"> Указать, что второй корень посторонний (не удовлетворяет ОДЗ)</label>
+            <label class="option-label"><input type="radio" name="m4_q1" value="3"> Зачеркнуть второй корень без объяснений</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(4)">Проверить модуль 4</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 5: ТЕСТ ЭКСПЕРТА ================= -->
+    <article class="card reveal" id="module-5" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">5</span> Побудь в роли эксперта</h2>
+      <p>Проверьте чужое решение и решите, сколько баллов оно заслуживает.</p>
+
+      <div class="exam-paper">
+        <p>Решите уравнение: <span class="math">x<sup>2</sup> - 4x = 0</span>.</p>
+        <p>Решение:</p>
+        <p><span class="math">x(x - 4) = 0</span></p>
+        <p><span class="math">x = 0</span> или <span class="math">x = 4</span>.</p>
+        <p>Ответ: 4.</p>
+      </div>
+
+      <!-- Практика 5 -->
+      <div class="practice-box" id="practice-5">
+        <h3>✍️ Практика №5 (Финал)</h3>
+        <div class="question">
+          <p>1. Заслуживает ли это решение максимального балла? (В условии просили просто «Решите уравнение», без уточнений).</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m5_q1" value="1"> Да, ответ 4 правильный.</label>
+            <label class="option-label"><input type="radio" name="m5_q1" value="2" data-correct="true"> Нет, потерян корень x = 0 (и ответ неполный).</label>
+            <label class="option-label"><input type="radio" name="m5_q1" value="3"> Нет, неправильно вынесен x.</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>2. Как должен выглядеть правильный ответ в данном случае?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m5_q2" value="1"> Ответ: 4.</label>
+            <label class="option-label"><input type="radio" name="m5_q2" value="2" data-correct="true"> Ответ: 0; 4.</label>
+            <label class="option-label"><input type="radio" name="m5_q2" value="3"> Ответ: -4; 0.</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(5)">Завершить обучение 🎉</button>
+      </div>
+    </article>
+
+    <!-- Навигация -->
+    <div class="lesson-nav">
+      <a href="oge-2-3-1.html" class="btn btn-outline">← Предыдущий урок</a>
+      <a href="oge-2-4-1.html" class="btn btn-primary" id="nextBtn" disabled style="opacity: 0.6;">К заданию 21 →</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer" style="background: #0d1426; color: #b8c4dd; padding: 32px 0; font-size: 14px;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+      <div class="logo">
+        <img src="logo.png" alt="Логотип" class="logo-img">
+        <span class="logo-text" style="color:#fff;">Математика<span class="logo-pro">Pro</span></span>
+      </div>
+      <p style="margin: 0; color: #8fa3c4;">© 2024 МатематикаPro. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Прогресс чтения
+    const progressBar = document.getElementById('readingProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(pct, 100) + '%';
+    });
+
+    // Анимация появления
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    // === ЛОГИКА МОДУЛЕЙ ===
+    let completedModules = new Set();
+
+    function checkModule(moduleId) {
+      const practiceBox = document.getElementById(`practice-${moduleId}`);
+      const questions = practiceBox.querySelectorAll('.question');
+      let allCorrect = true;
+      let allAnswered = true;
+
+      questions.forEach(qBlock => {
+        const feedback = qBlock.querySelector('.quiz-feedback');
+        const radios = qBlock.querySelectorAll('input[type="radio"]');
+        
+        feedback.textContent = '';
+        feedback.className = 'quiz-feedback';
+
+        if (radios.length > 0) {
+          let selected = null;
+          radios.forEach(r => {
+            if (r.checked) selected = r;
+            r.closest('.option-label').classList.remove('correct', 'incorrect');
+          });
+
+          if (!selected) {
+            allAnswered = false;
+            feedback.textContent = 'Выберите вариант ответа.';
+            feedback.classList.add('show', 'feedback-error');
+            return;
+          }
+
+          if (selected.dataset.correct === 'true') {
+            selected.closest('.option-label').classList.add('correct');
+            feedback.textContent = 'Верно!';
+            feedback.classList.add('show', 'feedback-success');
+          } else {
+            selected.closest('.option-label').classList.add('incorrect');
+            feedback.textContent = 'Ошибка. Попробуйте еще раз.';
+            feedback.classList.add('show', 'feedback-error');
+            allCorrect = false;
+            
+            radios.forEach(r => {
+              if (r.dataset.correct === 'true') {
+                r.closest('.option-label').classList.add('correct');
+              }
+            });
+          }
+        }
+      });
+
+      if (!allAnswered) return;
+
+      if (allCorrect) {
+        completedModules.add(moduleId);
+        
+        const btn = practiceBox.querySelector('.btn-check');
+        btn.textContent = 'Модуль пройден ✓';
+        btn.disabled = true;
+        btn.style.background = 'var(--mint)';
+
+        document.getElementById(`pill-${moduleId}`).classList.add('done');
+        document.getElementById(`pill-${moduleId}`).classList.remove('active');
+
+        const nextModule = document.getElementById(`module-${moduleId + 1}`);
+        if (nextModule) {
+          nextModule.style.opacity = '1';
+          nextModule.style.pointerEvents = 'auto';
+          document.getElementById(`pill-${moduleId + 1}`).classList.add('active');
+          
+          setTimeout(() => {
+            nextModule.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 300);
+        }
+
+        if (completedModules.size === 5) {
+          const nextBtn = document.getElementById('nextBtn');
+          nextBtn.removeAttribute('disabled');
+          nextBtn.style.opacity = '1';
+          nextBtn.style.background = 'linear-gradient(135deg, var(--primary), var(--violet))';
+          
+          localStorage.setItem('oge-2-3-2-completed', 'true');
+        }
+      } else {
+        practiceBox.querySelector('.btn-check').textContent = 'Исправить ошибки';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('pill-1').classList.add('active');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f7fff" />
+  <title>1.1.2. Степени и квадратные корни | МатематикаPro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= Переменные ================= */
+    :root {
+      --primary: #4f7fff; --primary-dark: #2d5be3; --primary-light: #eaf0ff;
+      --violet: #7c5cff; --violet-light: #f0ecff; --mint: #00c896; --mint-light: #e0fbf1;
+      --accent: #ff9f43; --accent-light: #fff3e2; --error: #ff5b6e; --error-light: #ffe8eb;
+      --bg: #f7f9fc; --surface: #ffffff; --text: #141a2e; --muted: #5a6678; --border: #e4e9f2;
+      --radius: 16px; --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(20,40,80,0.05); --shadow: 0 8px 28px rgba(20,40,80,0.08); --shadow-lg: 0 20px 50px rgba(20,40,80,0.12);
+      --font-body: "Inter", sans-serif; --font-head: "Unbounded", sans-serif;
+    }
+
+    /* ================= Базовые стили ================= */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.65; font-size: 17px; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 16px; }
+    h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; }
+    h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; }
+    h3 { font-size: 19px; font-weight: 600; }
+    p { margin: 0 0 14px; }
+    a { color: var(--primary); text-decoration: none; transition: color .15s ease; }
+    .container { width: 100%; max-width: 940px; margin: 0 auto; padding: 0 20px; }
+
+    /* ================= Шапка ================= */
+    header.site-header { position: sticky; top: 0; background: rgba(255,255,255,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 940px; margin: 0 auto; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--text); }
+    .logo-mark { width: 38px; height: 38px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border-radius: 11px; display: grid; place-items: center; font-size: 19px; }
+    .logo-pro { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-ghost { color: var(--text); font-weight: 600; font-size: 15px; padding: 11px 18px; border-radius: 10px; transition: 0.2s; }
+    .btn-ghost:hover { background: var(--bg); color: var(--primary-dark); }
+
+    /* ================= Breadcrumbs ================= */
+    .breadcrumbs-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .breadcrumbs { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .breadcrumbs a { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; transition: all .15s ease; }
+    .breadcrumbs a:hover { color: var(--primary); background: var(--primary-light); }
+    .breadcrumbs .sep { color: var(--border); font-weight: 700; }
+    .breadcrumbs .current { color: var(--text); font-weight: 600; padding: 4px 8px; }
+
+    /* ================= Прогресс ================= */
+    .reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--violet)); z-index: 101; width: 0; transition: width .1s linear; }
+    .sticky-modules { position: sticky; top: 66px; background: var(--bg); z-index: 90; padding: 10px 0; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .modules-track { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .modules-track::-webkit-scrollbar { display: none; }
+    .module-pill { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; transition: all 0.3s; }
+    .module-pill.active { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+    .module-pill.done { background: var(--mint-light); color: #00875f; border-color: var(--mint); }
+
+    /* ================= Контент ================= */
+    .lesson-header { padding: 30px 0 20px; }
+    .lesson-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-light); color: var(--primary-dark); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
+    .lesson-header h1 .num { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .lesson-lead { color: var(--muted); font-size: 18px; max-width: 720px; }
+    
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+    .card h2 { display: flex; align-items: center; gap: 12px; }
+    .card h2 .h2-num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; font-family: var(--font-head); font-size: 15px; font-weight: 800; flex-shrink: 0; }
+
+    /* Стили для математических выражений */
+    .math { font-family: 'Times New Roman', serif; font-size: 19px; font-style: italic; }
+    .formula-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; font-size: 20px; margin: 16px 0; }
+    sup { font-size: 13px; }
+
+    /* Callout */
+    .callout { margin-top: 24px; padding: 20px 22px; background: var(--accent-light); border: 1px solid #ffe2b8; border-radius: var(--radius); border-left: 4px solid var(--accent); display: flex; gap: 14px; }
+    .callout .callout-icon { font-size: 22px; flex-shrink: 0; }
+    .callout .callout-body { font-size: 15px; line-height: 1.6; }
+    .callout .callout-title { display: block; font-family: var(--font-head); font-weight: 700; font-size: 14px; color: #8a4a00; text-transform: uppercase; margin-bottom: 4px; }
+
+    /* ================= Практика ================= */
+    .practice-box { background: linear-gradient(160deg, #f4f7ff 0%, #ffffff 100%); border: 2px solid var(--primary-light); border-radius: var(--radius-lg); padding: 28px; margin-top: 32px; }
+    .practice-box h3 { color: var(--primary-dark); font-size: 18px; display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .question { background: var(--surface); padding: 20px; border-radius: var(--radius); margin-bottom: 16px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+    .question > p { font-weight: 600; margin-bottom: 12px; font-size: 16px; }
+    .input-answer { width: 100%; max-width: 300px; padding: 12px 16px; border-radius: 10px; border: 2px solid var(--border); font-size: 16px; font-family: inherit; transition: all 0.2s; }
+    .input-answer:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+    
+    .quiz-feedback { margin-top: 10px; font-weight: 600; font-size: 14px; display: none; padding: 8px 12px; border-radius: 8px; }
+    .quiz-feedback.show { display: block; }
+    .feedback-success { color: #00875f; background: var(--mint-light); }
+    .feedback-error { color: #c92a2a; background: var(--error-light); }
+
+    .btn-check { background: var(--primary); color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; width: 100%; margin-top: 12px; }
+    .btn-check:hover { background: var(--primary-dark); }
+    .btn-check:disabled { background: var(--mint); cursor: default; }
+
+    /* ================= Навигация ================= */
+    .lesson-nav { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 64px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .btn { display: inline-flex; justify-content: center; align-items: center; padding: 14px 26px; border-radius: 12px; font-weight: 700; font-size: 16px; transition: all .2s; text-decoration: none; flex: 1; }
+    .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-light); border-color: var(--primary); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border: 2px solid transparent; box-shadow: 0 4px 12px rgba(79,127,255,0.2); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79,127,255,0.3); color: #fff; }
+    #nextBtn:disabled { background: #e4e9f2; color: #a5b1c6; cursor: not-allowed; box-shadow: none; }
+
+    /* ================= Reveal ================= */
+    .reveal { opacity: 0; transform: translateY(20px); transition: all .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Мобильная версия */
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+      .practice-box { padding: 20px; }
+      .lesson-nav { flex-direction: column-reverse; }
+    }
+    /* ================= Стиль для логотипа-картинки ================= */
+    .logo-img {
+      height: 38px; /* Высота под размер старого квадратика */
+      width: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 8px; /* Скругление, если нужно */
+    }
+    
+    /* Настройка для темного подвала (чтобы логотип не слился с фоном) */
+    footer .logo-img {
+      height: 42px;
+      background-color: #ffffff; /* Белая подложка */
+      padding: 4px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Логотип" class="logo-img">
+        <span>Математика<span class="logo-pro">Pro</span></span>
+      </a>
+      <a href="dashboard.html" class="btn-ghost">В личный кабинет</a>
+    </div>
+  </header>
+
+  <div class="breadcrumbs-bar">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="dashboard.html">Личный кабинет</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="oge-block-1.html">Блок 1. Числа</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="current" aria-current="page">1.1.2. Степени и корни</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Прогресс по модулям -->
+  <div class="sticky-modules">
+    <div class="container">
+      <div class="modules-track">
+        <div class="module-pill" id="pill-1">1. Свойства степеней</div>
+        <div class="module-pill" id="pill-2">2. Квадратные корни</div>
+        <div class="module-pill" id="pill-3">3. Вынесение множителя</div>
+        <div class="module-pill" id="pill-4">4. Избавление от иррациональности</div>
+        <div class="module-pill" id="pill-5">5. Совместные действия</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    
+    <div class="lesson-header reveal">
+      <span class="lesson-tag">Блок 1. Числа и вычисления</span>
+      <h1><span class="num">1.1.2.</span> Степени и квадратные корни</h1>
+      <p class="lesson-lead">Один из самых важных уроков. Свойства степеней и корней встречаются в каждом варианте ОГЭ. Разберем всё по полочкам.</p>
+    </div>
+
+    <!-- ================= МОДУЛЬ 1: СТЕПЕНИ ================= -->
+    <article class="card reveal" id="module-1">
+      <h2><span class="h2-num">1</span> Свойства степеней</h2>
+      <p>Степень <span class="math">a<sup>n</sup></span> — это произведение числа <span class="math">a</span> само на себя <span class="math">n</span> раз. Число <span class="math">a</span> называется основанием, а <span class="math">n</span> — показателем.</p>
+      
+      <p><strong>Важные частные случаи:</strong></p>
+      <ul>
+        <li>Любое число в нулевой степени равно 1: <span class="math">a<sup>0</sup> = 1</span>.</li>
+        <li>Отрицательная степень — это дробь: <span class="math">a<sup>-n</sup> = 1 / a<sup>n</sup></span>.</li>
+      </ul>
+
+      <div class="callout">
+        <span class="callout-icon">📐</span>
+        <div class="callout-body">
+          <span class="callout-title">Формулы, которые нужно знать наизусть</span>
+          При умножении степеней с одинаковыми основаниями показатели <b>складываются</b>: <span class="math">a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup></span>.<br>
+          При делении — <b>вычитаются</b>: <span class="math">a<sup>m</sup> : a<sup>n</sup> = a<sup>m-n</sup></span>.<br>
+          При возведении степени в степень — <b>перемножаются</b>: <span class="math">(a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup></span>.
+        </div>
+      </div>
+
+      <!-- Практика 1 -->
+      <div class="practice-box" id="practice-1">
+        <h3>✍️ Практика №1</h3>
+        <div class="question" data-topic="m1">
+          <p>1. Вычислите: <span class="math">2<sup>3</sup> · 2<sup>4</sup></span>.</p>
+          <input type="text" class="input-answer" data-correct="128" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m1">
+          <p>2. Вычислите: <span class="math">(3<sup>2</sup>)<sup>3</sup> : 3<sup>4</sup></span>.</p>
+          <input type="text" class="input-answer" data-correct="9" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m1">
+          <p>3. Найдите значение выражения: <span class="math">5<sup>-2</sup> · 5<sup>4</sup></span>.</p>
+          <input type="text" class="input-answer" data-correct="25" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m1">
+          <p>4. Вычислите: <span class="math">4<sup>0</sup> + 2<sup>-3</sup> · 2<sup>5</sup></span>.</p>
+          <input type="text" class="input-answer" data-correct="5" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(1)">Проверить модуль 1</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 2: КВАДРАТНЫЕ КОРНИ ================= -->
+    <article class="card reveal" id="module-2" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">2</span> Квадратные корни. Основы</h2>
+      <p>Арифметический квадратный корень <span class="math">√a</span> — это такое неотрицательное число, которое при возведении в квадрат дает <span class="math">a</span>. Например, <span class="math">√9 = 3</span>, потому что <span class="math">3<sup>2</sup> = 9</span>.</p>
+      
+      <p><b>Важно:</b> под корнем не может быть отрицательного числа!</p>
+
+      <div class="callout">
+        <span class="callout-icon">📐</span>
+        <div class="callout-body">
+          <span class="callout-title">Свойства корней</span>
+          Корень из произведения равен произведению корней: <span class="math">√(a · b) = √a · √b</span>.<br>
+          Корень из дроби равен дроби корней: <span class="math">√(a / b) = √a / √b</span>.
+        </div>
+      </div>
+
+      <!-- Практика 2 -->
+      <div class="practice-box" id="practice-2">
+        <h3>✍️ Практика №2</h3>
+        <div class="question" data-topic="m2">
+          <p>1. Вычислите: <span class="math">√49 · √4</span>.</p>
+          <input type="text" class="input-answer" data-correct="14" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m2">
+          <p>2. Вычислите: <span class="math">√(0,25 · 16)</span>.</p>
+          <input type="text" class="input-answer" data-correct="2" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m2">
+          <p>3. Вычислите: <span class="math">√72 · √2</span>.</p>
+          <input type="text" class="input-answer" data-correct="12" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m2">
+          <p>4. Вычислите: <span class="math">√(1,44) : √(0,01)</span>.</p>
+          <input type="text" class="input-answer" data-correct="12" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(2)">Проверить модуль 2</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 3: ВЫНЕСЕНИЕ МНОЖИТЕЛЯ ================= -->
+    <article class="card reveal" id="module-3" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">3</span> Вынесение и внесение множителя</h2>
+      <p>Часто под корнем стоит большое число, из которого нельзя извлечь корень нацело. В таком случае его раскладывают на множители, чтобы вынести часть из-под корня.</p>
+
+      <p><strong>Пример вынесения:</strong><br>
+      <span class="math">√50 = √(25 · 2) = √25 · √2 = 5√2</span>.</p>
+
+      <p><strong>Пример внесения:</strong><br>
+      Если нужно внести число под корень, его возводят в квадрат: <span class="math">3√2 = √(3<sup>2</sup> · 2) = √18</span>.</p>
+
+      <div class="callout">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <span class="callout-title">Как вводить ответ с корнем</span>
+          Если в ответе получается, например, <span class="math">3√5</span>, вы можете написать: <b>3√5</b>, <b>3sqrt(5)</b> или <b>3sqrt5</b>. Система поймет любой из этих вариантов.
+        </div>
+      </div>
+
+      <!-- Практика 3 -->
+      <div class="practice-box" id="practice-3">
+        <h3>✍️ Практика №3</h3>
+        <div class="question" data-topic="m3">
+          <p>1. Вынесите множитель из-под знака корня: <span class="math">√32</span>.</p>
+          <input type="text" class="input-answer" data-correct="4√2" placeholder="Введите выражение с корнем">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m3">
+          <p>2. Внесите множитель под знак корня: <span class="math">2√7</span>. В ответ запишите только число под корнем (без √).</p>
+          <input type="text" class="input-answer" data-correct="28" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m3">
+          <p>3. Упростите выражение: <span class="math">√18 + √8</span>.</p>
+          <input type="text" class="input-answer" data-correct="5√2" placeholder="Введите выражение">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m3">
+          <p>4. Упростите выражение: <span class="math">√75 - √27</span>.</p>
+          <input type="text" class="input-answer" data-correct="2√3" placeholder="Введите выражение">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(3)">Проверить модуль 3</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 4: ИРРАЦИОНАЛЬНОСТЬ ================= -->
+    <article class="card reveal" id="module-4" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">4</span> Избавление от иррациональности</h2>
+      <p>По правилам математики в знаменателе дроби не должно оставаться корня. От него нужно «избавиться».</p>
+      
+      <p><strong>Если в знаменателе один корень:</strong><br>
+      Умножаем числитель и знаменатель на этот же корень.<br>
+      <span class="math">5 / √2 = (5 · √2) / (√2 · √2) = 5√2 / 2</span>.</p>
+
+      <p><strong>Если в знаменателе разность или сумма (сложнее):</strong><br>
+      Используем формулу сокращенного умножения (разность квадратов).<br>
+      <span class="math">1 / (√3 - 1) = (√3 + 1) / ((√3 - 1)(√3 + 1)) = (√3 + 1) / (3 - 1) = (√3 + 1) / 2</span>.</p>
+
+      <!-- Практика 4 -->
+      <div class="practice-box" id="practice-4">
+        <h3>✍️ Практика №4</h3>
+        <div class="question" data-topic="m4">
+          <p>1. Избавьтесь от иррациональности: <span class="math">6 / √3</span>.</p>
+          <input type="text" class="input-answer" data-correct="2√3" placeholder="Введите выражение">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m4">
+          <p>2. Избавьтесь от иррациональности: <span class="math">4 / √2</span>.</p>
+          <input type="text" class="input-answer" data-correct="2√2" placeholder="Введите выражение">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m4">
+          <p>3. Избавьтесь от иррациональности: <span class="math">1 / (√5 - 2)</span>.</p>
+          <input type="text" class="input-answer" data-correct="√5+2" placeholder="Введите выражение">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(4)">Проверить модуль 4</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 5: СОВМЕСТНЫЕ ДЕЙСТВИЯ ================= -->
+    <article class="card reveal" id="module-5" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">5</span> Совместные действия (Формат ОГЭ)</h2>
+      <p>В реальном ОГЭ (задания 6, 7, 8) степени и корни часто смешивают с обыкновенными дробями и друг с другом. Главное — знать порядок действий и свойства.</p>
+      
+      <div class="callout" style="background: var(--mint-light); border-color: #bce8d5; border-left-color: var(--mint);">
+        <span class="callout-icon">🔥</span>
+        <div class="callout-body">
+          <span class="callout-title" style="color: #00875f;">Скрытая ловушка ОГЭ: √(x²) = |x|</span>
+          Корень из квадрата числа равен модулю этого числа. Например, <span class="math">√((3 - √7)²) = |3 - √7|</span>. Так как 3 больше, чем √7, модуль раскрывается как <span class="math">3 - √7</span>.
+        </div>
+      </div>
+
+      <!-- Практика 5 -->
+      <div class="practice-box" id="practice-5">
+        <h3>✍️ Практика №5 (Финал)</h3>
+        
+        <div class="question" data-topic="m5">
+          <p>1. Найдите значение выражения: <span class="math">√(5² · 4²)</span>.</p>
+          <input type="text" class="input-answer" data-correct="20" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="question" data-topic="m5">
+          <p>2. Найдите значение выражения: <span class="math">√48 / √3</span>.</p>
+          <input type="text" class="input-answer" data-correct="4" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="question" data-topic="m5">
+          <p>3. Найдите значение выражения: <span class="math">3√2 · √2</span>.</p>
+          <input type="text" class="input-answer" data-correct="6" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="question" data-topic="m5">
+          <p>4. Найдите значение выражения: <span class="math">(2<sup>-3</sup> · 2<sup>5</sup>) / 4<sup>0</sup></span>.</p>
+          <input type="text" class="input-answer" data-correct="4" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="question" data-topic="m5">
+          <p>5. Найдите значение выражения: <span class="math">(√7 - √3)(√7 + √3)</span>.</p>
+          <input type="text" class="input-answer" data-correct="4" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <button class="btn-check" onclick="checkModule(5)">Завершить обучение 🎉</button>
+      </div>
+    </article>
+
+    <!-- Навигация -->
+    <div class="lesson-nav">
+      <a href="oge-block-1.html" class="btn btn-outline">← К оглавлению</a>
+      <a href="oge-1-1-3.html" class="btn btn-primary" id="nextBtn" disabled style="opacity: 0.6;">Следующий подраздел →</a>
+    </div>
+
+  </main>
+
+  <script>
+    // Прогресс чтения
+    const progressBar = document.getElementById('readingProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(pct, 100) + '%';
+    });
+
+    // Анимация появления
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    // --- Логика модулей ---
+    let completedModules = new Set();
+
+    // Умная нормализация ответов
+    function normalizeInput(str) {
+      let val = str.trim().toLowerCase();
+      // 1. Убираем все пробелы, скобки и знаки умножения (*)
+      val = val.replace(/[\s\(\)\*]/g, '');
+      // 2. Заменяем запятую на точку (для дробей)
+      val = val.replace(/,/g, '.');
+      // 3. Унифицируем корень
+      val = val.replace(/sqrt/g, '√');
+      
+      return val;
+    }
+
+    function checkModule(moduleId) {
+      const practiceBox = document.getElementById(`practice-${moduleId}`);
+      const questions = practiceBox.querySelectorAll('.question');
+      let allCorrect = true;
+      let allAnswered = true;
+
+      questions.forEach(qBlock => {
+        const feedback = qBlock.querySelector('.quiz-feedback');
+        const textInput = qBlock.querySelector('.input-answer');
+        
+        feedback.textContent = '';
+        feedback.className = 'quiz-feedback';
+
+        if (textInput) {
+          if (textInput.value.trim() === '') {
+            allAnswered = false;
+            feedback.textContent = 'Введите ответ.';
+            feedback.classList.add('show', 'feedback-error');
+            return;
+          }
+          
+          const userVal = normalizeInput(textInput.value);
+          const correctVal = normalizeInput(textInput.dataset.correct);
+          
+          if (userVal === correctVal) {
+            textInput.style.borderColor = 'var(--mint)';
+            textInput.style.background = 'var(--mint-light)';
+            feedback.textContent = 'Верно!';
+            feedback.classList.add('show', 'feedback-success');
+          } else {
+            textInput.style.borderColor = 'var(--error)';
+            textInput.style.background = 'var(--error-light)';
+            feedback.textContent = `Ошибка. Правильный ответ: ${textInput.dataset.correct}`;
+            feedback.classList.add('show', 'feedback-error');
+            allCorrect = false;
+          }
+        }
+      });
+
+      if (!allAnswered) return;
+
+      if (allCorrect) {
+        completedModules.add(moduleId);
+        
+        // Блокируем кнопку
+        const btn = practiceBox.querySelector('.btn-check');
+        btn.textContent = 'Модуль пройден ✓';
+        btn.disabled = true;
+        btn.style.background = 'var(--mint)';
+
+        // Обновляем верхние пилюли
+        document.getElementById(`pill-${moduleId}`).classList.add('done');
+        document.getElementById(`pill-${moduleId}`).classList.remove('active');
+
+        // Разблокируем следующий модуль
+        const nextModule = document.getElementById(`module-${moduleId + 1}`);
+        if (nextModule) {
+          nextModule.style.opacity = '1';
+          nextModule.style.pointerEvents = 'auto';
+          document.getElementById(`pill-${moduleId + 1}`).classList.add('active');
+          
+          setTimeout(() => {
+            nextModule.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 300);
+        }
+
+        // Если всё пройдено
+        if (completedModules.size === 5) {
+          const nextBtn = document.getElementById('nextBtn');
+          nextBtn.removeAttribute('disabled');
+          nextBtn.style.opacity = '1';
+          nextBtn.style.background = 'linear-gradient(135deg, var(--primary), var(--violet))';
+          
+          localStorage.setItem('oge-1-1-2-completed', 'true');
+        }
+      } else {
+        practiceBox.querySelector('.btn-check').textContent = 'Исправить ошибки';
+      }
+    }
+
+    // При загрузке делаем 1 модуль активным
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('pill-1').classList.add('active');
+    });
+  </script>
+</body>
+</html>

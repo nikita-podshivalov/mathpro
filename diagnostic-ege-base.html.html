@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f7fff" />
+  <title>Входная диагностика ЕГЭ (База) | МатематикаPro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= Переменные ================= */
+    :root {
+      --primary: #4f7fff; --primary-dark: #2d5be3; --primary-light: #eaf0ff;
+      --violet: #7c5cff; --violet-light: #f0ecff; --mint: #00c896; --mint-light: #e0fbf1;
+      --accent: #ff9f43; --accent-light: #fff3e2; --error: #ff5b6e; --error-light: #ffe8eb;
+      --bg: #f7f9fc; --surface: #ffffff; --text: #141a2e; --muted: #5a6678; --border: #e4e9f2;
+      --radius: 16px; --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(20,40,80,0.05); --shadow: 0 8px 28px rgba(20,40,80,0.08); --shadow-lg: 0 20px 50px rgba(20,40,80,0.12);
+      --font-body: "Inter", sans-serif; --font-head: "Unbounded", sans-serif;
+    }
+
+    /* ================= Базовые стили ================= */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.65; font-size: 17px; }
+    h1, h2, h3 { font-family: var(--font-head); margin: 0 0 16px; }
+    h1 { font-size: clamp(24px, 4vw, 34px); font-weight: 800; }
+    h2 { font-size: 22px; }
+    a { color: var(--primary); text-decoration: none; }
+    .container { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+    /* ================= Шапка ================= */
+    header { position: sticky; top: 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; padding: 14px 0; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 18px; color: var(--text); }
+    .logo-mark { width: 34px; height: 34px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border-radius: 10px; display: grid; place-items: center; font-size: 18px; }
+    .logo-pro { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    /* ================= Прогресс ================= */
+    .progress-container { position: sticky; top: 63px; z-index: 90; background: var(--bg); padding: 10px 0 20px; }
+    .progress-track { background: var(--border); height: 8px; border-radius: 99px; overflow: hidden; }
+    .progress-fill { background: linear-gradient(90deg, var(--primary), var(--violet)); height: 100%; width: 0%; transition: width 0.4s ease; border-radius: 99px; }
+    .progress-text { text-align: right; font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 8px; }
+
+    /* ================= Карточки заданий ================= */
+    .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+    .q-header { display: flex; justify-content: space-between; margin-bottom: 16px; align-items: center; }
+    .q-block { font-size: 12px; font-weight: 700; color: var(--primary); text-transform: uppercase; background: var(--primary-light); padding: 4px 10px; border-radius: 6px; }
+    .q-number { font-family: var(--font-head); font-size: 20px; font-weight: 800; color: #cbd5e1; }
+    
+    .question-text { font-size: 17px; font-weight: 500; margin-bottom: 20px; }
+    .question-text b { font-family: 'Times New Roman', serif; font-size: 19px; font-style: italic; }
+
+    /* === Стили для разных типов ответов === */
+    .input-answer { width: 100%; padding: 14px 16px; border-radius: 12px; border: 2px solid var(--border); font-size: 16px; font-family: inherit; transition: all 0.2s; }
+    .input-answer:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); }
+
+    .checkbox-group { display: flex; flex-direction: column; gap: 10px; }
+    .checkbox-label { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border: 2px solid var(--border); border-radius: 12px; cursor: pointer; font-size: 15px; }
+    .checkbox-label:hover { background: var(--bg); }
+    .checkbox-label input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; }
+    .checkbox-label.selected { border-color: var(--primary); background: var(--primary-light); }
+
+    .match-container { display: flex; gap: 20px; }
+    .match-col { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .match-item { padding: 12px; border: 2px solid var(--border); border-radius: 10px; text-align: center; cursor: pointer; transition: all 0.2s; font-weight: 600; font-size: 15px; user-select: none; }
+    .match-item:hover { border-color: var(--primary); }
+    .match-item.selected { border-color: var(--primary); background: var(--primary-light); box-shadow: 0 0 0 3px rgba(79,127,255,0.2); }
+    .match-item.matched { background: var(--mint-light); border-color: var(--mint); color: #00875f; cursor: default; }
+    .match-item.matched::after { content: " ✓"; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-label { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border: 2px solid var(--border); border-radius: 12px; cursor: pointer; font-size: 16px; }
+    .option-label:hover { background: var(--bg); }
+    .option-label input[type="radio"] { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; }
+    .option-label.selected { border-color: var(--primary); background: var(--primary-light); }
+
+    /* ================= Кнопка ================= */
+    .submit-area { text-align: center; padding: 40px 0 80px; }
+    .btn-submit { background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border: none; padding: 16px 40px; border-radius: 12px; font-size: 17px; font-weight: 700; cursor: pointer; transition: all 0.2s; box-shadow: 0 8px 22px rgba(79,127,255,0.35); }
+    .btn-submit:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-submit:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; box-shadow: none; }
+
+    /* ================= Результаты ================= */
+    .results-screen { display: none; padding: 40px 0 80px; }
+    .results-screen.active { display: block; animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    .result-card { background: var(--surface); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-lg); text-align: center; border-top: 6px solid var(--primary); }
+    .result-emoji { font-size: 56px; display: block; margin-bottom: 16px; }
+    .result-score { font-size: 20px; color: var(--muted); margin-bottom: 24px; }
+    .result-score b { color: var(--primary); font-size: 28px; font-family: var(--font-head); }
+
+    .analysis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; margin-top: 32px; }
+    .analysis-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .analysis-box h3 { font-size: 16px; margin-bottom: 12px; display: flex; gap: 8px; align-items: center; }
+    .analysis-box ul { list-style: none; padding: 0; margin: 0; }
+    .analysis-box li { font-size: 14px; margin-bottom: 8px; padding-left: 24px; position: relative; }
+    .analysis-box.good h3 { color: var(--mint); }
+    .analysis-box.good li::before { content: "✓"; position: absolute; left: 0; color: var(--mint); font-weight: 800; }
+    .analysis-box.bad h3 { color: var(--error); }
+    .analysis-box.bad li::before { content: "✕"; position: absolute; left: 0; color: var(--error); font-weight: 800; }
+
+    .btn-dashboard { display: inline-flex; margin-top: 32px; background: var(--text); color: #fff; padding: 16px 36px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+    .btn-dashboard:hover { background: var(--primary); color: #fff; }
+
+    @media (max-width: 600px) {
+      .analysis-grid, .match-container { grid-template-columns: 1fr; flex-direction: column; }
+      .result-card { padding: 24px; }
+      .question-card { padding: 20px; }
+      .progress-container { top: 61px; }
+    }
+    /* ================= Стиль для логотипа-картинки ================= */
+    .logo-img {
+      height: 38px; /* Высота под размер старого квадратика */
+      width: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 8px; /* Скругление, если нужно */
+    }
+    
+    /* Настройка для темного подвала (чтобы логотип не слился с фоном) */
+    footer .logo-img {
+      height: 42px;
+      background-color: #ffffff; /* Белая подложка */
+      padding: 4px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Логотип" class="logo-img">
+        <span>Математика<span class="logo-pro">Pro</span></span>
+      </a>
+      <a href="dashboard.html" style="font-weight: 600; font-size: 14px;">В Личный кабинет</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="quizScreen">
+      <div style="padding: 40px 0 24px; text-align: center;">
+        <h1>Диагностика ЕГЭ (База)</h1>
+        <p style="color: var(--muted);">Выполни задания из разных разделов экзамена. Не переживай, если что-то не помнишь — это нужно, чтобы построить твой личный маршрут</p>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-text" id="progressText">Заданий выполнено: 0 из 10</div>
+      </div>
+
+      <form id="diagnosticForm">
+        
+        <!-- Q1: Вычисления -->
+        <div class="question-card">
+          <div class="q-header"><span class="q-block">Вычисления</span><span class="q-number">01</span></div>
+          <div class="question-text">Найдите значение выражения: <b>(1,5 - 0,3) · 2,4</b></div>
+          <input type="text" name="q1" class="input-answer" placeholder="Ваш ответ..." data-correct="2.88" data-topic="numbers" autocomplete="off">
+        </div>
+
+        <!-- Q2: Уравнения -->
+        <div class="question-card">
+          <div class="q-header"><span class="q-block">Уравнения</span><span class="q-number">02</span></div>
+          <div class="question-text">Решите уравнение: <b>√(3x - 8) = 2</b></div>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="q2" value="4" data-correct="true" data-topic="algebra"> 4 </label>
+            <label class="option-label"><input type="radio" name="q2" value="5" data-correct="false" data-topic="algebra"> 5 </label>
+            <label class="option-label"><input type="radio" name="q2" value="6" data-correct="false" data-topic="algebra"> 6 </label>
+            <label class="option-label"><input type="radio" name="q2" value="1.33" data-correct="false" data-topic="algebra"> 4/3 </label>
+          </div>
+        </div>
+
+        <!-- Q3: Функции (Матчинг) -->
+        <div class="question-card">
+          <div class="q-header"><span class="q-block">Функции</span><span class="q-number">03</span></div>
+          <div class="question-text">Сопоставьте формулу функции и её описание (нажмите на формулу, затем на описание):</div>
+          <div class="match-container" id="matchQ3">
+            <div class="match-col" data-side="left">
+              <div class="match-item" data-match="1">y = log₂(x)</div>
+              <div class="match-item" data-match="2">y = 2^x</div>
+              <div class="match-item" data-match="3">y = x³</div>
+            </div>
+            <div class="match-col" data-side="right">
+              <div class="match-item" data-match="2">📈 Показательная (растет)</div>
+              <div class="match-item" data-match="3">📉 Кубическая парабола</div>
+              <div class="match-item" data-match="1">↗️ Логарифмическая</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q4: Планиметрия -->
+        <div class="question-card">
+          <div class="q-header"><span class="q-block">Геометрия</span><span class="q-number">04</span></div>
+          <div class="question-text">В прямоугольном треугольнике катеты равны <b>5 и 12</b>. Найдите гипотенузу.</div>
+          <input type="text" name="q4" class="input-answer" placeholder="Введите число..." data-correct="13" data-topic="geometry" autocomplete="off">
+        </div>
+
+        <!-- Q5: Вероятность -->
+        <div class="question-card">
+          <div class="q-header"><span class="q-block">Вероятность</span><span class="q-number">05</span></div>
+          <div class="question-text">В классе 30 учеников, из них 12 — мальчики. Найдите вероятность того, что случайно выбранный ученик окажется девочкой.</div>
+          <input type="text" name="q5" class="input-answer" placeholder="Например: 0.6" data-correct="0.6" data-topic="probability" autocomplete="off">
+        </div>
+
+        <!-- Q6: Текстовая задача (Проценты) -->
+        <div class="question-card">
+          <div class="q-header"><span class="q-block">Текстовые задачи</span><span class="q-number">06</span></div>
+          <div class="question-text">Рубашка стоила 800 рублей. На нее действует скидка 15%. Сколько рублей стоит рубашка со скидкой?</div>
+          <input type="text" name="q6" class="input-answer" placeholder="Сумма в рублях..." data-correct="680" data-topic="numbers" autocomplete="off">
+        </div>
+
+        <!-- Q7: Стереометрия -->
+        <div class="question-card">
+          <div class="q-header"><span class="q-block">Стереометрия</span><span class="q-number">07</span></div>
+          <div class="question-text">Объем куба равен <b>64</b>. Найдите площадь его поверхности.</div>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="q7" value="16" data-correct="false" data-topic="geometry"> 16 </label>
+            <label class="option-label"><input type="radio" name="q7" value="64" data-correct="false" data-topic="geometry"> 64 </label>
+            <label class="option-label"><input type="radio" name="q7" value="96" data-correct="true" data-topic="geometry"> 96 </label>
+            <label class="option-label"><input type="radio" name="q7" value="128" data-correct="false" data-topic="geometry"> 128 </label>
+          </div>
+        </div>
+
+        <!-- Q8: Множественный выбор (Логика/Геометрия) -->
+        <div class="question-card">
+          <div class="q-header"><span class="q-block">Логика и анализ</span><span class="q-number">08</span></div>
+          <div class="question-text">Выберите <b>все верные</b> утверждения:</div>
+          <div class="checkbox-group">
+            <label class="checkbox-label"><input type="checkbox" name="q8" value="a" data-topic="algebra"> Квадратный корень из 16 равен 4 </label>
+            <label class="checkbox-label"><input type="checkbox" name="q8" value="b" data-topic="algebra"> Число Пи меньше 3 </label>
+            <label class="checkbox-label"><input type="checkbox" name="q8" value="c" data-topic="geometry"> Любой квадрат является прямоугольником </label>
+            <label class="checkbox-label"><input type="checkbox" name="q8" value="d" data-topic="geometry"> Сумма углов треугольника равна 180° </label>
+          </div>
+        </div>
+
+        <!-- Q9: Стереометрия (Цилиндр) -->
+        <div class="question-card">
+          <div class="q-header"><span class="q-block">Стереометрия</span><span class="q-number">09</span></div>
+          <div class="question-text">Цилиндр имеет радиус основания <b>2</b> и высоту <b>5</b>. Найдите его объем, деленный на <b>π</b>.</div>
+          <input type="text" name="q9" class="input-answer" placeholder="Введите число..." data-correct="20" data-topic="geometry" autocomplete="off">
+        </div>
+
+        <!-- Q10: Прикладная задача -->
+        <div class="question-card">
+          <div class="q-header"><span class="q-block">Прикладная математика</span><span class="q-number">10</span></div>
+          <div class="question-text">Автомобиль проехал 120 км. Расход топлива составляет 8 литров на 100 км. Литр бензина стоит 50 рублей. Сколько рублей потратил водитель на бензин?</div>
+          <input type="text" name="q10" class="input-answer" placeholder="Сумма в рублях..." data-correct="480" data-topic="numbers" autocomplete="off">
+        </div>
+
+      </form>
+
+      <div class="submit-area">
+        <button type="button" class="btn-submit" id="submitBtn" disabled>Завершить диагностику</button>
+      </div>
+    </div>
+
+    <!-- Экран результатов -->
+    <div class="results-screen" id="resultsScreen">
+      <div class="result-card">
+        <span class="result-emoji" id="resultEmoji">🎉</span>
+        <h1>Анализ завершен!</h1>
+        <div class="result-score">Набрано баллов: <b id="scoreValue">0</b> из 10</div>
+        <p style="color: var(--muted); max-width: 600px; margin: 0 auto 24px;" id="resultSummary">
+          Мы проанализировали твои ответы и составили карту пробелов.
+        </p>
+
+        <div class="analysis-grid">
+          <div class="analysis-box good">
+            <h3><span>💪</span> Отлично получается</h3>
+            <ul id="strongList"></ul>
+          </div>
+          <div class="analysis-box bad">
+            <h3><span>🎯</span> Требует внимания</h3>
+            <ul id="weakList"></ul>
+          </div>
+        </div>
+
+        <a href="dashboard.html" class="btn-dashboard">Перейти к обучению →</a>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const form = document.getElementById('diagnosticForm');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const submitBtn = document.getElementById('submitBtn');
+    const totalQuestions = 10;
+
+    // === 1. Интерактивный матчинг (Q3) ===
+    const matchContainer = document.getElementById('matchQ3');
+    let selectedItem = null;
+    let matchesFound = 0;
+
+    matchContainer.querySelectorAll('.match-item').forEach(item => {
+      item.addEventListener('click', function() {
+        if (this.classList.contains('matched')) return;
+
+        if (!selectedItem) {
+          selectedItem = this;
+          this.classList.add('selected');
+        } else {
+          if (selectedItem === this) {
+            this.classList.remove('selected');
+            selectedItem = null;
+            return;
+          }
+          if (selectedItem.parentElement.dataset.side === this.parentElement.dataset.side) {
+            selectedItem.classList.remove('selected');
+            selectedItem = this;
+            this.classList.add('selected');
+          } else {
+            if (selectedItem.dataset.match === this.dataset.match) {
+              selectedItem.classList.remove('selected');
+              selectedItem.classList.add('matched');
+              this.classList.add('matched');
+              matchesFound++;
+              checkProgress();
+            } else {
+              this.style.borderColor = 'var(--error)';
+              selectedItem.style.borderColor = 'var(--error)';
+              const temp = selectedItem;
+              setTimeout(() => {
+                this.style.borderColor = 'var(--border)';
+                temp.style.borderColor = 'var(--border)';
+                temp.classList.remove('selected');
+              }, 500);
+            }
+            selectedItem = null;
+          }
+        }
+      });
+    });
+
+    // === 2. Подсветка чекбоксов (Q8) ===
+    document.querySelectorAll('.checkbox-label').forEach(label => {
+      label.addEventListener('change', function() {
+        if (this.querySelector('input').checked) {
+          this.classList.add('selected');
+        } else {
+          this.classList.remove('selected');
+        }
+      });
+    });
+
+    // === 3. Проверка прогресса ===
+    form.addEventListener('change', checkProgress);
+    form.querySelectorAll('input[type="text"]').forEach(input => {
+      input.addEventListener('input', checkProgress);
+    });
+
+    function checkProgress() {
+      let answered = 0;
+
+      const textInputs = ['q1', 'q4', 'q5', 'q6', 'q9', 'q10'];
+      textInputs.forEach(name => {
+        if (form.querySelector(`input[name="${name}"]`).value.trim() !== '') answered++;
+      });
+
+      if (form.querySelector('input[name="q2"]:checked')) answered++;
+      if (form.querySelector('input[name="q7"]:checked')) answered++;
+      if (form.querySelector('input[name="q8"]:checked')) answered++;
+      if (matchesFound === 3) answered++;
+
+      const pct = (answered / totalQuestions) * 100;
+      progressFill.style.width = pct + '%';
+      progressText.textContent = `Заданий выполнено: ${answered} из ${totalQuestions}`;
+
+      if (answered === totalQuestions) {
+        submitBtn.disabled = false;
+        submitBtn.style.background = 'linear-gradient(135deg, var(--primary), var(--violet))';
+        submitBtn.style.color = '#fff';
+        submitBtn.style.cursor = 'pointer';
+      } else {
+        submitBtn.disabled = true;
+        submitBtn.style.background = 'var(--border)';
+        submitBtn.style.color = 'var(--muted)';
+      }
+    }
+
+    // === 4. Обработка результатов ===
+    submitBtn.addEventListener('click', () => {
+      submitBtn.textContent = 'Анализируем...';
+      submitBtn.disabled = true;
+
+      setTimeout(() => {
+        let score = 0;
+        // Темы для Базового ЕГЭ
+        const topics = { numbers: false, algebra: false, geometry: false, probability: false };
+        const topicNames = { 
+          numbers: 'Вычисления и текстовые задачи', 
+          algebra: 'Уравнения и функции', 
+          geometry: 'Планиметрия и стереометрия', 
+          probability: 'Вероятность' 
+        };
+
+        // Проверка текстовых ответов
+        const textInputs = ['q1', 'q4', 'q5', 'q6', 'q9', 'q10'];
+        textInputs.forEach(name => {
+          const input = form.querySelector(`input[name="${name}"]`);
+          const val = input.value.trim().replace(',', '.'); 
+          // Для q1 (2.88) и q5 (0.6) делаем нестрогое сравнение с плавающей точкой
+          if (parseFloat(val) === parseFloat(input.dataset.correct)) {
+            score++;
+            topics[input.dataset.topic] = true;
+          }
+        });
+
+        // Проверка радио
+        ['q2', 'q7'].forEach(name => {
+          const checked = form.querySelector(`input[name="${name}"]:checked`);
+          if (checked && checked.dataset.correct === 'true') {
+            score++;
+            topics[checked.dataset.topic] = true;
+          }
+        });
+
+        // Проверка Q8 (Множественный выбор: a, c, d)
+        const q8_checked = Array.from(form.querySelectorAll('input[name="q8"]:checked')).map(i => i.value);
+        const q8_correct = q8_checked.includes('a') && q8_checked.includes('c') && q8_checked.includes('d') && !q8_checked.includes('b');
+        if (q8_correct) {
+          score++;
+          topics.geometry = true; 
+          topics.algebra = true; // Так как там был вопрос про корень
+        }
+
+        // Проверка Q3 (Матчинг)
+        if (matchesFound === 3) {
+          score++;
+          topics.algebra = true; 
+        }
+
+        // Вывод баллов
+        document.getElementById('scoreValue').textContent = score;
+
+        const strongList = document.getElementById('strongList');
+        const weakList = document.getElementById('weakList');
+        strongList.innerHTML = '';
+        weakList.innerHTML = '';
+
+        let hasStrong = false;
+        let hasWeak = false;
+
+        for (const [key, isStrong] of Object.entries(topics)) {
+          if (isStrong) {
+            strongList.innerHTML += `<li>${topicNames[key]}</li>`;
+            hasStrong = true;
+          } else {
+            weakList.innerHTML += `<li>${topicNames[key]}</li>`;
+            hasWeak = true;
+          }
+        }
+
+        const summary = document.getElementById('resultSummary');
+        if (score >= 8) {
+          document.getElementById('resultEmoji').textContent = '🚀';
+          summary.innerHTML = `<strong>Отличный уровень!</strong> База усвоена на твердую 5. Тебе нужно лишь поддерживать форму и тренировать скорость решения.`;
+        } else if (score >= 5) {
+          document.getElementById('resultEmoji').textContent = '👍';
+          summary.innerHTML = `<strong>Хорошая база.</strong> Но есть темы, где ты теряешь баллы. Скорее всего, это геометрия или сложные текстовые задачи.`;
+        } else {
+          document.getElementById('resultEmoji').textContent = '💪';
+          summary.innerHTML = `<strong>Нужна системная работа.</strong> Базовые вычисления и алгоритмы пока даются с трудом. Начнем с самых основ.`;
+        }
+
+        if (!hasStrong) strongList.innerHTML = '<li>Пока не выявлены</li>';
+        if (!hasWeak) weakList.innerHTML = '<li>Отлично! Все темы усвоены</li>';
+
+        localStorage.setItem('diagCompleted', 'true');
+        localStorage.setItem('diagScore', score);
+
+        document.getElementById('quizScreen').style.display = 'none';
+        document.getElementById('resultsScreen').classList.add('active');
+        window.scrollTo(0, 0);
+
+      }, 800);
+    });
+  </script>
+</body>
+</html>

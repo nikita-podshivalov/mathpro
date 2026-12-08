@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f7fff" />
+  <title>4.2.2. Дробно-рациональные функции | МатематикаPro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= Переменные ================= */
+    :root {
+      --primary: #4f7fff; --primary-dark: #2d5be3; --primary-light: #eaf0ff;
+      --violet: #7c5cff; --violet-light: #f0ecff; --mint: #00c896; --mint-light: #e0fbf1;
+      --accent: #ff9f43; --accent-light: #fff3e2; --error: #ff5b6e; --error-light: #ffe8eb;
+      --bg: #f7f9fc; --surface: #ffffff; --text: #141a2e; --muted: #5a6678; --border: #e4e9f2;
+      --radius: 16px; --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(20,40,80,0.05); --shadow: 0 8px 28px rgba(20,40,80,0.08); --shadow-lg: 0 20px 50px rgba(20,40,80,0.12);
+      --font-body: "Inter", sans-serif; --font-head: "Unbounded", sans-serif;
+    }
+
+    /* ================= Базовые стили ================= */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.65; font-size: 17px; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 16px; }
+    h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; }
+    h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; }
+    h3 { font-size: 19px; font-weight: 600; }
+    p { margin: 0 0 14px; }
+    a { color: var(--primary); text-decoration: none; transition: color .15s ease; }
+    .container { width: 100%; max-width: 940px; margin: 0 auto; padding: 0 20px; }
+
+    .logo-img { height: 40px; width: 40px; object-fit: cover; border-radius: 50%; display: block; }
+    footer .logo-img { height: 46px; width: 46px; }
+
+    header.site-header { position: sticky; top: 0; background: rgba(255,255,255,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 940px; margin: 0 auto; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--text); }
+    .logo-pro { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-ghost { color: var(--text); font-weight: 600; font-size: 15px; padding: 11px 18px; border-radius: 10px; transition: 0.2s; }
+    .btn-ghost:hover { background: var(--bg); color: var(--primary-dark); }
+
+    .breadcrumbs-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .breadcrumbs { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .breadcrumbs a { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; transition: all .15s ease; }
+    .breadcrumbs a:hover { color: var(--primary); background: var(--primary-light); }
+    .breadcrumbs .sep { color: var(--border); font-weight: 700; }
+    .breadcrumbs .current { color: var(--text); font-weight: 600; padding: 4px 8px; }
+
+    .reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--violet)); z-index: 101; width: 0; transition: width .1s linear; }
+    .sticky-modules { position: sticky; top: 66px; background: var(--bg); z-index: 90; padding: 10px 0; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .modules-track { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .modules-track::-webkit-scrollbar { display: none; }
+    .module-pill { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; transition: all 0.3s; }
+    .module-pill.active { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+    .module-pill.done { background: var(--mint-light); color: #00875f; border-color: var(--mint); }
+
+    .lesson-header { padding: 30px 0 20px; }
+    .lesson-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-light); color: var(--primary-dark); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
+    .lesson-header h1 .num { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .lesson-lead { color: var(--muted); font-size: 18px; max-width: 720px; }
+    
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+    .card h2 { display: flex; align-items: center; gap: 12px; }
+    .card h2 .h2-num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; font-family: var(--font-head); font-size: 15px; font-weight: 800; flex-shrink: 0; }
+
+    .math { font-family: 'Times New Roman', serif; font-size: 19px; font-style: italic; line-height: 2; }
+    .formula-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; font-size: 20px; margin: 16px 0; font-family: 'Times New Roman', serif; font-style: italic; }
+
+    /* Визуализация графиков */
+    .visual-box { background: #fff; border: 2px solid var(--border); border-radius: var(--radius); padding: 20px; margin: 20px 0; text-align: center; overflow-x: auto; }
+    .visual-box svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+
+    .figure-caption {
+      margin: 10px 0 0;
+      font-family: 'Times New Roman', serif;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ====== Стили для чёрно-белых графиков ====== */
+    .fig-axis { stroke: #000; stroke-width: 1.5; fill: none; }
+    .fig-axis-arrow { fill: #000; }
+    .fig-axis-label { font-family: 'Times New Roman', serif; font-size: 17px; font-style: italic; font-weight: 700; fill: #000; }
+    .fig-tick-label { font-family: Arial, sans-serif; font-size: 13px; fill: #000; }
+    .fig-curve { fill: none; stroke: #000; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .fig-point { fill: #000; }
+    .fig-hole { fill: #fff; stroke: #000; stroke-width: 2; }
+    .fig-guide { stroke: #000; stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+    .fig-asymptote { stroke: #000; stroke-width: 1.2; stroke-dasharray: 6 4; fill: none; }
+    .fig-line-a { stroke: #000; stroke-width: 1.8; stroke-dasharray: 2 3; fill: none; }
+    .fig-line-b { stroke: #000; stroke-width: 1.8; stroke-dasharray: 8 3 3 3; fill: none; }
+    .fig-annot { font-family: 'Times New Roman', serif; font-size: 15px; font-style: italic; fill: #000; }
+
+    .callout { margin-top: 24px; padding: 20px 22px; background: var(--accent-light); border: 1px solid #ffe2b8; border-radius: var(--radius); border-left: 4px solid var(--accent); display: flex; gap: 14px; }
+    .callout .callout-icon { font-size: 22px; flex-shrink: 0; }
+    .callout .callout-body { font-size: 15px; line-height: 1.6; }
+    .callout .callout-title { display: block; font-family: var(--font-head); font-weight: 700; font-size: 14px; color: #8a4a00; text-transform: uppercase; margin-bottom: 4px; }
+
+    .practice-box { background: linear-gradient(160deg, #f4f7ff 0%, #ffffff 100%); border: 2px solid var(--primary-light); border-radius: var(--radius-lg); padding: 28px; margin-top: 32px; }
+    .practice-box h3 { color: var(--primary-dark); font-size: 18px; display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .question { background: var(--surface); padding: 20px; border-radius: var(--radius); margin-bottom: 16px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+    .question > p { font-weight: 600; margin-bottom: 12px; font-size: 16px; }
+
+    .input-answer { width: 100%; max-width: 300px; padding: 12px 16px; border-radius: 10px; border: 2px solid var(--border); font-size: 16px; font-family: inherit; transition: all 0.2s; }
+    .input-answer:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-label { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border: 2px solid var(--border); border-radius: 12px; cursor: pointer; font-size: 17px; background: #fff; transition: all 0.2s; line-height: 1.2; }
+    .option-label:hover { background: var(--bg); border-color: #c9d6ea; }
+    .option-label input[type="radio"] { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; margin: 0; flex-shrink: 0; }
+    .option-label.correct { border-color: var(--mint); background: var(--mint-light); }
+    .option-label.incorrect { border-color: var(--error); background: var(--error-light); }
+
+    .quiz-feedback { margin-top: 10px; font-weight: 600; font-size: 14px; display: none; padding: 8px 12px; border-radius: 8px; }
+    .quiz-feedback.show { display: block; }
+    .feedback-success { color: #00875f; background: var(--mint-light); }
+    .feedback-error { color: #c92a2a; background: var(--error-light); }
+
+    .btn-check { background: var(--primary); color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; width: 100%; margin-top: 12px; }
+    .btn-check:hover { background: var(--primary-dark); }
+    .btn-check:disabled { background: var(--mint); cursor: default; }
+
+    .lesson-nav { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 64px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .btn { display: inline-flex; justify-content: center; align-items: center; padding: 14px 26px; border-radius: 12px; font-weight: 700; font-size: 16px; transition: all .2s; text-decoration: none; flex: 1; }
+    .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-light); border-color: var(--primary); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border: 2px solid transparent; box-shadow: 0 4px 12px rgba(79,127,255,0.2); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79,127,255,0.3); color: #fff; }
+    #nextBtn:disabled { background: #e4e9f2; color: #a5b1c6; cursor: not-allowed; box-shadow: none; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: all .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+      .practice-box { padding: 20px; }
+      .lesson-nav { flex-direction: column-reverse; }
+      .option-label { font-size: 16px; padding: 12px 14px; }
+    }
+
+    /* Дроби для формул */
+    .frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 4px; font-family: 'Times New Roman', serif; font-style: italic; font-size: 18px; line-height: 1.1; white-space: nowrap; }
+    .frac-top { display: block; border-bottom: 1.5px solid var(--text); padding: 0 4px; }
+    .frac-bottom { display: block; padding: 0 4px; }
+  </style>
+</head>
+<body>
+
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Логотип" class="logo-img">
+        <span class="logo-text">Математика<span class="logo-pro">Pro</span></span>
+      </a>
+      <a href="dashboard.html" class="btn-ghost">В личный кабинет</a>
+    </div>
+  </header>
+
+  <div class="breadcrumbs-bar">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="dashboard.html">Личный кабинет</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="oge-block-4.html">Блок 4. Функции</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="current" aria-current="page">4.2.2. Дробно-рациональные функции</span>
+      </nav>
+    </div>
+  </div>
+
+  <div class="sticky-modules">
+    <div class="container">
+      <div class="modules-track">
+        <div class="module-pill" id="pill-1">1. Гипербола</div>
+        <div class="module-pill" id="pill-2">2. Сдвиги</div>
+        <div class="module-pill" id="pill-3">3. Выколотая точка</div>
+        <div class="module-pill" id="pill-4">4. Прямая с точкой</div>
+        <div class="module-pill" id="pill-5">5. Формат ОГЭ</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    
+    <div class="lesson-header reveal">
+      <span class="lesson-tag">Блок 4. Функции и графики</span>
+      <h1><span class="num">4.2.2.</span> Дробно-рациональные функции</h1>
+      <p class="lesson-lead">В Задании 22 ОГЭ часто дают функцию, которую можно упростить, но при этом одна точка «выкалывается» из графика. Разберем этот классический сценарий.</p>
+    </div>
+
+    <!-- ================= МОДУЛЬ 1 ================= -->
+    <article class="card reveal" id="module-1">
+      <h2><span class="h2-num">1</span> Базовая гипербола</h2>
+      <p>Функция вида <b>y = <span class="frac"><span class="frac-top">k</span><span class="frac-bottom">x</span></span></b> называется обратной пропорциональностью. Её график — гипербола.</p>
+      <p>У гиперболы есть <b>асимптоты</b> — линии, к которым график бесконечно приближается, но никогда их не касается. Для базовой гиперболы это оси X и Y.</p>
+      
+      <div class="visual-box">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="График функции y = 2/x, гипербола с ветвями в первой и третьей координатных четвертях, отмечена точка (2; 1)">
+          <defs>
+            <pattern id="grid-m1" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ebebeb" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="300" fill="url(#grid-m1)"/>
+
+          <line x1="20" y1="150" x2="388" y2="150" class="fig-axis"/>
+          <polygon points="392,150 382,146 382,154" class="fig-axis-arrow"/>
+          <line x1="200" y1="288" x2="200" y2="12" class="fig-axis"/>
+          <polygon points="200,8 196,18 204,18" class="fig-axis-arrow"/>
+
+          <text x="392" y="166" class="fig-axis-label" text-anchor="middle">x</text>
+          <text x="207" y="20" class="fig-axis-label">y</text>
+
+          <line x1="120" y1="146" x2="120" y2="154" class="fig-axis"/>
+          <text x="120" y="170" class="fig-tick-label" text-anchor="middle">−4</text>
+          <line x1="160" y1="146" x2="160" y2="154" class="fig-axis"/>
+          <text x="160" y="170" class="fig-tick-label" text-anchor="middle">−2</text>
+          <line x1="240" y1="146" x2="240" y2="154" class="fig-axis"/>
+          <text x="240" y="170" class="fig-tick-label" text-anchor="middle">2</text>
+          <line x1="280" y1="146" x2="280" y2="154" class="fig-axis"/>
+          <text x="280" y="170" class="fig-tick-label" text-anchor="middle">4</text>
+
+          <line x1="196" y1="70" x2="204" y2="70" class="fig-axis"/>
+          <text x="190" y="74" class="fig-tick-label" text-anchor="end">4</text>
+          <line x1="196" y1="110" x2="204" y2="110" class="fig-axis"/>
+          <text x="190" y="114" class="fig-tick-label" text-anchor="end">2</text>
+          <line x1="196" y1="190" x2="204" y2="190" class="fig-axis"/>
+          <text x="190" y="194" class="fig-tick-label" text-anchor="end">−2</text>
+          <line x1="196" y1="230" x2="204" y2="230" class="fig-axis"/>
+          <text x="190" y="234" class="fig-tick-label" text-anchor="end">−4</text>
+
+          <text x="207" y="166" class="fig-tick-label">O</text>
+
+          <polyline class="fig-curve" points="
+            208,50 210,70 214,92.86 216,100 220,110 224,116.67 230,123.33
+            240,130 250,134 260,136.67 280,140 300,142 320,143.33 360,145"/>
+
+          <polyline class="fig-curve" points="
+            40,155 80,156.67 120,160 160,170 180,190 184,200
+            186,207.14 190,230 192,250"/>
+
+          <line x1="240" y1="130" x2="240" y2="150" class="fig-guide"/>
+          <line x1="200" y1="130" x2="240" y2="130" class="fig-guide"/>
+          <circle cx="240" cy="130" r="4.5" class="fig-point"/>
+
+          <!-- ИСПРАВЛЕНО: подпись «y = 2/x» настоящей дробью -->
+          <text x="305" y="42" class="fig-annot">y =</text>
+          <text x="335" y="34" class="fig-annot" text-anchor="middle">2</text>
+          <line x1="330" y1="38" x2="340" y2="38" stroke="#000" stroke-width="1.2"/>
+          <text x="335" y="52" class="fig-annot" text-anchor="middle">x</text>
+        </svg>
+        <p class="figure-caption">График функции <b>y = <span class="frac"><span class="frac-top">2</span><span class="frac-bottom">x</span></span></b></p>
+      </div>
+
+      <div class="practice-box" id="practice-1">
+        <h3>✍️ Практика №1</h3>
+        <div class="question">
+          <p>1. В каких координатных четвертях расположен график функции <b>y = <span class="frac"><span class="frac-top">−5</span><span class="frac-bottom">x</span></span></b>?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m1_q1" value="1"> В 1-й и 3-й</label>
+            <label class="option-label"><input type="radio" name="m1_q1" value="2" data-correct="true"> Во 2-й и 4-й</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(1)">Проверить модуль 1</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 2 ================= -->
+    <article class="card reveal" id="module-2" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">2</span> Сдвиги гиперболы</h2>
+      <p>Если к функции прибавить число снаружи или внутри, график сдвинется, а вместе с ним сдвинутся и асимптоты.</p>
+      <ul>
+        <li><b>y = <span class="frac"><span class="frac-top">k</span><span class="frac-bottom">x - a</span></span> + b</b></li>
+        <li>Вертикальная асимптота сдвинется в точку <b>x = a</b> (знаменатель не равен нулю).</li>
+        <li>Горизонтальная асимптота сдвинется в точку <b>y = b</b>.</li>
+      </ul>
+      
+<div class="visual-box">
+  <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="График функции y = 2/(x − 1) + 2 с вертикальной асимптотой x = 1 и горизонтальной асимптотой y = 2">
+    <defs>
+      <pattern id="grid-m2" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ebebeb" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="400" height="300" fill="url(#grid-m2)"/>
+
+    <line x1="20" y1="150" x2="388" y2="150" class="fig-axis"/>
+    <polygon points="392,150 382,146 382,154" class="fig-axis-arrow"/>
+    <line x1="200" y1="288" x2="200" y2="12" class="fig-axis"/>
+    <polygon points="200,8 196,18 204,18" class="fig-axis-arrow"/>
+
+    <text x="392" y="166" class="fig-axis-label" text-anchor="middle">x</text>
+    <text x="207" y="20" class="fig-axis-label">y</text>
+
+    <line x1="120" y1="146" x2="120" y2="154" class="fig-axis"/>
+    <text x="120" y="170" class="fig-tick-label" text-anchor="middle">−4</text>
+    <line x1="160" y1="146" x2="160" y2="154" class="fig-axis"/>
+    <text x="160" y="170" class="fig-tick-label" text-anchor="middle">−2</text>
+    <line x1="240" y1="146" x2="240" y2="154" class="fig-axis"/>
+    <text x="240" y="170" class="fig-tick-label" text-anchor="middle">2</text>
+    <line x1="280" y1="146" x2="280" y2="154" class="fig-axis"/>
+    <text x="280" y="170" class="fig-tick-label" text-anchor="middle">4</text>
+
+    <line x1="196" y1="70" x2="204" y2="70" class="fig-axis"/>
+    <text x="190" y="74" class="fig-tick-label" text-anchor="end">4</text>
+    <line x1="196" y1="110" x2="204" y2="110" class="fig-axis"/>
+    <text x="190" y="114" class="fig-tick-label" text-anchor="end">2</text>
+    <line x1="196" y1="190" x2="204" y2="190" class="fig-axis"/>
+    <text x="190" y="194" class="fig-tick-label" text-anchor="end">−2</text>
+
+    <text x="207" y="166" class="fig-tick-label">O</text>
+
+    <line x1="220" y1="12" x2="220" y2="288" class="fig-asymptote"/>
+    <line x1="20" y1="110" x2="388" y2="110" class="fig-asymptote"/>
+
+    <text x="235" y="28" class="fig-annot">x = 1</text>
+    <text x="30" y="104" class="fig-annot">y = 2</text>
+
+    <!-- ИСПРАВЛЕНА ЛЕВАЯ ВЕТВЬ: 210,170 → 210,190 + добавлена 212,210 -->
+    <polyline class="fig-curve" points="
+      40,114.44 60,115 80,115.71 100,116.67 120,118 140,120
+      160,123.33 180,130 190,136.67 200,150
+      206,167.14 210,190 212,210 214,243.33"/>
+
+    <!-- ИСПРАВЛЕНА ПРАВАЯ ВЕТВЬ: 234,42.86 → 234,52.86 + добавлены 228,10 и 230,30 -->
+    <polyline class="fig-curve" points="
+      228,10 230,30 232,43.33 234,52.86 236,60 240,70
+      250,83.33 260,90 280,96.67 300,100 320,102 360,104.44"/>
+
+    <circle cx="240" cy="70" r="4.5" class="fig-point"/>
+
+    <text x="278" y="46" class="fig-annot">y =</text>
+    <text x="315" y="38" class="fig-annot" text-anchor="middle">2</text>
+    <line x1="300" y1="42" x2="330" y2="42" stroke="#000" stroke-width="1.2"/>
+    <text x="315" y="56" class="fig-annot" text-anchor="middle">x − 1</text>
+    <text x="335" y="46" class="fig-annot">+ 2</text>
+  </svg>
+        <p class="figure-caption">График функции <b>y = <span class="frac"><span class="frac-top">2</span><span class="frac-bottom">x - 1</span></span>+ 2</b></p>
+</div>
+      <div class="practice-box" id="practice-2">
+        <h3>✍️ Практика №2</h3>
+        <div class="question">
+          <p>1. Какая вертикальная асимптота у графика <b>y = <span class="frac"><span class="frac-top">3</span><span class="frac-bottom">x + 2</span></span> − 1</b>?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m2_q1" value="1"> x = 2</label>
+            <label class="option-label"><input type="radio" name="m2_q1" value="2" data-correct="true"> x = -2</label>
+            <label class="option-label"><input type="radio" name="m2_q1" value="3"> x = -1</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(2)">Проверить модуль 2</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 3 ================= -->
+    <article class="card reveal" id="module-3" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">3</span> Выколотая точка (Главная фишка ОГЭ)</h2>
+      <p>В ОГЭ часто дают дробь, где числитель можно разложить на множители и сократить со знаменателем.</p>
+      <p>Например: <b>y = <span class="frac"><span class="frac-top">x² - 4</span><span class="frac-bottom">x - 2</span></span></b>.</p>
+      
+      <p>1) Раскладываем числитель по формуле разности квадратов: <span class="math">x² - 4 = (x - 2)(x + 2)</span>.<br>
+      2) Сокращаем дробь: получаем <span class="math">y = x + 2</span>.<br>
+      <b>НО!</b> Исходный знаменатель не может быть равен нулю, поэтому <b>x ≠ 2</b>.</p>
+      
+      <div class="callout" style="background: var(--error-light); border-color: #ffc9d1; border-left-color: var(--error);">
+        <span class="callout-icon">🚨</span>
+        <div class="callout-body">
+          <span class="callout-title" style="color: #c92a2a;">Внимание!</span>
+          Графиком будет прямая <b>y = x + 2</b>, но на ней нужно <b>выколоть</b> точку с координатой x = 2.
+        </div>
+      </div>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="График функции y = x + 2 с выколотой точкой (2; 4)">
+          <defs>
+            <pattern id="grid-m3" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ebebeb" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="300" fill="url(#grid-m3)"/>
+
+          <line x1="20" y1="150" x2="388" y2="150" class="fig-axis"/>
+          <polygon points="392,150 382,146 382,154" class="fig-axis-arrow"/>
+          <line x1="200" y1="288" x2="200" y2="12" class="fig-axis"/>
+          <polygon points="200,8 196,18 204,18" class="fig-axis-arrow"/>
+
+          <text x="392" y="166" class="fig-axis-label" text-anchor="middle">x</text>
+          <text x="207" y="20" class="fig-axis-label">y</text>
+
+          <line x1="120" y1="146" x2="120" y2="154" class="fig-axis"/>
+          <text x="120" y="170" class="fig-tick-label" text-anchor="middle">−4</text>
+          <line x1="160" y1="146" x2="160" y2="154" class="fig-axis"/>
+          <text x="160" y="170" class="fig-tick-label" text-anchor="middle">−2</text>
+          <line x1="240" y1="146" x2="240" y2="154" class="fig-axis"/>
+          <text x="240" y="170" class="fig-tick-label" text-anchor="middle">2</text>
+          <line x1="280" y1="146" x2="280" y2="154" class="fig-axis"/>
+          <text x="280" y="170" class="fig-tick-label" text-anchor="middle">4</text>
+
+          <line x1="196" y1="70" x2="204" y2="70" class="fig-axis"/>
+          <text x="190" y="74" class="fig-tick-label" text-anchor="end">4</text>
+          <line x1="196" y1="110" x2="204" y2="110" class="fig-axis"/>
+          <text x="190" y="114" class="fig-tick-label" text-anchor="end">2</text>
+          <line x1="196" y1="190" x2="204" y2="190" class="fig-axis"/>
+          <text x="190" y="194" class="fig-tick-label" text-anchor="end">−2</text>
+          <line x1="196" y1="230" x2="204" y2="230" class="fig-axis"/>
+          <text x="190" y="234" class="fig-tick-label" text-anchor="end">−4</text>
+
+          <text x="207" y="166" class="fig-tick-label">O</text>
+
+          <line x1="120" y1="190" x2="233.5" y2="76.5" class="fig-curve"/>
+          <line x1="246.5" y1="63.5" x2="280" y2="30" class="fig-curve"/>
+
+          <circle cx="240" cy="70" r="5.5" class="fig-hole"/>
+
+          <text x="288" y="34" class="fig-annot">y = x + 2</text>
+        </svg>
+        <p class="figure-caption">График функции y = x + 2 с выколотой точкой (2; 4)</p>
+      </div>
+
+      <div class="practice-box" id="practice-3">
+        <h3>✍️ Практика №3</h3>
+        <div class="question">
+          <p>1. При каком значении x будет выколотая точка на графике функции <b>y = <span class="frac"><span class="frac-top">x² - 9</span><span class="frac-bottom">x + 3</span></span></b>?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m3_q1" value="1"> x = 3</label>
+            <label class="option-label"><input type="radio" name="m3_q1" value="2" data-correct="true"> x = -3</label>
+            <label class="option-label"><input type="radio" name="m3_q1" value="3"> x = 0</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(3)">Проверить модуль 3</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 4 ================= -->
+    <article class="card reveal" id="module-4" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">4</span> Более сложные сокращения</h2>
+      <p>Иногда в числителе и знаменателе стоят многочлены, которые нужно разложить на множители, вынося общий множитель за скобки.</p>
+      
+      <p><strong>Пример:</strong> <span class="math">y = <span class="frac"><span class="frac-top">x² + 2x</span><span class="frac-bottom">x</span></span></span>.<br>
+      1) Выносим x в числителе: <span class="math">x(x + 2)</span>.<br>
+      2) Сокращаем на x: получаем <span class="math">y = x + 2</span>.<br>
+      3) ОДЗ: знаменатель x ≠ 0.<br>
+      Значит, график — прямая y = x + 2 с выколотой точкой при x = 0 (координата y = 2).</p>
+
+      <div class="practice-box" id="practice-4">
+        <h3>✍️ Практика №4</h3>
+        <div class="question">
+          <p>1. Упростите функцию <b>y = <span class="frac"><span class="frac-top">x² - 4x</span><span class="frac-bottom">x</span></span></b> и найдите ординату (y) выколотой точки.</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m4_q1" value="1"> y = 4</label>
+            <label class="option-label"><input type="radio" name="m4_q1" value="2" data-correct="true"> y = -4</label>
+            <label class="option-label"><input type="radio" name="m4_q1" value="3"> y = 0</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(4)">Проверить модуль 4</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 5 ================= -->
+    <article class="card reveal" id="module-5" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">5</span> Формат ОГЭ (Задание 22)</h2>
+      <p>Постройте график функции <span class="math">y = <span class="frac"><span class="frac-top">x² - 4</span><span class="frac-bottom">x - 2</span></span></span> и определите, при каких значениях <b>k</b> прямая <span class="math">y = kx</span> имеет с графиком ровно одну общую точку.</p>
+      
+      <p><strong>Шаг 1:</strong> Строим график функции.<br>
+      Упрощаем: <span class="math">y = x + 2</span> (при x ≠ 2). Это прямая, выколотая точка (2; 4).</p>
+      
+      <p><strong>Шаг 2:</strong> Анализируем прямую <span class="math">y = kx</span>.<br>
+      Это прямая, проходящая через начало координат (0; 0). Коэффициент <b>k</b> — это её наклон.</p>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="График функции y = x + 2 с выколотой точкой (2; 4) и две прямые: y = x параллельна графику, y = 2x проходит через выколотую точку">
+          <defs>
+            <pattern id="grid-m5" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ebebeb" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="400" height="300" fill="url(#grid-m5)"/>
+
+          <line x1="20" y1="150" x2="388" y2="150" class="fig-axis"/>
+          <polygon points="392,150 382,146 382,154" class="fig-axis-arrow"/>
+          <line x1="200" y1="288" x2="200" y2="12" class="fig-axis"/>
+          <polygon points="200,8 196,18 204,18" class="fig-axis-arrow"/>
+
+          <text x="392" y="166" class="fig-axis-label" text-anchor="middle">x</text>
+          <text x="207" y="20" class="fig-axis-label">y</text>
+
+          <line x1="120" y1="146" x2="120" y2="154" class="fig-axis"/>
+          <text x="120" y="170" class="fig-tick-label" text-anchor="middle">−4</text>
+          <line x1="160" y1="146" x2="160" y2="154" class="fig-axis"/>
+          <text x="160" y="170" class="fig-tick-label" text-anchor="middle">−2</text>
+          <line x1="240" y1="146" x2="240" y2="154" class="fig-axis"/>
+          <text x="240" y="170" class="fig-tick-label" text-anchor="middle">2</text>
+          <line x1="280" y1="146" x2="280" y2="154" class="fig-axis"/>
+          <text x="280" y="170" class="fig-tick-label" text-anchor="middle">4</text>
+
+          <line x1="196" y1="70" x2="204" y2="70" class="fig-axis"/>
+          <text x="190" y="74" class="fig-tick-label" text-anchor="end">4</text>
+          <line x1="196" y1="110" x2="204" y2="110" class="fig-axis"/>
+          <text x="190" y="114" class="fig-tick-label" text-anchor="end">2</text>
+          <line x1="196" y1="190" x2="204" y2="190" class="fig-axis"/>
+          <text x="190" y="194" class="fig-tick-label" text-anchor="end">−2</text>
+          <line x1="196" y1="230" x2="204" y2="230" class="fig-axis"/>
+          <text x="190" y="234" class="fig-tick-label" text-anchor="end">−4</text>
+
+          <text x="207" y="166" class="fig-tick-label">O</text>
+
+          <line x1="160" y1="190" x2="280" y2="70" class="fig-line-a"/>
+          <text x="284" y="72" class="fig-annot">y = x (k = 1)</text>
+
+          <line x1="180" y1="190" x2="260" y2="30" class="fig-line-b"/>
+          <text x="264" y="30" class="fig-annot">y = 2x (k = 2)</text>
+
+          <line x1="120" y1="190" x2="233.5" y2="76.5" class="fig-curve"/>
+          <line x1="246.5" y1="63.5" x2="280" y2="30" class="fig-curve"/>
+
+          <circle cx="240" cy="70" r="5.5" class="fig-hole"/>
+
+          <text x="30" y="44" class="fig-annot">y = x + 2 (x ≠ 2)</text>
+        </svg>
+        <p class="figure-caption">График функции y = x + 2 и прямые y = x, y = 2x</p>
+      </div>
+
+      <p><strong>Шаг 3:</strong> Ищем k.<br>
+      Прямая <span class="math">y = kx</span> всегда проходит через (0; 0). Её наклон задаёт k.<br>
+      — При <b>k = 1</b> прямая <span class="math">y = x</span> параллельна графику <span class="math">y = x + 2</span> — общих точек <b>0</b>.<br>
+      — При <b>k = 2</b> прямая <span class="math">y = 2x</span> проходит через выколотую точку (2; 4). Единственное пересечение попадает в «дырку», поэтому общих точек тоже <b>0</b>.<br>
+      — При всех остальных k прямая пересекает график <b>ровно в одной точке</b>.<br>
+      <b>Ответ:</b> k ≠ 1 и k ≠ 2.</p>
+
+      <div class="practice-box" id="practice-5">
+        <h3>✍️ Практика №5 (Финал)</h3>
+        <div class="question">
+          <p>1. Какая точка будет выколотой на графике <b>y = <span class="frac"><span class="frac-top">x² - 1</span><span class="frac-bottom">x - 1</span></span></b>?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m5_q1" value="1"> (1; 2)</label>
+            <label class="option-label"><input type="radio" name="m5_q1" value="2" data-correct="true"> (1; 2) (выколота)</label>
+            <label class="option-label"><input type="radio" name="m5_q1" value="3"> (-1; 0)</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>2. В задаче выше (y = x + 2, выколотая точка (2; 4)) при каком k прямая y = kx пройдет через выколотую точку?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m5_q2" value="1"> 1</label>
+            <label class="option-label"><input type="radio" name="m5_q2" value="2" data-correct="true"> 2</label>
+            <label class="option-label"><input type="radio" name="m5_q2" value="3"> 4</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(5)">Завершить обучение 🎉</button>
+      </div>
+    </article>
+
+    <div class="lesson-nav">
+      <a href="oge-4-2-1.html" class="btn btn-outline">← Предыдущий урок</a>
+      <a href="oge-block-4.html" class="btn btn-primary" id="nextBtn" disabled style="opacity: 0.6;">Завершить Блок 4 →</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer" style="background: #0d1426; color: #b8c4dd; padding: 32px 0; font-size: 14px;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+      <div class="logo">
+        <img src="logo.png" alt="Логотип" class="logo-img">
+        <span class="logo-text" style="color:#fff;">Математика<span class="logo-pro">Pro</span></span>
+      </div>
+      <p style="margin: 0; color: #8fa3c4;">© 2024 МатематикаPro. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script>
+    const progressBar = document.getElementById('readingProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(pct, 100) + '%';
+    });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    function shuffleOptions() {
+      const optionsContainers = document.querySelectorAll('.options');
+      optionsContainers.forEach(container => {
+        const options = Array.from(container.children);
+        for (let i = options.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [options[i], options[j]] = [options[j], options[i]];
+        }
+        container.innerHTML = '';
+        options.forEach(option => container.appendChild(option));
+      });
+    }
+    document.addEventListener('DOMContentLoaded', shuffleOptions);
+
+    let completedModules = new Set();
+
+    function checkModule(moduleId) {
+      const practiceBox = document.getElementById(`practice-${moduleId}`);
+      const questions = practiceBox.querySelectorAll('.question');
+      let allCorrect = true;
+      let allAnswered = true;
+
+      questions.forEach(qBlock => {
+        const feedback = qBlock.querySelector('.quiz-feedback');
+        const textInput = qBlock.querySelector('.input-answer');
+        const radios = qBlock.querySelectorAll('input[type="radio"]');
+        
+        feedback.textContent = '';
+        feedback.className = 'quiz-feedback';
+
+        if (textInput) {
+          if (textInput.value.trim() === '') {
+            allAnswered = false;
+            feedback.textContent = 'Введите ответ.';
+            feedback.classList.add('show', 'feedback-error');
+            return;
+          }
+          
+          const userVal = textInput.value.trim().replace(',', '.');
+          const correctVal = textInput.dataset.correct;
+          
+          if (userVal === correctVal) {
+            textInput.style.borderColor = 'var(--mint)';
+            textInput.style.background = 'var(--mint-light)';
+            feedback.textContent = 'Верно!';
+            feedback.classList.add('show', 'feedback-success');
+          } else {
+            textInput.style.borderColor = 'var(--error)';
+            textInput.style.background = 'var(--error-light)';
+            feedback.textContent = `Ошибка. Правильный ответ: ${correctVal}`;
+            feedback.classList.add('show', 'feedback-error');
+            allCorrect = false;
+          }
+        } else if (radios.length > 0) {
+          let selected = null;
+          radios.forEach(r => {
+            if (r.checked) selected = r;
+            r.closest('.option-label').classList.remove('correct', 'incorrect');
+          });
+
+          if (!selected) {
+            allAnswered = false;
+            feedback.textContent = 'Выберите вариант ответа.';
+            feedback.classList.add('show', 'feedback-error');
+            return;
+          }
+
+          if (selected.dataset.correct === 'true') {
+            selected.closest('.option-label').classList.add('correct');
+            feedback.textContent = 'Верно!';
+            feedback.classList.add('show', 'feedback-success');
+          } else {
+            selected.closest('.option-label').classList.add('incorrect');
+            feedback.textContent = 'Ошибка. Попробуйте еще раз.';
+            feedback.classList.add('show', 'feedback-error');
+            allCorrect = false;
+            
+            radios.forEach(r => {
+              if (r.dataset.correct === 'true') {
+                r.closest('.option-label').classList.add('correct');
+              }
+            });
+          }
+        }
+      });
+
+      if (!allAnswered) return;
+
+      if (allCorrect) {
+        completedModules.add(moduleId);
+        
+        const btn = practiceBox.querySelector('.btn-check');
+        btn.textContent = 'Модуль пройден ✓';
+        btn.disabled = true;
+        btn.style.background = 'var(--mint)';
+
+        document.getElementById(`pill-${moduleId}`).classList.add('done');
+        document.getElementById(`pill-${moduleId}`).classList.remove('active');
+
+        const nextModule = document.getElementById(`module-${moduleId + 1}`);
+        if (nextModule) {
+          nextModule.style.opacity = '1';
+          nextModule.style.pointerEvents = 'auto';
+          document.getElementById(`pill-${moduleId + 1}`).classList.add('active');
+          
+          setTimeout(() => {
+            nextModule.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 300);
+        }
+
+        if (completedModules.size === 5) {
+          const nextBtn = document.getElementById('nextBtn');
+          nextBtn.removeAttribute('disabled');
+          nextBtn.style.opacity = '1';
+          nextBtn.style.background = 'linear-gradient(135deg, var(--primary), var(--violet))';
+          
+          localStorage.setItem('oge-4-2-2-completed', 'true');
+        }
+      } else {
+        practiceBox.querySelector('.btn-check').textContent = 'Исправить ошибки';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('pill-1').classList.add('active');
+    });
+  </script>
+</body>
+</html>

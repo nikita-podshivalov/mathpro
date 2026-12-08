@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f7fff" />
+  <title>Личный кабинет | МатематикаPro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= Переменные ================= */
+    :root {
+      --primary: #4f7fff; --primary-dark: #2d5be3; --primary-light: #eaf0ff;
+      --violet: #7c5cff; --violet-light: #f0ecff; --mint: #00c896; --mint-light: #e0fbf1;
+      --accent: #ff9f43; --accent-light: #fff3e2; --error: #ff5b6e;
+      --bg: #f7f9fc; --surface: #ffffff; --text: #141a2e; --muted: #5a6678; --border: #e4e9f2;
+      --radius: 16px; --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(20,40,80,0.05); --shadow: 0 8px 28px rgba(20,40,80,0.08); --shadow-lg: 0 20px 50px rgba(20,40,80,0.12);
+      --font-body: "Inter", sans-serif; --font-head: "Unbounded", sans-serif;
+    }
+
+    /* ================= Базовые стили ================= */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.65; font-size: 17px; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 16px; letter-spacing: -0.01em; }
+    h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 800; }
+    h2 { font-size: clamp(20px, 2.5vw, 24px); font-weight: 700; }
+    h3 { font-size: 18px; font-weight: 600; }
+    p { margin: 0 0 14px; }
+    a { color: var(--primary); text-decoration: none; transition: color .15s ease; }
+    a:hover { color: var(--primary-dark); }
+
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+    /* ================= Кнопки ================= */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 26px; border-radius: 12px; font-family: var(--font-body); font-weight: 700; font-size: 16px; text-align: center; cursor: pointer; border: 2px solid transparent; transition: all .18s ease; text-decoration: none; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; box-shadow: 0 8px 22px rgba(79, 127, 255, 0.35); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(79, 127, 255, 0.45); color: #fff; }
+    .btn-outline { background: transparent; color: var(--primary); border-color: var(--border); }
+    .btn-outline:hover { background: var(--primary-light); border-color: var(--primary); transform: translateY(-2px); }
+
+    /* ================= Шапка ================= */
+    header.site-header { position: sticky; top: 0; background: rgba(255, 255, 255, 0.88); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border); z-index: 100; }
+    header.site-header::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--violet), var(--mint), var(--accent)); background-size: 300% 100%; animation: gradientShift 10s ease infinite; }
+    @keyframes gradientShift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 20px; max-width: 1180px; margin: 0 auto; position: relative; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+    .logo-mark { width: 38px; height: 38px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border-radius: 11px; display: grid; place-items: center; font-size: 19px; font-weight: 700; }
+    .logo-text { font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--text); }
+    .logo-pro { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .header-right { display: flex; align-items: center; gap: 16px; }
+    
+    /* Профиль пользователя */
+    .user-profile { display: flex; align-items: center; gap: 12px; padding: 6px 14px 6px 6px; background: #fff; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; transition: all .2s ease; box-shadow: var(--shadow-sm); }
+    .user-profile:hover { border-color: var(--primary); box-shadow: 0 4px 12px rgba(79,127,255,0.15); }
+    .user-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+    .user-name { font-weight: 600; font-size: 14px; color: var(--text); }
+    
+    /* ================= Раскладка Дашборда ================= */
+    .dashboard-main { padding: 40px 0 80px; }
+    .dashboard-header { margin-bottom: 32px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+    .dashboard-header h1 { margin-bottom: 8px; }
+    .dashboard-header p { color: var(--muted); margin: 0; font-size: 17px; }
+
+    .dashboard-grid { display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; }
+    
+    /* ================= Карточки ================= */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+    .card-title { font-family: var(--font-head); font-size: 18px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+
+    /* Баннер диагностики */
+    .diagnostic-banner { background: linear-gradient(135deg, #eaf0ff 0%, #f0ecff 100%); border: 1px solid #dbe4ff; border-radius: var(--radius-lg); padding: 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; position: relative; overflow: hidden; margin-bottom: 28px; transition: background 0.4s ease; }
+    .diagnostic-banner::after { content: "🎯"; position: absolute; right: -20px; bottom: -20px; font-size: 140px; opacity: 0.1; transform: rotate(-15deg); pointer-events: none; }
+    .diag-content { position: relative; z-index: 1; max-width: 600px; }
+    .diag-content h2 { color: var(--primary-dark); margin-bottom: 10px; }
+    .diag-content p { color: var(--text); margin-bottom: 0; font-size: 15.5px; }
+
+    /* Статистика */
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+    .stat-box { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; box-shadow: var(--shadow-sm); }
+    .stat-value { font-family: var(--font-head); font-size: 28px; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+    .stat-label { font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Карта курса (Roadmap) */
+    .roadmap-list { display: flex; flex-direction: column; gap: 16px; }
+    .roadmap-item {
+      display: flex; align-items: center; gap: 20px; padding: 20px;
+      border: 1px solid var(--border); border-radius: var(--radius); background: #fff;
+      transition: all .2s ease; text-decoration: none; color: inherit;
+    }
+    .roadmap-item.active { border-color: var(--primary); box-shadow: 0 4px 16px rgba(79,127,255,0.1); }
+    .roadmap-item.active:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(79,127,255,0.15); }
+    .roadmap-item.locked { opacity: 0.6; background: var(--bg); filter: grayscale(0.5); pointer-events: none; }
+    
+    .roadmap-icon { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; font-size: 24px; flex-shrink: 0; background: var(--primary-light); color: var(--primary); }
+    .roadmap-item.locked .roadmap-icon { background: #e4e9f2; color: var(--muted); }
+    
+    .roadmap-info { flex: 1; }
+    .roadmap-info h3 { margin: 0 0 4px; font-size: 17px; color: var(--text); }
+    .roadmap-info p { margin: 0; font-size: 14px; color: var(--muted); }
+    
+    .roadmap-status { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+    .roadmap-item.active .roadmap-status { background: var(--mint-light); color: #00875f; }
+    .roadmap-item.locked .roadmap-status { background: #e4e9f2; color: var(--muted); }
+
+    /* Сайдбар (Достижения и серия) */
+    .sidebar-widget { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow-sm); }
+    .widget-title { font-family: var(--font-head); font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+    
+    .streak-box { display: flex; align-items: center; gap: 16px; background: var(--accent-light); padding: 16px; border-radius: 12px; border: 1px solid #ffe2b8; }
+    .streak-icon { font-size: 32px; }
+    .streak-text h4 { margin: 0; font-size: 15px; color: #8a4a00; }
+    .streak-text p { margin: 0; font-size: 13px; color: #8a4a00; opacity: 0.8; }
+
+    .badge-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .mini-badge { text-align: center; padding: 12px 8px; border: 1px dashed var(--border); border-radius: 12px; opacity: 0.5; }
+    .mini-badge .m-emoji { font-size: 24px; display: block; margin-bottom: 4px; filter: grayscale(1); }
+    .mini-badge span { font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.2; display: block; }
+
+    /* ================= Reveal ================= */
+    .reveal { opacity: 0; transform: translateY(20px); transition: all .6s cubic-bezier(.2,.8,.2,1); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .delay-1 { transition-delay: .1s; }
+    .delay-2 { transition-delay: .2s; }
+    .delay-3 { transition-delay: .3s; }
+
+    @media (max-width: 900px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .diagnostic-banner { flex-direction: column; text-align: center; padding: 24px; }
+      .diagnostic-banner .btn { width: 100%; }
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+    /* ================= Стиль для логотипа-картинки ================= */
+    .logo-img {
+      height: 38px; /* Высота под размер старого квадратика */
+      width: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 8px; /* Скругление, если нужно */
+    }
+    
+    /* Настройка для темного подвала (чтобы логотип не слился с фоном) */
+    footer .logo-img {
+      height: 42px;
+      padding: 4px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= Шапка ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="МатематикаPro — на главную">
+        <img src="logo.png" alt="Логотип" class="logo-img">
+        <span class="logo-text">Математика<span class="logo-pro">Pro</span></span>
+      </a>
+
+      <div class="header-right">
+        <div class="user-profile" title="Профиль">
+          <div class="user-avatar" id="userAvatar">А</div>
+          <span class="user-name" id="headerUserName">Ученик</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= Основной контент ================= -->
+  <main class="dashboard-main">
+    <div class="container">
+      
+      <!-- Приветствие -->
+      <div class="dashboard-header reveal">
+        <div>
+          <h1>Привет, <span id="greetingName">Ученик</span>! 👋</h1>
+          <p>Твой план подготовки к ОГЭ по математике готов. Начнем с малого?</p>
+        </div>
+      </div>
+
+      <!-- Баннер диагностики -->
+      <div class="diagnostic-banner reveal delay-1" id="diagBanner">
+        <div class="diag-content">
+          <h2>Шаг 1: Входная диагностика</h2>
+          <p>Это займет 15 минут. Мы определим твой текущий уровень, найдем сильные и слабые темы, и на основе этого построим персональный маршрут.</p>
+        </div>
+        <a href="diagnostic.html" class="btn btn-primary" style="flex-shrink: 0; position: relative; z-index: 1;">Пройти тест →</a>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Левая колонка (Основная) -->
+        <div>
+          <!-- Статистика -->
+          <div class="stats-grid reveal delay-1">
+            <div class="stat-box">
+              <div class="stat-value">0</div>
+              <div class="stat-label">Дней до экзамена</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">0</div>
+              <div class="stat-label">Целевой балл</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value">0%</div>
+              <div class="stat-label">Курс пройден</div>
+            </div>
+          </div>
+
+          <!-- Карта курса -->
+          <div class="card reveal delay-2">
+            <h2 class="card-title">🗺️ Карта обучения</h2>
+                        <div class="roadmap-list">
+              
+              <!-- Блок 0 -->
+              <a href="oge-block-0.html" class="roadmap-item active">
+                <div class="roadmap-icon">🚀</div>
+                <div class="roadmap-info">
+                  <h3>Блок 0. Старт</h3>
+                  <p>Знакомство с форматом экзамена и правила заполнения бланков</p>
+                </div>
+                <div class="roadmap-status">Доступно</div>
+              </a>
+
+              <!-- Блок 1 -->
+              <a href="oge-block-1.html" class="roadmap-item active">
+                <div class="roadmap-icon">🔢</div>
+                <div class="roadmap-info">
+                  <h3>Блок 1. Числа и вычисления</h3>
+                  <p>Дроби, степени, корни, проценты, практические задачи</p>
+                </div>
+                <div class="roadmap-status">Доступно</div>
+              </a>
+
+              <!-- Блок 2 -->
+              <a href="oge-block-2.html" class="roadmap-item active">
+                <div class="roadmap-icon">🟰</div>
+                <div class="roadmap-info">
+                  <h3>Блок 2. Алгебраические выражения</h3>
+                  <p>Формулы сокращенного умножения, уравнения, системы, текстовые задачи</p>
+                </div>
+                <div class="roadmap-status">Доступно</div>
+              </a>
+
+              <!-- Блок 3 -->
+              <a href="oge-block-3.html" class="roadmap-item active">
+                <div class="roadmap-icon">⚖️</div>
+                <div class="roadmap-info">
+                  <h3>Блок 3. Неравенства и прогрессии</h3>
+                  <p>Линейные и квадратные неравенства, метод интервалов, прогрессии</p>
+                </div>
+                <div class="roadmap-status">Доступно</div>
+              </a>
+
+              <!-- Блок 4 -->
+              <a href="oge-block-4.html" class="roadmap-item active">
+                <div class="roadmap-icon">📈</div>
+                <div class="roadmap-info">
+                  <h3>Блок 4. Функции и графики</h3>
+                  <p>Чтение графиков, свойства функций, парабола, гипербола</p>
+                </div>
+                <div class="roadmap-status">Доступно</div>
+              </a>
+
+              <!-- Блок 5 -->
+              <a href="oge-block-5.html" class="roadmap-item active">
+                <div class="roadmap-icon">📐</div>
+                <div class="roadmap-info">
+                  <h3>Блок 5. Геометрия</h3>
+                  <p>Треугольники, четырехугольники, окружность, векторы, доказательства</p>
+                </div>
+                <div class="roadmap-status">Доступно</div>
+              </a>
+
+              <!-- Блок 6 -->
+              <a href="oge-block-6.html" class="roadmap-item active">
+                <div class="roadmap-icon">🎲</div>
+                <div class="roadmap-info">
+                  <h3>Блок 6. Вероятность и статистика</h3>
+                  <p>Классическая вероятность, статистика, чтение диаграмм</p>
+                </div>
+                <div class="roadmap-status">В разработке</div>
+              </a>
+
+              <!-- Блок 7 -->
+              <a href="oge-block-7.html" class="roadmap-item active">
+                <div class="roadmap-icon">⏱️</div>
+                <div class="roadmap-info">
+                  <h3>Блок 7. Симуляция экзамена</h3>
+                  <p>Пробные варианты с таймером и полным разбором</p>
+                </div>
+                <div class="roadmap-status">В разработке</div>
+              </a>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка (Сайдбар) -->
+        <div class="reveal delay-3">
+          
+          <!-- Серия занятий -->
+          <div class="sidebar-widget">
+            <h2 class="widget-title">🔥 Твоя серия</h2>
+            <div class="streak-box">
+              <div class="streak-icon">⚡</div>
+              <div class="streak-text">
+                <h4>0 дней подряд</h4>
+                <p>Начни заниматься сегодня, чтобы запустить серию!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Достижения -->
+          <div class="sidebar-widget">
+            <h2 class="widget-title">🏅 Достижения</h2>
+            <div class="badge-list">
+              <div class="mini-badge" title="Пройти диагностику">
+                <span class="m-emoji">🚀</span>
+                <span>Первый шаг</span>
+              </div>
+              <div class="mini-badge" title="Заниматься 3 дня подряд">
+                <span class="m-emoji">🔥</span>
+                <span>На волне</span>
+              </div>
+              <div class="mini-badge" title="Решить 10 задач без ошибок">
+                <span class="m-emoji">🧠</span>
+                <span>Снайпер</span>
+              </div>
+              <div class="mini-badge" title="Пройти первый блок">
+                <span class="m-emoji">🏆</span>
+                <span>Выпускник 0</span>
+              </div>
+            </div>
+            <p style="font-size: 12px; color: var(--muted); text-align: center; margin-top: 16px;">
+              Награды откроются по мере прохождения курса
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /* ================= Анимации появления ================= */
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    /* ================= Вывод имени пользователя ================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedName = localStorage.getItem('studentName') || 'Ученик';
+      
+      document.getElementById('greetingName').textContent = savedName;
+      document.getElementById('headerUserName').textContent = savedName;
+      document.getElementById('userAvatar').textContent = savedName.charAt(0).toUpperCase();
+
+      /* ================= Обновление баннера после диагностики ================= */
+      const isDiagCompleted = localStorage.getItem('diagCompleted');
+      
+      if (isDiagCompleted === 'true') {
+        const banner = document.getElementById('diagBanner');
+        banner.innerHTML = `
+          <div class="diag-content">
+            <h2>Диагностика пройдена! ✅</h2>
+            <p>Твой маршрут обновлен. Начинай подготовку с первого блока.</p>
+          </div>
+          <a href="oge-block-0.html" class="btn btn-primary" style="flex-shrink: 0; position: relative; z-index: 1;">Продолжить обучение →</a>
+        `;
+        banner.style.background = 'linear-gradient(135deg, #e0fbf1 0%, #eaf0ff 100%)'; // Зеленоватый оттенок
+        
+        // Меняем иконку фона на галочку
+        banner.style.setProperty('--after-content', '"✅"');
+        
+        // Обновляем статистику
+        document.querySelectorAll('.stat-value')[2].textContent = '10%'; // Прогресс курса
+      }
+    });
+  </script>
+</body>
+</html>

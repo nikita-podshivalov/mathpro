@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f7fff" />
+  <title>0.1.1. Структура КИМ ОГЭ | МатематикаPro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= Переменные ================= */
+    :root {
+      --primary: #4f7fff; --primary-dark: #2d5be3; --primary-light: #eaf0ff;
+      --violet: #7c5cff; --violet-light: #f0ecff; --mint: #00c896; --mint-light: #e0fbf1;
+      --accent: #ff9f43; --accent-light: #fff3e2; --error: #ff5b6e; --error-light: #ffe8eb;
+      --bg: #f7f9fc; --surface: #ffffff; --text: #141a2e; --muted: #5a6678; --border: #e4e9f2;
+      --radius: 16px; --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(20,40,80,0.05); --shadow: 0 8px 28px rgba(20,40,80,0.08); --shadow-lg: 0 20px 50px rgba(20,40,80,0.12);
+      --font-body: "Inter", sans-serif; --font-head: "Unbounded", sans-serif;
+    }
+
+    /* ================= Базовые стили ================= */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.65; font-size: 17px; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 16px; }
+    h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; }
+    h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; }
+    h3 { font-size: 19px; font-weight: 600; }
+    p { margin: 0 0 14px; }
+    a { color: var(--primary); text-decoration: none; transition: color .15s ease; }
+    .container { width: 100%; max-width: 940px; margin: 0 auto; padding: 0 20px; }
+
+    /* ================= Шапка ================= */
+    header.site-header { position: sticky; top: 0; background: rgba(255,255,255,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 940px; margin: 0 auto; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--text); }
+    .logo-mark { width: 38px; height: 38px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border-radius: 11px; display: grid; place-items: center; font-size: 19px; }
+    .logo-pro { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-ghost { color: var(--text); font-weight: 600; font-size: 15px; padding: 11px 18px; border-radius: 10px; transition: 0.2s; }
+    .btn-ghost:hover { background: var(--bg); color: var(--primary-dark); }
+
+    /* ================= Breadcrumbs ================= */
+    .breadcrumbs-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .breadcrumbs { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .breadcrumbs a { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; transition: all .15s ease; }
+    .breadcrumbs a:hover { color: var(--primary); background: var(--primary-light); }
+    .breadcrumbs .sep { color: var(--border); font-weight: 700; }
+    .breadcrumbs .current { color: var(--text); font-weight: 600; padding: 4px 8px; }
+
+    /* ================= Прогресс чтения ================= */
+    .reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--violet)); z-index: 101; width: 0; transition: width .1s linear; }
+
+    /* ================= Контент ================= */
+    .lesson-header { padding: 40px 0 32px; }
+    .lesson-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-light); color: var(--primary-dark); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
+    .lesson-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+    .lesson-header h1 .num { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .lesson-lead { color: var(--muted); font-size: 18px; max-width: 720px; }
+    .lesson-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .lesson-meta span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: #fff; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--text); }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+    .card h2 { display: flex; align-items: center; gap: 12px; }
+    .card h2 .h2-num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; font-family: var(--font-head); font-size: 15px; font-weight: 800; flex-shrink: 0; }
+
+    /* Сетка структуры */
+    .structure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+    .structure-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; position: relative; overflow: hidden; transition: transform .2s ease, border-color .2s ease; }
+    .structure-box::before { content: ""; position: absolute; top: 0; left: 0; bottom: 0; width: 4px; background: var(--primary); }
+    .structure-box:nth-child(2)::before { background: var(--violet); }
+    .structure-box:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .structure-box h3 { font-size: 16px; color: var(--primary); margin-bottom: 8px; }
+    .structure-box:nth-child(2) h3 { color: var(--violet); }
+    .structure-box .highlight { display: block; font-family: var(--font-head); font-weight: 800; color: var(--text); font-size: 22px; margin-bottom: 8px; line-height: 1.1; }
+    .structure-box p { font-size: 14.5px; margin: 0; color: var(--muted); line-height: 1.55; }
+
+    /* Таймлайн */
+    .timeline { border-left: 2px solid var(--primary); padding-left: 24px; margin: 24px 0 0 10px; }
+    .timeline-item { position: relative; margin-bottom: 28px; }
+    .timeline-item::before { content: ""; position: absolute; left: -33px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 3px solid var(--primary); box-sizing: border-box; }
+    .timeline-item:nth-child(2)::before { border-color: var(--violet); }
+    .timeline-item:nth-child(3)::before { border-color: var(--mint); }
+    .timeline-item:nth-child(4)::before { border-color: var(--accent); }
+    .timeline-time { font-family: var(--font-head); font-weight: 700; color: var(--primary-dark); font-size: 15px; margin-bottom: 6px; display: inline-block; padding: 3px 10px; background: var(--primary-light); border-radius: 6px; }
+    .timeline-item:nth-child(2) .timeline-time { background: var(--violet-light); color: #4a2fbf; }
+    .timeline-item:nth-child(3) .timeline-time { background: var(--mint-light); color: #00875f; }
+    .timeline-item:nth-child(4) .timeline-time { background: var(--accent-light); color: #8a4a00; }
+    .timeline-text { font-size: 15.5px; color: var(--text); line-height: 1.6; }
+
+    /* Callout */
+    .callout { margin-top: 24px; padding: 20px 22px; background: var(--accent-light); border: 1px solid #ffe2b8; border-radius: var(--radius); border-left: 4px solid var(--accent); display: flex; gap: 14px; }
+    .callout .callout-icon { font-size: 22px; flex-shrink: 0; }
+    .callout .callout-body { font-size: 15px; line-height: 1.6; }
+    .callout .callout-title { display: block; font-family: var(--font-head); font-weight: 700; font-size: 14px; color: #8a4a00; text-transform: uppercase; margin-bottom: 4px; }
+
+    /* ================= Quiz ================= */
+    .quiz-section { background: linear-gradient(160deg, #ffffff 0%, #f4f7ff 100%); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 36px; margin-top: 40px; box-shadow: var(--shadow); }
+    .quiz-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+    .quiz-head .quiz-icon { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--violet)); display: grid; place-items: center; font-size: 22px; }
+    .quiz-subtitle { color: var(--muted); font-size: 15.5px; margin: 8px 0 24px; }
+    
+    .question { background: var(--surface); padding: 22px; border-radius: var(--radius); margin-bottom: 14px; border: 1px solid var(--border); }
+    .question > p { font-weight: 700; margin-bottom: 16px; }
+    .question.is-correct { border-color: var(--mint); }
+    .question.is-incorrect { border-color: var(--error); }
+    
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-label { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 2px solid var(--border); border-radius: 12px; cursor: pointer; font-size: 15px; background: #fff; }
+    .option-label:hover { background: var(--primary-light); border-color: var(--primary); }
+    .option-label input[type="radio"] { width: 20px; height: 20px; accent-color: var(--primary); }
+    .option-label.correct { border-color: var(--mint); background: var(--mint-light); }
+    .option-label.incorrect { border-color: var(--error); background: var(--error-light); }
+    
+    .quiz-feedback { margin-top: 12px; font-weight: 600; font-size: 14.5px; display: none; padding: 10px 14px; border-radius: 10px; }
+    .quiz-feedback.show { display: block; }
+    .feedback-success { color: #00875f; background: var(--mint-light); }
+    .feedback-error { color: #c92a2a; background: var(--error-light); }
+
+    .btn-submit { background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border: none; padding: 16px 40px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; width: 100%; margin-top: 16px; transition: 0.2s; box-shadow: 0 8px 22px rgba(79,127,255,0.35); }
+    .btn-submit:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn-submit:disabled { background: var(--mint); box-shadow: none; cursor: default; }
+
+    /* ================= Навигация ================= */
+    .lesson-nav { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 64px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .btn { display: inline-flex; justify-content: center; align-items: center; padding: 14px 26px; border-radius: 12px; font-weight: 700; font-size: 16px; transition: all .2s; text-decoration: none; flex: 1; }
+    .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-light); border-color: var(--primary); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border: 2px solid transparent; box-shadow: 0 4px 12px rgba(79,127,255,0.2); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79,127,255,0.3); color: #fff; }
+    #nextBtn:disabled { background: #e4e9f2; color: #a5b1c6; cursor: not-allowed; box-shadow: none; }
+
+    /* ================= Reveal ================= */
+    .reveal { opacity: 0; transform: translateY(20px); transition: all .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Мобильная версия */
+    @media (max-width: 600px) {
+      .structure-grid { grid-template-columns: 1fr; }
+      .card { padding: 24px 20px; }
+      .quiz-section { padding: 24px 20px; }
+      .lesson-nav { flex-direction: column-reverse; }
+    }
+    /* ================= Стиль для логотипа-картинки ================= */
+    .logo-img {
+      height: 38px; /* Высота под размер старого квадратика */
+      width: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 8px; /* Скругление, если нужно */
+    }
+    
+    /* Настройка для темного подвала (чтобы логотип не слился с фоном) */
+    footer .logo-img {
+      height: 42px;
+      background-color: #ffffff; /* Белая подложка */
+      padding: 4px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Логотип" class="logo-img">
+        <span>Математика<span class="logo-pro">Pro</span></span>
+      </a>
+      <a href="dashboard.html" class="btn-ghost">В личный кабинет</a>
+    </div>
+  </header>
+
+  <div class="breadcrumbs-bar">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="dashboard.html">Личный кабинет</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="oge-block-0.html">Блок 0. Старт</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="current" aria-current="page">0.1.1. Структура КИМ</span>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container">
+    
+    <div class="lesson-header reveal">
+      <span class="lesson-tag">Блок 0. Знакомство с экзаменом</span>
+      <h1><span class="num">0.1.1.</span> Структура КИМ ОГЭ и распределение времени</h1>
+      <p class="lesson-lead">Прежде чем решать уравнения, нужно понять правила игры. Разберём, из чего состоит экзамен и как не потерять баллы из-за нехватки времени.</p>
+      <div class="lesson-meta">
+        <span>📚 Теория · 5 минут</span>
+        <span>✍️ Практика · 3 вопроса</span>
+        <span>🎯 Уровень: старт</span>
+      </div>
+    </div>
+
+    <!-- Теория 1 -->
+    <article class="card reveal">
+      <h2><span class="h2-num">1</span> Что вас ждёт на экзамене?</h2>
+      <p>Контрольные измерительные материалы (КИМ) по математике состоят из <strong>25 заданий</strong>, разделённых на две части.</p>
+
+      <div class="structure-grid">
+        <div class="structure-box">
+          <h3>Часть 1 · Задания 1–19</h3>
+          <span class="highlight">19 заданий</span>
+          <p>Только краткий ответ (цифра или число). Проверяются автоматически. Это ваша «база» для оценки 3 и 4.</p>
+        </div>
+        <div class="structure-box">
+          <h3>Часть 2 · Задания 20–25</h3>
+          <span class="highlight">6 заданий</span>
+          <p>Требуют развёрнутого решения (оформление в бланке). Проверяются экспертами. Нужны для оценок 4 и 5.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="callout-icon" aria-hidden="true">⚠️</span>
+        <div class="callout-body">
+          <span class="callout-title">Ловушка</span>
+          Максимальный первичный балл — <strong>31</strong>. Оценка «3» начинается с 8 баллов, «4» — с 14, «5» — с 22. 
+          Но есть жёсткое правило: для «4» и «5» нужно набрать минимум <strong>2 балла именно за геометрию</strong>.
+        </div>
+      </div>
+    </article>
+
+    <!-- Теория 2 -->
+    <article class="card reveal">
+      <h2><span class="h2-num">2</span> Как распределить 3 часа 55 минут (235 минут)?</h2>
+      <p>Время на экзамене летит незаметно. Главная ошибка — застрять на одной сложной задаче и не успеть проверить простые.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-time">0 – 90 минут</div>
+          <div class="timeline-text">Решаем <strong>Часть 1</strong>. Не задерживаемся на задачах, которые не получаются. Если задание занимает больше 5 минут — пропускаем и идём дальше.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">90 – 120 минут</div>
+          <div class="timeline-text"><strong>Проверка Части 1 и перенос в бланк.</strong> Обязательно переносим ответы. Решаем самые лёгкие задачи из Части 2 (обычно это №20 — уравнения и №21 — текстовая задача).</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">120 – 200 минут</div>
+          <div class="timeline-text">Атакуем <strong>сложные задачи Части 2</strong> (геометрия, графики). Оформляем решение подробно, чтобы эксперт понял ход ваших мыслей.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-time">200 – 235 минут</div>
+          <div class="timeline-text"><strong>Финальная проверка.</strong> Проверяем бланки: нет ли лишних знаков, правильно ли перенесены запятые в десятичных дробях. Проверяем, не забыли ли указать единицы измерения.</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Тренажер -->
+    <section class="quiz-section reveal" id="quiz">
+      <div class="quiz-head">
+        <div class="quiz-icon">🎮</div>
+        <h2>Проверьте себя</h2>
+      </div>
+      <p class="quiz-subtitle">Ответьте на 3 вопроса, чтобы разблокировать следующий подраздел.</p>
+
+      <form id="quizForm">
+        
+        <!-- Вопрос 1 -->
+        <div class="question" data-q="1">
+          <p>1. Сколько всего заданий в экзаменационной работе по математике?</p>
+          <div class="options">
+            <label class="option-label">
+              <input type="radio" name="q1" value="20" data-correct="false"> 20
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q1" value="25" data-correct="true"> 25
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q1" value="31" data-correct="false"> 31
+            </label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Вопрос 2 -->
+        <div class="question" data-q="2">
+          <p>2. Сколько времени рекомендуется потратить на первую часть экзамена?</p>
+          <div class="options">
+            <label class="option-label">
+              <input type="radio" name="q2" value="30" data-correct="false"> 30 минут
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q2" value="90" data-correct="true"> Около 90 минут
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q2" value="200" data-correct="false"> 200 минут
+            </label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <!-- Вопрос 3 -->
+        <div class="question" data-q="3">
+          <p>3. Что нужно сделать в первую очередь, если вы застряли на сложной задаче?</p>
+          <div class="options">
+            <label class="option-label">
+              <input type="radio" name="q3" value="stay" data-correct="false"> Сидеть и думать над ней, пока не решу
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q3" value="skip" data-correct="true"> Пропустить её и перейти к следующему заданию
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q3" value="guess" data-correct="false"> Наугад выбрать ответ и забыть
+            </label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <button type="button" class="btn-submit" id="checkBtn" onclick="checkQuiz()">Проверить ответы</button>
+      </form>
+    </section>
+
+    <!-- Навигация -->
+    <div class="lesson-nav">
+      <a href="oge-block-0.html" class="btn btn-outline">← К оглавлению</a>
+      <a href="oge-0-1-2.html" class="btn btn-primary" id="nextBtn" disabled style="opacity: 0.6;">Следующий подраздел →</a>
+    </div>
+
+  </main>
+
+  <script>
+    // Прогресс чтения
+    const progressBar = document.getElementById('readingProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(pct, 100) + '%';
+    });
+
+    // Анимация появления
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    // === ПЕРЕМЕШИВАНИЕ ВАРИАНТОВ ОТВЕТОВ ===
+    function shuffleOptions() {
+      const optionsContainers = document.querySelectorAll('.options');
+      optionsContainers.forEach(container => {
+        const options = Array.from(container.children);
+        for (let i = options.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [options[i], options[j]] = [options[j], options[i]];
+        }
+        container.innerHTML = '';
+        options.forEach(option => container.appendChild(option));
+      });
+    }
+    // Вызываем при загрузке страницы
+    document.addEventListener('DOMContentLoaded', shuffleOptions);
+    // =====================================
+
+    // Логика теста
+    function checkQuiz() {
+      const form = document.getElementById('quizForm');
+      const questions = form.querySelectorAll('.question');
+      const btn = document.getElementById('checkBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      let allCorrect = true;
+      let allAnswered = true;
+
+      questions.forEach(qBlock => {
+        const options = qBlock.querySelectorAll('input[type="radio"]');
+        const feedback = qBlock.querySelector('.quiz-feedback');
+        let selectedInput = null;
+
+        qBlock.classList.remove('is-correct', 'is-incorrect');
+        options.forEach(input => {
+          input.closest('.option-label').classList.remove('correct', 'incorrect');
+        });
+        feedback.textContent = '';
+        feedback.className = 'quiz-feedback';
+
+        options.forEach(input => {
+          if (input.checked) selectedInput = input;
+        });
+
+        if (!selectedInput) {
+          allAnswered = false;
+          feedback.textContent = 'Пожалуйста, выберите вариант ответа.';
+          feedback.className = 'quiz-feedback show feedback-error';
+          return;
+        }
+
+        if (selectedInput.dataset.correct === 'true') {
+          selectedInput.closest('.option-label').classList.add('correct');
+          qBlock.classList.add('is-correct');
+          feedback.textContent = 'Верно!';
+          feedback.className = 'quiz-feedback show feedback-success';
+        } else {
+          selectedInput.closest('.option-label').classList.add('incorrect');
+          qBlock.classList.add('is-incorrect');
+          feedback.textContent = 'Ошибка. Вспомните правила выше.';
+          feedback.className = 'quiz-feedback show feedback-error';
+          allCorrect = false;
+          options.forEach(opt => {
+            if (opt.dataset.correct === 'true') {
+              opt.closest('.option-label').classList.add('correct');
+            }
+          });
+        }
+      });
+
+      if (!allAnswered) {
+        btn.textContent = 'Проверить ответы';
+        return;
+      }
+
+      if (allCorrect) {
+        btn.textContent = 'Всё верно! 🎉';
+        btn.disabled = true;
+        
+        // Разблокировка кнопки "Дальше"
+        nextBtn.removeAttribute('disabled');
+        nextBtn.style.opacity = '1';
+        nextBtn.style.background = 'linear-gradient(135deg, var(--primary), var(--violet))';
+      } else {
+        btn.textContent = 'Попробовать снова';
+      }
+    }
+  </script>
+</body>
+</html>

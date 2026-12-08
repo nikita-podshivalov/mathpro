@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f7fff" />
+  <title>5.1.2. Прямоугольный треугольник | МатематикаPro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= Переменные ================= */
+    :root {
+      --primary: #4f7fff; --primary-dark: #2d5be3; --primary-light: #eaf0ff;
+      --violet: #7c5cff; --violet-light: #f0ecff; --mint: #00c896; --mint-light: #e0fbf1;
+      --accent: #ff9f43; --accent-light: #fff3e2; --error: #ff5b6e; --error-light: #ffe8eb;
+      --bg: #f7f9fc; --surface: #ffffff; --text: #141a2e; --muted: #5a6678; --border: #e4e9f2;
+      --radius: 16px; --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(20,40,80,0.05); --shadow: 0 8px 28px rgba(20,40,80,0.08); --shadow-lg: 0 20px 50px rgba(20,40,80,0.12);
+      --font-body: "Inter", sans-serif; --font-head: "Unbounded", sans-serif;
+    }
+
+    /* ================= Базовые стили ================= */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.65; font-size: 17px; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 16px; }
+    h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; }
+    h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; }
+    h3 { font-size: 19px; font-weight: 600; }
+    p { margin: 0 0 14px; }
+    a { color: var(--primary); text-decoration: none; transition: color .15s ease; }
+    .container { width: 100%; max-width: 940px; margin: 0 auto; padding: 0 20px; }
+
+    /* ================= Логотип ================= */
+    .logo-img { height: 40px; width: 40px; object-fit: cover; border-radius: 50%; display: block; }
+    footer .logo-img { height: 46px; width: 46px; }
+
+    /* ================= Шапка ================= */
+    header.site-header { position: sticky; top: 0; background: rgba(255,255,255,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 940px; margin: 0 auto; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--text); }
+    .logo-pro { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-ghost { color: var(--text); font-weight: 600; font-size: 15px; padding: 11px 18px; border-radius: 10px; transition: 0.2s; }
+    .btn-ghost:hover { background: var(--bg); color: var(--primary-dark); }
+
+    /* ================= Breadcrumbs ================= */
+    .breadcrumbs-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .breadcrumbs { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .breadcrumbs a { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; transition: all .15s ease; }
+    .breadcrumbs a:hover { color: var(--primary); background: var(--primary-light); }
+    .breadcrumbs .sep { color: var(--border); font-weight: 700; }
+    .breadcrumbs .current { color: var(--text); font-weight: 600; padding: 4px 8px; }
+
+    /* ================= Прогресс ================= */
+    .reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--violet)); z-index: 101; width: 0; transition: width .1s linear; }
+    .sticky-modules { position: sticky; top: 66px; background: var(--bg); z-index: 90; padding: 10px 0; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .modules-track { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .modules-track::-webkit-scrollbar { display: none; }
+    .module-pill { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; transition: all 0.3s; }
+    .module-pill.active { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+    .module-pill.done { background: var(--mint-light); color: #00875f; border-color: var(--mint); }
+
+    /* ================= Контент ================= */
+    .lesson-header { padding: 30px 0 20px; }
+    .lesson-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-light); color: var(--primary-dark); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
+    .lesson-header h1 .num { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .lesson-lead { color: var(--muted); font-size: 18px; max-width: 720px; }
+    
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+    .card h2 { display: flex; align-items: center; gap: 12px; }
+    .card h2 .h2-num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; font-family: var(--font-head); font-size: 15px; font-weight: 800; flex-shrink: 0; }
+
+    /* Стили для математических выражений */
+    .math { font-family: 'Times New Roman', serif; font-size: 19px; font-style: italic; line-height: 2; }
+    .formula-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; font-size: 20px; margin: 16px 0; font-family: 'Times New Roman', serif; font-style: italic; }
+    
+    /* Визуализация геометрии */
+    .visual-box { background: #fff; border: 2px solid var(--border); border-radius: var(--radius); padding: 20px; margin: 20px 0; text-align: center; overflow-x: auto; }
+    .visual-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+    /* ====== Чёрно-белые геометрические рисунки (как в 5-1-1) ====== */
+    .geo-shape  { fill: #fff; stroke: #000; stroke-width: 2; stroke-linejoin: round; }
+    .geo-special{ stroke: #000; stroke-width: 2; fill: none; stroke-linecap: round; }
+    .geo-mark   { stroke: #000; stroke-width: 1.6; fill: none; stroke-linecap: round; }
+    .geo-arc    { stroke: #000; stroke-width: 1.5; fill: none; }
+    .geo-dot    { fill: #000; }
+    .geo-label  { font-family: 'Times New Roman', serif; font-size: 18px; font-style: italic; font-weight: 700; fill: #000; }
+    .geo-annot  { font-family: 'Times New Roman', serif; font-size: 14px; font-style: italic; fill: #000; }
+    .geo-tag    { font-family: 'Times New Roman', serif; font-size: 15px; font-style: italic; font-weight: 700; fill: #000; }
+
+    /* Callout */
+    .callout { margin-top: 24px; padding: 20px 22px; background: var(--accent-light); border: 1px solid #ffe2b8; border-radius: var(--radius); border-left: 4px solid var(--accent); display: flex; gap: 14px; }
+    .callout .callout-icon { font-size: 22px; flex-shrink: 0; }
+    .callout .callout-body { font-size: 15px; line-height: 1.6; }
+    .callout .callout-title { display: block; font-family: var(--font-head); font-weight: 700; font-size: 14px; color: #8a4a00; text-transform: uppercase; margin-bottom: 4px; }
+
+    /* ================= Практика ================= */
+    .practice-box { background: linear-gradient(160deg, #f4f7ff 0%, #ffffff 100%); border: 2px solid var(--primary-light); border-radius: var(--radius-lg); padding: 28px; margin-top: 32px; }
+    .practice-box h3 { color: var(--primary-dark); font-size: 18px; display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .question { background: var(--surface); padding: 20px; border-radius: var(--radius); margin-bottom: 16px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+    .question > p { font-weight: 600; margin-bottom: 12px; font-size: 16px; }
+    
+    /* Поле ввода */
+    .input-answer { width: 100%; max-width: 300px; padding: 12px 16px; border-radius: 10px; border: 2px solid var(--border); font-size: 16px; font-family: inherit; transition: all 0.2s; }
+    .input-answer:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+    
+    /* Варианты ответа */
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-label { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border: 2px solid var(--border); border-radius: 12px; cursor: pointer; font-size: 17px; background: #fff; transition: all 0.2s; line-height: 1.2; }
+    .option-label:hover { background: var(--bg); border-color: #c9d6ea; }
+    .option-label input[type="radio"] { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; margin: 0; flex-shrink: 0; }
+    .option-label.correct { border-color: var(--mint); background: var(--mint-light); }
+    .option-label.incorrect { border-color: var(--error); background: var(--error-light); }
+
+    .quiz-feedback { margin-top: 10px; font-weight: 600; font-size: 14px; display: none; padding: 8px 12px; border-radius: 8px; }
+    .quiz-feedback.show { display: block; }
+    .feedback-success { color: #00875f; background: var(--mint-light); }
+    .feedback-error { color: #c92a2a; background: var(--error-light); }
+
+    .btn-check { background: var(--primary); color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; width: 100%; margin-top: 12px; }
+    .btn-check:hover { background: var(--primary-dark); }
+    .btn-check:disabled { background: var(--mint); cursor: default; }
+
+    /* ================= Навигация ================= */
+    .lesson-nav { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 64px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .btn { display: inline-flex; justify-content: center; align-items: center; padding: 14px 26px; border-radius: 12px; font-weight: 700; font-size: 16px; transition: all .2s; text-decoration: none; flex: 1; }
+    .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-light); border-color: var(--primary); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border: 2px solid transparent; box-shadow: 0 4px 12px rgba(79,127,255,0.2); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79,127,255,0.3); color: #fff; }
+    #nextBtn:disabled { background: #e4e9f2; color: #a5b1c6; cursor: not-allowed; box-shadow: none; }
+
+    /* ================= Reveal ================= */
+    .reveal { opacity: 0; transform: translateY(20px); transition: all .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Мобильная версия */
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+      .practice-box { padding: 20px; }
+      .lesson-nav { flex-direction: column-reverse; }
+      .option-label { font-size: 16px; padding: 12px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Логотип" class="logo-img">
+        <span class="logo-text">Математика<span class="logo-pro">Pro</span></span>
+      </a>
+      <a href="dashboard.html" class="btn-ghost">В личный кабинет</a>
+    </div>
+  </header>
+
+  <div class="breadcrumbs-bar">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="dashboard.html">Личный кабинет</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="oge-block-5.html">Блок 5. Геометрия</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="current" aria-current="page">5.1.2. Прямоугольный треугольник</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Прогресс по модулям -->
+  <div class="sticky-modules">
+    <div class="container">
+      <div class="modules-track">
+        <div class="module-pill" id="pill-1">1. Теорема Пифагора</div>
+        <div class="module-pill" id="pill-2">2. Угол 30°</div>
+        <div class="module-pill" id="pill-3">3. Синус, косинус, тангенс</div>
+        <div class="module-pill" id="pill-4">4. Медиана</div>
+        <div class="module-pill" id="pill-5">5. Формат ОГЭ</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    
+    <div class="lesson-header reveal">
+      <span class="lesson-tag">Блок 5. Геометрия</span>
+      <h1><span class="num">5.1.2.</span> Прямоугольный треугольник</h1>
+      <p class="lesson-lead">Треугольник с углом 90° обладает уникальными свойствами. Здесь работают теорема Пифагора, тригонометрия и правило угла в 30°.</p>
+    </div>
+
+    <!-- ================= МОДУЛЬ 1: ТЕОРЕМА ПИФАГОРА ================= -->
+    <article class="card reveal" id="module-1">
+      <h2><span class="h2-num">1</span> Теорема Пифагора</h2>
+      <p>В прямоугольном треугольнике стороны, образующие прямой угол, называются <b>катетами</b> (a и b), а сторона, лежащая напротив прямого угла — <b>гипотенузой</b> (c).</p>
+      
+      <div class="formula-box">
+        c² = a² + b²
+      </div>
+      <p>Квадрат гипотенузы равен сумме квадратов катетов.</p>
+      
+      <div class="visual-box">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Прямоугольный треугольник ABC с прямым углом C: катеты AC и BC, гипотенуза AB">
+          <!-- Треугольник: C(100,250), B(300,250), A(100,50). Прямой угол при C. -->
+          <polygon points="100,250 300,250 100,50" class="geo-shape"/>
+
+          <!-- Отметка прямого угла при C (верхне-правый квадрант) -->
+          <polyline points="100,230 120,230 120,250" class="geo-mark"/>
+
+          <!-- Вершины -->
+          <circle cx="100" cy="250" r="3" class="geo-dot"/>
+          <circle cx="300" cy="250" r="3" class="geo-dot"/>
+          <circle cx="100" cy="50" r="3" class="geo-dot"/>
+
+          <!-- Подписи вершин -->
+          <text x="85" y="265" class="geo-label" text-anchor="end">C</text>
+          <text x="315" y="265" class="geo-label" text-anchor="middle">B</text>
+          <text x="85" y="45" class="geo-label" text-anchor="end">A</text>
+
+          <!-- Подписи сторон -->
+          <text x="200" y="272" class="geo-tag" text-anchor="middle">катет (a)</text>
+          <text x="80" y="150" class="geo-tag" text-anchor="end">катет (b)</text>
+          <text x="215" y="140" class="geo-annot">гипотенуза (c)</text>
+        </svg>
+        <p class="figure-caption">Прямоугольный треугольник: катеты a и b, гипотенуза c</p>
+      </div>
+
+      <div class="callout">
+        <span class="callout-icon">⚠️</span>
+        <div class="callout-body">
+          <span class="callout-title">Частая ошибка</span>
+          Гипотенуза — это <b>всегда самая длинная сторона</b>. Она лежит строго напротив угла 90°.
+        </div>
+      </div>
+
+      <!-- Практика 1 -->
+      <div class="practice-box" id="practice-1">
+        <h3>✍️ Практика №1</h3>
+        <div class="question">
+          <p>1. Катеты прямоугольного треугольника равны 3 и 4. Найдите гипотенузу.</p>
+          <input type="text" class="input-answer" data-correct="5" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>2. Гипотенуза равна 13, один из катетов равен 5. Найдите второй катет.</p>
+          <input type="text" class="input-answer" data-correct="12" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(1)">Проверить модуль 1</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 2: УГОЛ 30° ================= -->
+    <article class="card reveal" id="module-2" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">2</span> Свойство угла в 30°</h2>
+      <p>Это свойство очень часто встречается в задачах ОГЭ и позволяет решать их в уме.</p>
+      
+      <div class="callout" style="background: var(--mint-light); border-color: #bce8d5; border-left-color: var(--mint);">
+        <span class="callout-icon">✨</span>
+        <div class="callout-body">
+          <span class="callout-title" style="color: #00875f;">Правило</span>
+          Катет, лежащий <b>против угла в 30°</b>, равен <b>половине гипотенузы</b>.
+        </div>
+      </div>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Прямоугольный треугольник с углом 30 градусов при вершине B: катет AC против угла 30 равен половине гипотенузы AB">
+          <!-- Треугольник: C(100,250), B(273,250), A(100,77). Прямой угол при C. -->
+          <polygon points="100,250 273,250 100,77" class="geo-shape"/>
+
+          <!-- Отметка прямого угла при C -->
+          <polyline points="100,230 120,230 120,250" class="geo-mark"/>
+
+          <!-- Дуга угла 30° при B -->
+          <path d="M 251 250 Q 241.5 234.3 257.4 234.4" class="geo-arc"/>
+
+          <!-- Вершины -->
+          <circle cx="100" cy="250" r="3" class="geo-dot"/>
+          <circle cx="273" cy="250" r="3" class="geo-dot"/>
+          <circle cx="100" cy="77" r="3" class="geo-dot"/>
+
+          <!-- Подписи вершин -->
+          <text x="85" y="265" class="geo-label" text-anchor="end">C</text>
+          <text x="288" y="265" class="geo-label" text-anchor="middle">B</text>
+          <text x="85" y="70" class="geo-label" text-anchor="end">A</text>
+
+          <!-- Подпись угла 30° -->
+          <text x="225" y="240" class="geo-annot">30°</text>
+
+          <!-- Подписи сторон: AC = x (против 30°), AB = 2x (гипотенуза) -->
+          <text x="95" y="160" class="geo-tag" text-anchor="end">x</text>
+          <text x="185" y="155" class="geo-annot">2x</text>
+        </svg>
+        <p class="figure-caption">Катет против угла 30° равен половине гипотенузы: AC = <span class="frac"><span class="frac-top">1</span><span class="frac-bottom">2</span></span>AB</p>
+      </div>
+
+      <p>Например, если гипотенуза равна 10, то катет, лежащий против угла 30°, равен 5. И наоборот, если катет равен 4, то гипотенуза равна 8.</p>
+
+      <!-- Практика 2 -->
+      <div class="practice-box" id="practice-2">
+        <h3>✍️ Практика №2</h3>
+        <div class="question">
+          <p>1. В прямоугольном треугольнике гипотенуза равна 14, а один из острых углов равен 30°. Найдите катет, лежащий против этого угла.</p>
+          <input type="text" class="input-answer" data-correct="7" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>2. В прямоугольном треугольнике катет, лежащий против угла 30°, равен 9. Найдите гипотенузу.</p>
+          <input type="text" class="input-answer" data-correct="18" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(2)">Проверить модуль 2</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 3: ТРИГОНОМЕТРИЯ ================= -->
+    <article class="card reveal" id="module-3" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">3</span> Синус, косинус, тангенс</h2>
+      <p>Для острого угла α в прямоугольном треугольнике:</p>
+      
+      <div class="formula-box" style="text-align: left; padding-left: 20px;">
+        <b>sin α</b> = <span class="frac"><span class="frac-top">противолежащий катет</span><span class="frac-bottom">гипотенуза</span></span><br><br>
+        <b>cos α</b> = <span class="frac"><span class="frac-top">прилежащий катет</span><span class="frac-bottom">гипотенуза</span></span><br><br>
+        <b>tg α</b> = <span class="frac"><span class="frac-top">противолежащий катет</span><span class="frac-bottom">прилежащий катет</span></span>
+      </div>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Прямоугольный треугольник ABC с прямым углом C, угол α при вершине A, противолежащий катет BC, прилежащий AC, гипотенуза AB">
+          <!-- Треугольник: C(100,250), B(300,250), A(100,50). Угол при A. -->
+          <polygon points="100,250 300,250 100,50" class="geo-shape"/>
+
+          <!-- Отметка прямого угла при C -->
+          <polyline points="100,230 120,230 120,250" class="geo-mark"/>
+
+          <!-- Дуга угла α при A -->
+          <path d="M 100 74 Q 117.2 84.3 117 67" class="geo-arc"/>
+
+          <!-- Вершины -->
+          <circle cx="100" cy="250" r="3" class="geo-dot"/>
+          <circle cx="300" cy="250" r="3" class="geo-dot"/>
+          <circle cx="100" cy="50" r="3" class="geo-dot"/>
+
+          <!-- Подписи вершин -->
+          <text x="85" y="265" class="geo-label" text-anchor="end">C</text>
+          <text x="315" y="265" class="geo-label" text-anchor="middle">B</text>
+          <text x="85" y="45" class="geo-label" text-anchor="end">A</text>
+
+          <!-- Подпись угла α -->
+          <text x="115" y="85" class="geo-annot">α</text>
+        </svg>
+        <p class="figure-caption">Угол α при вершине A: противолежащий катет BC, прилежащий AC</p>
+      </div>
+
+      <div class="callout">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <span class="callout-title">Как запомнить?</span>
+          <b>Синус</b> — «с» противолежащим (катет, который <b>смотрит</b> на угол).<br>
+          <b>Косинус</b> — «при» углу (катет, который <b>касается</b> угла).
+        </div>
+      </div>
+
+      <!-- Практика 3 -->
+      <div class="practice-box" id="practice-3">
+        <h3>✍️ Практика №3</h3>
+        <div class="question">
+          <p>1. В треугольнике ABC (угол C = 90°) катет BC = 6, а гипотенуза AB = 10. Найдите sin A.</p>
+          <input type="text" class="input-answer" data-correct="0.6" placeholder="Введите число (через запятую или точку)">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>2. В том же треугольнике найдите cos A. (Прилежащий катет AC найдем по теореме Пифагора: √(100 − 36) = 8).</p>
+          <input type="text" class="input-answer" data-correct="0.8" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(3)">Проверить модуль 3</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 4: МЕДИАНА ================= -->
+    <article class="card reveal" id="module-4" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">4</span> Медиана к гипотенузе</h2>
+      <p>Если в прямоугольном треугольнике провести медиану из вершины прямого угла к гипотенузе, она будет равна половине гипотенузы.</p>
+      
+      <div class="callout" style="background: var(--mint-light); border-color: #bce8d5; border-left-color: var(--mint);">
+        <span class="callout-icon">✨</span>
+        <div class="callout-body">
+          <span class="callout-title" style="color: #00875f;">Правило</span>
+          Медиана = <span class="frac"><span class="frac-top">гипотенуза</span><span class="frac-bottom">2</span></span>
+        </div>
+      </div>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Прямоугольный треугольник ABC с медианой из вершины прямого угла C к середине гипотенузы AB">
+          <!-- Треугольник: C(100,250), B(300,250), A(100,50). Прямой угол при C. -->
+          <polygon points="100,250 300,250 100,50" class="geo-shape"/>
+
+          <!-- Отметка прямого угла при C -->
+          <polyline points="100,230 120,230 120,250" class="geo-mark"/>
+
+          <!-- Медиана из C к середине AB. Середина AB: (200,150) -->
+          <line x1="100" y1="250" x2="200" y2="150" class="geo-special"/>
+
+          <!-- Отметка середины AB -->
+          <circle cx="200" cy="150" r="3" class="geo-dot"/>
+
+          <!-- Вершины -->
+          <circle cx="100" cy="250" r="3" class="geo-dot"/>
+          <circle cx="300" cy="250" r="3" class="geo-dot"/>
+          <circle cx="100" cy="50" r="3" class="geo-dot"/>
+
+          <!-- Подписи вершин -->
+          <text x="85" y="265" class="geo-label" text-anchor="end">C</text>
+          <text x="315" y="265" class="geo-label" text-anchor="middle">B</text>
+          <text x="85" y="45" class="geo-label" text-anchor="end">A</text>
+
+          <!-- Подпись медианы -->
+          <text x="160" y="215" class="geo-annot">m</text>
+        </svg>
+        <p class="figure-caption">Медиана m из прямого угла C к середине гипотенузы AB</p>
+      </div>
+
+      <!-- Практика 4 -->
+      <div class="practice-box" id="practice-4">
+        <h3>✍️ Практика №4</h3>
+        <div class="question">
+          <p>1. Гипотенуза прямоугольного треугольника равна 18. Найдите медиану, проведенную из прямого угла.</p>
+          <input type="text" class="input-answer" data-correct="9" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>2. Медиана, проведенная к гипотенузе, равна 7. Найдите гипотенузу.</p>
+          <input type="text" class="input-answer" data-correct="14" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(4)">Проверить модуль 4</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 5: ФОРМАТ ОГЭ ================= -->
+    <article class="card reveal" id="module-5" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">5</span> Формат ОГЭ</h2>
+      <p>На экзамене задачи на прямоугольный треугольник часто комбинируют разные свойства.</p>
+      
+      <p><strong>Пример:</strong> В прямоугольном треугольнике один из катетов равен 7, а тангенс противолежащего угла равен <span class="frac"><span class="frac-top">7</span><span class="frac-bottom">24</span></span>. Найдите гипотенузу.</p>
+      
+      <p><b>Решение:</b><br>
+      1) tg α = противолежащий / прилежащий = 7 / 24.<br>
+      2) Значит, противолежащий катет = 7, прилежащий = 24.<br>
+      3) По теореме Пифагора находим гипотенузу: <span class="math">√(7² + 24²) = √(49 + 576) = √625 = 25</span>.<br>
+      <b>Ответ: 25.</b></p>
+
+      <!-- Практика 5 -->
+      <div class="practice-box" id="practice-5">
+        <h3>✍️ Практика №5 (Финал)</h3>
+        <div class="question">
+          <p>1. В прямоугольном треугольнике катеты равны 8 и 15. Найдите гипотенузу.</p>
+          <input type="text" class="input-answer" data-correct="17" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>2. В прямоугольном треугольнике гипотенуза равна 20, а один из острых углов равен 30°. Найдите меньший катет.</p>
+          <input type="text" class="input-answer" data-correct="10" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>3. В треугольнике ABC (угол C = 90°) sin A = 0,8. Найдите cos A. (Подсказка: используйте основное тригонометрическое тождество sin²A + cos²A = 1).</p>
+          <input type="text" class="input-answer" data-correct="0.6" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(5)">Завершить обучение 🎉</button>
+      </div>
+    </article>
+
+    <!-- Навигация -->
+    <div class="lesson-nav">
+      <a href="oge-5-1-1.html" class="btn btn-outline">← Предыдущий урок</a>
+      <a href="oge-5-2-1.html" class="btn btn-primary" id="nextBtn" disabled style="opacity: 0.6;">Следующий подраздел →</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer" style="background: #0d1426; color: #b8c4dd; padding: 32px 0; font-size: 14px;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+      <div class="logo">
+        <img src="logo.png" alt="Логотип" class="logo-img">
+        <span class="logo-text" style="color:#fff;">Математика<span class="logo-pro">Pro</span></span>
+      </div>
+      <p style="margin: 0; color: #8fa3c4;">© 2024 МатематикаPro. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <style>
+    /* Дроби для формул */
+    .frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 4px; font-family: 'Times New Roman', serif; font-style: italic; font-size: 16px; line-height: 1.1; }
+    .frac-top { display: block; border-bottom: 1.5px solid var(--text); padding: 0 4px; }
+    .frac-bottom { display: block; padding: 0 4px; }
+  </style>
+
+  <script>
+    // Прогресс чтения
+    const progressBar = document.getElementById('readingProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(pct, 100) + '%';
+    });
+
+    // Анимация появления
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    // === ПЕРЕМЕШИВАНИЕ ВАРИАНТОВ ОТВЕТОВ ===
+    function shuffleOptions() {
+      const optionsContainers = document.querySelectorAll('.options');
+      optionsContainers.forEach(container => {
+        const options = Array.from(container.children);
+        for (let i = options.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [options[i], options[j]] = [options[j], options[i]];
+        }
+        container.innerHTML = '';
+        options.forEach(opt => container.appendChild(opt));
+      });
+    }
+    shuffleOptions();
+  </script>
+</body>
+</html>

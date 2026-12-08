@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f7fff" />
+  <title>1.2.2. Шины и печь | МатематикаPro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= Переменные ================= */
+    :root {
+      --primary: #4f7fff; --primary-dark: #2d5be3; --primary-light: #eaf0ff;
+      --violet: #7c5cff; --violet-light: #f0ecff; --mint: #00c896; --mint-light: #e0fbf1;
+      --accent: #ff9f43; --accent-light: #fff3e2; --error: #ff5b6e; --error-light: #ffe8eb;
+      --bg: #f7f9fc; --surface: #ffffff; --text: #141a2e; --muted: #5a6678; --border: #e4e9f2;
+      --radius: 16px; --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(20,40,80,0.05); --shadow: 0 8px 28px rgba(20,40,80,0.08); --shadow-lg: 0 20px 50px rgba(20,40,80,0.12);
+      --font-body: "Inter", sans-serif; --font-head: "Unbounded", sans-serif;
+    }
+
+    /* ================= Базовые стили ================= */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.65; font-size: 17px; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 16px; }
+    h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; }
+    h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; }
+    h3 { font-size: 19px; font-weight: 600; }
+    p { margin: 0 0 14px; }
+    a { color: var(--primary); text-decoration: none; transition: color .15s ease; }
+    .container { width: 100%; max-width: 940px; margin: 0 auto; padding: 0 20px; }
+
+    /* ================= Шапка ================= */
+    header.site-header { position: sticky; top: 0; background: rgba(255,255,255,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 940px; margin: 0 auto; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--text); }
+    .logo-mark { width: 38px; height: 38px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border-radius: 11px; display: grid; place-items: center; font-size: 19px; }
+    .logo-pro { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-ghost { color: var(--text); font-weight: 600; font-size: 15px; padding: 11px 18px; border-radius: 10px; transition: 0.2s; }
+    .btn-ghost:hover { background: var(--bg); color: var(--primary-dark); }
+
+    /* ================= Breadcrumbs ================= */
+    .breadcrumbs-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .breadcrumbs { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .breadcrumbs a { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; transition: all .15s ease; }
+    .breadcrumbs a:hover { color: var(--primary); background: var(--primary-light); }
+    .breadcrumbs .sep { color: var(--border); font-weight: 700; }
+    .breadcrumbs .current { color: var(--text); font-weight: 600; padding: 4px 8px; }
+
+    /* ================= Прогресс ================= */
+    .reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--violet)); z-index: 101; width: 0; transition: width .1s linear; }
+    .sticky-modules { position: sticky; top: 66px; background: var(--bg); z-index: 90; padding: 10px 0; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .modules-track { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .modules-track::-webkit-scrollbar { display: none; }
+    .module-pill { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; transition: all 0.3s; }
+    .module-pill.active { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+    .module-pill.done { background: var(--mint-light); color: #00875f; border-color: var(--mint); }
+
+    /* ================= Контент ================= */
+    .lesson-header { padding: 30px 0 20px; }
+    .lesson-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-light); color: var(--primary-dark); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
+    .lesson-header h1 .num { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .lesson-lead { color: var(--muted); font-size: 18px; max-width: 720px; }
+    
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+    .card h2 { display: flex; align-items: center; gap: 12px; }
+    .card h2 .h2-num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; font-family: var(--font-head); font-size: 15px; font-weight: 800; flex-shrink: 0; }
+
+    /* Стили для математических выражений */
+    .math { font-family: 'Times New Roman', serif; font-size: 19px; font-style: italic; }
+    .formula-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; font-size: 18px; margin: 16px 0; display: flex; align-items: center; justify-content: center; gap: 8px;}
+
+    /* Стили для красивой дроби */
+    .math-fraction { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.1; margin: 0 4px; font-style: italic; font-family: 'Times New Roman', serif; font-size: 20px; }
+    .math-fraction .frac-top { border-bottom: 1.5px solid var(--text); padding: 0 4px; }
+    .math-fraction .frac-bottom { padding: 0 4px; }
+
+    /* Callout */
+    .callout { margin-top: 24px; padding: 20px 22px; background: var(--accent-light); border: 1px solid #ffe2b8; border-radius: var(--radius); border-left: 4px solid var(--accent); display: flex; gap: 14px; }
+    .callout .callout-icon { font-size: 22px; flex-shrink: 0; }
+    .callout .callout-body { font-size: 15px; line-height: 1.6; }
+    .callout .callout-title { display: block; font-family: var(--font-head); font-weight: 700; font-size: 14px; color: #8a4a00; text-transform: uppercase; margin-bottom: 4px; }
+
+    /* Визуализации */
+    .visual-box { background: #fff; border: 2px solid var(--border); border-radius: var(--radius); padding: 20px; margin: 20px 0; text-align: center; overflow-x: auto; }
+    .visual-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+    /* ================= Практика ================= */
+    .practice-box { background: linear-gradient(160deg, #f4f7ff 0%, #ffffff 100%); border: 2px solid var(--primary-light); border-radius: var(--radius-lg); padding: 28px; margin-top: 32px; }
+    .practice-box h3 { color: var(--primary-dark); font-size: 18px; display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .question { background: var(--surface); padding: 20px; border-radius: var(--radius); margin-bottom: 16px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+    .question > p { font-weight: 600; margin-bottom: 12px; font-size: 16px; }
+    .input-answer { width: 100%; max-width: 300px; padding: 12px 16px; border-radius: 10px; border: 2px solid var(--border); font-size: 16px; font-family: inherit; transition: all 0.2s; }
+    .input-answer:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+    
+    .quiz-feedback { margin-top: 10px; font-weight: 600; font-size: 14px; display: none; padding: 8px 12px; border-radius: 8px; }
+    .quiz-feedback.show { display: block; }
+    .feedback-success { color: #00875f; background: var(--mint-light); }
+    .feedback-error { color: #c92a2a; background: var(--error-light); }
+
+    .btn-check { background: var(--primary); color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; width: 100%; margin-top: 12px; }
+    .btn-check:hover { background: var(--primary-dark); }
+    .btn-check:disabled { background: var(--mint); cursor: default; }
+
+    /* СТИЛЬ ОГЭ (5 МОДУЛЬ) */
+    .oge-exam-block { background: #fff; border: 1px solid #ccc; padding: 30px; border-radius: 4px; font-family: "Times New Roman", serif; font-size: 16px; color: #000; margin-bottom: 24px; }
+    .oge-exam-block p { margin-bottom: 16px; line-height: 1.4; text-indent: 24px; }
+    .oge-exam-block .oge-map-img { display: block; margin: 20px auto; max-width: 100%; border: 1px solid #ddd; }
+    .oge-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-family: "Times New Roman", serif; font-size: 15px; text-align: center; }
+    .oge-table th, .oge-table td { border: 1px solid #000; padding: 8px; }
+    .oge-table th { background: #f0f0f0; font-weight: bold; }
+
+    /* ================= Навигация ================= */
+    .lesson-nav { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 64px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .btn { display: inline-flex; justify-content: center; align-items: center; padding: 14px 26px; border-radius: 12px; font-weight: 700; font-size: 16px; transition: all .2s; text-decoration: none; flex: 1; }
+    .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-light); border-color: var(--primary); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border: 2px solid transparent; box-shadow: 0 4px 12px rgba(79,127,255,0.2); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79,127,255,0.3); color: #fff; }
+    #nextBtn:disabled { background: #e4e9f2; color: #a5b1c6; cursor: not-allowed; box-shadow: none; }
+
+    /* ================= Reveal ================= */
+    .reveal { opacity: 0; transform: translateY(20px); transition: all .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Мобильная версия */
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+      .practice-box { padding: 20px; }
+      .oge-exam-block { padding: 16px; font-size: 14px; }
+      .oge-table { font-size: 13px; }
+      .oge-table th, .oge-table td { padding: 4px; }
+      .lesson-nav { flex-direction: column-reverse; }
+    }
+    /* ================= Стиль для логотипа-картинки ================= */
+    .logo-img {
+      height: 38px; /* Высота под размер старого квадратика */
+      width: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 8px; /* Скругление, если нужно */
+    }
+    
+    /* Настройка для темного подвала (чтобы логотип не слился с фоном) */
+    footer .logo-img {
+      height: 42px;
+      background-color: #ffffff; /* Белая подложка */
+      padding: 4px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Логотип" class="logo-img">
+        <span>Математика<span class="logo-pro">Pro</span></span>
+      </a>
+      <a href="dashboard.html" class="btn-ghost">В личный кабинет</a>
+    </div>
+  </header>
+
+  <div class="breadcrumbs-bar">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="dashboard.html">Личный кабинет</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="oge-block-1.html">Блок 1. Числа</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="current" aria-current="page">1.2.2. Шины и печь</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Прогресс по модулям -->
+  <div class="sticky-modules">
+    <div class="container">
+      <div class="modules-track">
+        <div class="module-pill" id="pill-1">1. Маркировка шин</div>
+        <div class="module-pill" id="pill-2">2. Расчеты шин</div>
+        <div class="module-pill" id="pill-3">3. Печь: чертеж</div>
+        <div class="module-pill" id="pill-4">4. Печь: расчеты</div>
+        <div class="module-pill" id="pill-5">5. Полный формат</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    
+    <div class="lesson-header reveal">
+      <span class="lesson-tag">Блок 1. Числа и вычисления</span>
+      <h1><span class="num">1.2.2.</span> Практические задачи: Шины и печь</h1>
+      <p class="lesson-lead">Задания 1–5 ОГЭ. Учимся расшифровывать маркировку автомобильных шин, переводить дюймы в миллиметры и читать чертежи печей.</p>
+    </div>
+
+    <!-- ================= МОДУЛЬ 1: МАРКИРОВКА ШИН ================= -->
+    <article class="card reveal" id="module-1">
+      <h2><span class="h2-num">1</span> Маркировка автомобильных шин</h2>
+      <p>В заданиях ОГЭ часто встречается задача про шины. Завод производит шины, и на них есть маркировка. Давайте разберем, что она означает.</p>
+      
+      <!-- Картинка шины без подписи -->
+      <div class="visual-box" style="display: flex; justify-content: center;">
+        <img src="tire.jpg" alt="Схема шины" style="max-width: 100%; max-height: 400px; height: auto; border-radius: 8px;">
+      </div>
+
+      <p>Возьмем для примера маркировку <b>185/70 R14</b>. Вот что означает каждая цифра:</p>
+      
+      <ul>
+        <li><b>185</b> — это <b>ширина шины (B)</b> в миллиметрах.</li>
+        <li><b>70</b> — это <b>отношение высоты боковины шины (H) к ширине шины (B)</b>, выраженное в процентах. Оно вычисляется по формуле: <br>
+          <div class="formula-box">
+            Отношение = 100 · <span class="math-fraction"><span class="frac-top">H</span><span class="frac-bottom">B</span></span>
+          </div>
+        </li>
+        <li><b>R14</b> — это посадочный диаметр диска (d) в дюймах. <br><small>(Буква R означает радиальную конструкцию, в расчетах она не участвует).</small></li>
+      </ul>
+
+      <div class="callout">
+        <span class="callout-icon">📏</span>
+        <div class="callout-body">
+          <span class="callout-title">Главное правило перевода</span>
+          Диаметр диска указывается в <b>дюймах</b>.<br>
+          <b>1 дюйм = 25,4 мм</b>. Это число нужно помнить наизусть!
+        </div>
+      </div>
+
+      <!-- Практика 1 -->
+      <div class="practice-box" id="practice-1">
+        <h3>✍️ Практика №1</h3>
+        <div class="question" data-topic="m1">
+          <p>1. В маркировке шины <b>205/55 R16</b> найдите ширину шины (B) в миллиметрах.</p>
+          <input type="text" class="input-answer" data-correct="205" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m1">
+          <p>2. В маркировке шины <b>205/55 R16</b> найдите диаметр диска (d) в дюймах.</p>
+          <input type="text" class="input-answer" data-correct="16" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m1">
+          <p>3. В маркировке шины <b>185/70 R14</b> найдите отношение высоты боковины к ширине (в процентах).</p>
+          <input type="text" class="input-answer" data-correct="70" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(1)">Проверить модуль 1</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 2: РАСЧЕТЫ ШИН ================= -->
+    <article class="card reveal" id="module-2" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">2</span> Как найти высоту и диаметр</h2>
+      <p>Самое важное в этой теме — понять связь между шириной шины (B) и высотой её боковины (H). Так как число в маркировке задает отношение H к B в процентах, мы используем эту формулу:</p>
+      
+      <div class="formula-box">
+        Отношение = 100 · <span class="math-fraction"><span class="frac-top">H</span><span class="frac-bottom">B</span></span>
+      </div>
+
+      <p>Чтобы найти реальную высоту боковины в миллиметрах, нужно выразить H из этой формулы. Тогда ширина умножается на это отношение и делится на 100.</p>
+
+      <div class="formula-box">
+        <b>H (в мм) = B · (Отношение / 100)</b>
+      </div>
+
+      <p><strong>Разберем на примере шины 185/70 R14:</strong><br>
+      Ширина B = 185 мм.<br>
+      Отношение = 70%.<br>
+      Высота боковины H = 185 · 0,70 = <b>129,5 мм</b>.</p>
+
+      <p>Чтобы найти полный диаметр колеса (в мм), нужно к диаметру диска (переведенному в мм) прибавить две высоты боковины (сверху и снизу).</p>
+      
+      <div class="formula-box">
+        <b>Полный диаметр = (d · 25,4) + 2 · H</b>
+      </div>
+
+      <!-- Практика 2 -->
+      <div class="practice-box" id="practice-2">
+        <h3>✍️ Практика №2</h3>
+        <div class="question" data-topic="m2">
+          <p>1. Найдите высоту боковины шины <b>205/55 R16</b> в миллиметрах.</p>
+          <input type="text" class="input-answer" data-correct="112.75" placeholder="Введите число (через запятую или точку)">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m2">
+          <p>2. Найдите диаметр диска шины <b>205/55 R16</b> в миллиметрах. (Умножьте дюймы на 25,4).</p>
+          <input type="text" class="input-answer" data-correct="406.4" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m2">
+          <p>3. Найдите полный диаметр колеса <b>185/70 R14</b> в миллиметрах.</p>
+          <input type="text" class="input-answer" data-correct="614.6" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(2)">Проверить модуль 2</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 3: ПЕЧЬ (ЧЕРТЕЖ) ================= -->
+    <article class="card reveal" id="module-3" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">3</span> Чтение чертежа печи</h2>
+      <p>Вторая частая задача — это план печи. На экзамене вам могут дать вот такой чертеж с размерами в сантиметрах. Давайте разберем, что на нем изображено.</p>
+      
+      <!-- Картинка печи -->
+      <div class="visual-box" style="display: flex; justify-content: center;">
+        <img src="stove.png" alt="Чертеж печи" style="max-width: 100%; max-height: 400px; height: auto; border-radius: 8px;">
+      </div>
+
+      <p>На чертеже мы видим:</p>
+      <ul>
+        <li><strong>Ширина кожуха</strong> (внешней части) равна <b>36</b> (в сантиметрах).</li>
+        <li><strong>Высота прямой части</strong> (от основания до начала закругления) равна <b>53</b>.</li>
+        <li><strong>Общая высота печи</strong> — <b>61</b>.</li>
+        <li>Свод печи (верхняя часть) имеет форму дуги окружности. Нам нужно найти её радиус <b>R</b>.</li>
+      </ul>
+
+      <div class="callout">
+        <span class="callout-icon">🧠</span>
+        <div class="callout-body">
+          <span class="callout-title">Как подступиться к задаче?</span>
+          Если из общей высоты вычесть прямую часть, мы получим высоту свода (дуги): <b>61 - 53 = 8 см</b>.<br>
+          Ширина 36 см, значит, от центра до края ровно <b>18 см</b>.<br>
+          Соединив центр окружности, край свода и его вершину, мы получим прямоугольный треугольник, где гипотенуза — это радиус <b>R</b>.
+        </div>
+      </div>
+
+      <!-- Практика 3 -->
+      <div class="practice-box" id="practice-3">
+        <h3>✍️ Практика №3</h3>
+        <div class="question" data-topic="m3">
+          <p>1. Найдите высоту свода печи (закругленной части) в сантиметрах.</p>
+          <input type="text" class="input-answer" data-correct="8" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m3">
+          <p>2. Чему равна половина ширины кожуха печи в сантиметрах? (Для построения прямоугольного треугольника).</p>
+          <input type="text" class="input-answer" data-correct="18" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(3)">Проверить модуль 3</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 4: ПЕЧЬ (РАСЧЕТЫ) ================= -->
+    <article class="card reveal" id="module-4" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">4</span> Расчеты печи</h2>
+      <p>Когда мы разобрались с геометрией чертежа, мы можем найти радиус закругления. Используем теорему Пифагора.</p>
+      
+      <p>Пусть <b>R</b> — радиус окружности. Центр окружности находится ниже вершины свода. Расстояние от центра до вершины свода равно <b>R</b>. А расстояние от центра до основания свода равно <b>R - 8</b> (так как высота свода 8).</p>
+      
+      <p>Получаем уравнение:<br>
+      <span class="math">R² = 18² + (R - 8)²</span></p>
+      
+      <p>Раскрываем скобки:<br>
+      <span class="math">R² = 324 + R² - 16R + 64</span><br>
+      <span class="math">16R = 388</span><br>
+      <span class="math">R = 24,25</span></p>
+      
+      <p>Радиус свода печи равен <b>24,25 см</b>.</p>
+
+      <!-- Практика 4 -->
+      <div class="practice-box" id="practice-4">
+        <h3>✍️ Практика №4</h3>
+        <div class="question" data-topic="m4">
+          <p>1. Найдите радиус закругления свода печи (R) в сантиметрах, используя данные из прошлого модуля.</p>
+          <input type="text" class="input-answer" data-correct="24.25" placeholder="Введите число (через запятую или точку)">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question" data-topic="m4">
+          <p>2. Найдите площадь прямоугольной части (топки), если её высота равна 53, а ширина 36. Ответ дайте в см².</p>
+          <input type="text" class="input-answer" data-correct="1908" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(4)">Проверить модуль 4</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 5: ПОЛНЫЙ ФОРМАТ ОГЭ ================= -->
+    <article class="card reveal" id="module-5" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">5</span> Полный пример задания 1–5 (Формат ОГЭ)</h2>
+      <p>Закрепим материал на реальном экзаменационном блоке про шины.</p>
+
+      <div class="oge-exam-block">
+        <p>Автомобильное колесо, как правило, представляет из себя металлический диск с установленной на него резиновой шиной. Диаметр диска (дюймы) и размеры шины указаны в маркировке. Завод производит легковые автомобили определённой модели и устанавливает на них колёса с шинами маркировки <b>185/70 R14</b>.</p>
+        
+        <table class="oge-table">
+          <thead>
+            <tr>
+              <th>Шины</th>
+              <th>Ширина, мм</th>
+              <th>Отношение H к B, %</th>
+              <th>Диаметр, дюймы</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>175</td>
+              <td>65</td>
+              <td>14</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>185</td>
+              <td>70</td>
+              <td>14</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>195</td>
+              <td>60</td>
+              <td>15</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>1 дюйм = 25,4 мм.</p>
+      </div>
+
+      <!-- Практика 5 -->
+      <div class="practice-box" id="practice-5">
+        <h3>✍️ Практика №5 (Экзаменационный блок)</h3>
+        
+        <div class="question" data-topic="m5">
+          <p>1. Какой наибольший процент отношения высоты боковины к ширине можно установить на диск диаметром 14 дюймов? (Из таблицы найдите максимальное значение для 14 дюймов).</p>
+          <input type="text" class="input-answer" data-correct="70" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="question" data-topic="m5">
+          <p>2. На сколько миллиметров радиус колеса с шиной 195/60 R15 больше радиуса колеса с шиной 185/70 R14? (Ответ округлите до целых).</p>
+          <input type="text" class="input-answer" data-correct="10" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="question" data-topic="m5">
+          <p>3. Найдите диаметр колеса автомобиля, выходящего с завода (185/70 R14). Ответ дайте в миллиметрах.</p>
+          <input type="text" class="input-answer" data-correct="614.6" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="question" data-topic="m5">
+          <p>4. На сколько миллиметров увеличится диаметр колеса, если заменить заводские шины на 195/60 R15? (Ответ округлите до целых).</p>
+          <input type="text" class="input-answer" data-correct="21" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="question" data-topic="m5">
+          <p>5. Автомобиль едет со скоростью 60 км/ч. Сколько оборотов в минуту делает колесо с диаметром 614,6 мм? (Формула: Скорость в м/мин / Длину окружности. Длина = π·D, π≈3,14. Ответ округлите до целых).</p>
+          <input type="text" class="input-answer" data-correct="518" placeholder="Введите число оборотов">
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <button class="btn-check" onclick="checkModule(5)">Завершить обучение 🎉</button>
+      </div>
+    </article>
+
+    <!-- Навигация -->
+    <div class="lesson-nav">
+      <a href="oge-block-1.html" class="btn btn-outline">← К оглавлению</a>
+      <a href="oge-1-2-3.html" class="btn btn-primary" id="nextBtn" disabled style="opacity: 0.6;">Следующий подраздел →</a>
+    </div>
+
+  </main>
+
+  <script>
+    // Прогресс чтения
+    const progressBar = document.getElementById('readingProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(pct, 100) + '%';
+    });
+
+    // Анимация появления
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    // === ЛОГИКА МОДУЛЕЙ ===
+    let completedModules = new Set();
+
+    function normalizeInput(str) {
+      let val = str.trim().toLowerCase();
+      val = val.replace(/\s+/g, '');
+      val = val.replace(/,/g, '.');
+      return val;
+    }
+
+    function checkModule(moduleId) {
+      const practiceBox = document.getElementById(`practice-${moduleId}`);
+      const questions = practiceBox.querySelectorAll('.question');
+      let allCorrect = true;
+      let allAnswered = true;
+
+      questions.forEach(qBlock => {
+        const feedback = qBlock.querySelector('.quiz-feedback');
+        const textInput = qBlock.querySelector('.input-answer');
+        
+        feedback.textContent = '';
+        feedback.className = 'quiz-feedback';
+
+        if (textInput) {
+          if (textInput.value.trim() === '') {
+            allAnswered = false;
+            feedback.textContent = 'Введите ответ.';
+            feedback.classList.add('show', 'feedback-error');
+            return;
+          }
+          
+          const userVal = normalizeInput(textInput.value);
+          const correctVal = normalizeInput(textInput.dataset.correct);
+          
+          // Сравнение с учетом погрешности для задач, где требуется округление
+          let isCorrect = (userVal === correctVal);
+          
+          if (!isCorrect) {
+            const uNum = parseFloat(userVal);
+            const cNum = parseFloat(correctVal);
+            if (!isNaN(uNum) && !isNaN(cNum) && Math.abs(uNum - cNum) < 0.01) {
+               isCorrect = true;
+            }
+          }
+
+          if (isCorrect) {
+            textInput.style.borderColor = 'var(--mint)';
+            textInput.style.background = 'var(--mint-light)';
+            feedback.textContent = 'Верно!';
+            feedback.classList.add('show', 'feedback-success');
+          } else {
+            textInput.style.borderColor = 'var(--error)';
+            textInput.style.background = 'var(--error-light)';
+            feedback.textContent = `Ошибка. Правильный ответ: ${textInput.dataset.correct}`;
+            feedback.classList.add('show', 'feedback-error');
+            allCorrect = false;
+          }
+        }
+      });
+
+      if (!allAnswered) return;
+
+      if (allCorrect) {
+        completedModules.add(moduleId);
+        
+        const btn = practiceBox.querySelector('.btn-check');
+        btn.textContent = 'Модуль пройден ✓';
+        btn.disabled = true;
+        btn.style.background = 'var(--mint)';
+
+        document.getElementById(`pill-${moduleId}`).classList.add('done');
+        document.getElementById(`pill-${moduleId}`).classList.remove('active');
+
+        const nextModule = document.getElementById(`module-${moduleId + 1}`);
+        if (nextModule) {
+          nextModule.style.opacity = '1';
+          nextModule.style.pointerEvents = 'auto';
+          document.getElementById(`pill-${moduleId + 1}`).classList.add('active');
+          
+          setTimeout(() => {
+            nextModule.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 300);
+        }
+
+        if (completedModules.size === 5) {
+          const nextBtn = document.getElementById('nextBtn');
+          nextBtn.removeAttribute('disabled');
+          nextBtn.style.opacity = '1';
+          nextBtn.style.background = 'linear-gradient(135deg, var(--primary), var(--violet))';
+          
+          localStorage.setItem('oge-1-2-2-completed', 'true');
+        }
+      } else {
+        practiceBox.querySelector('.btn-check').textContent = 'Исправить ошибки';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('pill-1').classList.add('active');
+    });
+  </script>
+</body>
+</html>

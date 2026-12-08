@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f7fff" />
+  <title>Блок 0. Старт | МатематикаPro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= Переменные ================= */
+    :root {
+      --primary: #4f7fff; --primary-dark: #2d5be3; --primary-light: #eaf0ff;
+      --violet: #7c5cff; --violet-light: #f0ecff; --mint: #00c896; --mint-light: #e0fbf1;
+      --accent: #ff9f43; --accent-light: #fff3e2; --error: #ff5b6e; --error-light: #ffe8eb;
+      --bg: #f7f9fc; --surface: #ffffff; --text: #141a2e; --muted: #5a6678; --border: #e4e9f2;
+      --radius: 16px; --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(20,40,80,0.05); --shadow: 0 8px 28px rgba(20,40,80,0.08);
+      --font-body: "Inter", sans-serif; --font-head: "Unbounded", sans-serif;
+    }
+
+    /* ================= Базовые стили ================= */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.65; font-size: 17px; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: var(--font-head); margin: 0 0 16px; line-height: 1.2; }
+    h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; }
+    h2 { font-size: 20px; font-weight: 700; }
+    a { color: var(--primary); text-decoration: none; }
+    
+    .container { width: 100%; max-width: 940px; margin: 0 auto; padding: 0 20px; }
+
+    /* ================= Шапка ================= */
+    header.site-header { position: sticky; top: 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; padding: 14px 0; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; max-width: 940px; margin: 0 auto; padding: 0 20px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--text); }
+    .logo-mark { width: 34px; height: 34px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border-radius: 10px; display: grid; place-items: center; font-size: 18px; }
+    .logo-pro { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    
+    .header-right { display: flex; align-items: center; gap: 16px; }
+    .user-profile { display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; background: #fff; border: 1px solid var(--border); border-radius: 999px; cursor: pointer; box-shadow: var(--shadow-sm); }
+    .user-avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--primary-light); color: var(--primary); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+
+    /* ================= Breadcrumbs ================= */
+    .breadcrumbs-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .breadcrumbs { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .breadcrumbs a { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; transition: all .15s ease; }
+    .breadcrumbs a:hover { color: var(--primary); background: var(--primary-light); }
+    .breadcrumbs .sep { color: var(--border); font-weight: 700; }
+    .breadcrumbs .current { color: var(--text); font-weight: 600; padding: 4px 8px; }
+
+    /* ================= Заголовок блока ================= */
+    .block-header { padding: 48px 0 32px; }
+    .block-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-light); color: var(--primary-dark); padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; margin-bottom: 16px; }
+    .block-header p { color: var(--muted); font-size: 18px; max-width: 720px; margin: 0 0 24px; }
+
+    /* Прогресс блока */
+    .block-progress-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 20px; }
+    .block-progress-text { font-weight: 700; font-size: 15px; color: var(--text); white-space: nowrap; }
+    .progress-track { flex: 1; background: var(--border); height: 10px; border-radius: 99px; overflow: hidden; }
+    .progress-fill { background: linear-gradient(90deg, var(--primary), var(--violet)); height: 100%; width: 0%; border-radius: 99px; transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+    
+    /* ================= Список подразделов ================= */
+    .lessons-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 64px; }
+    
+    .lesson-card { 
+      display: flex; align-items: center; gap: 24px; background: var(--surface); 
+      border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px 30px; 
+      box-shadow: var(--shadow-sm); transition: all 0.2s ease; position: relative; overflow: hidden;
+      color: inherit; 
+    }
+    .lesson-card:hover:not(.locked) { transform: translateY(-2px); box-shadow: var(--shadow); border-color: #cbd5e1; }
+    
+    /* Индикатор слева */
+    .lesson-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--primary); }
+    .lesson-card.completed::before { background: var(--mint); }
+    .lesson-card.locked { opacity: 0.6; filter: grayscale(0.5); pointer-events: none; }
+    .lesson-card.locked::before { background: var(--border); }
+
+    .lesson-icon { width: 56px; height: 56px; border-radius: 14px; background: var(--primary-light); color: var(--primary); display: grid; place-items: center; font-size: 26px; flex-shrink: 0; }
+    .lesson-card.completed .lesson-icon { background: var(--mint-light); color: var(--mint); }
+    .lesson-card.locked .lesson-icon { background: var(--bg); color: var(--muted); }
+
+    .lesson-info { flex: 1; }
+    .lesson-info h3 { font-size: 19px; margin-bottom: 6px; color: var(--text); }
+    .lesson-info p { font-size: 14.5px; color: var(--muted); margin: 0; }
+    
+    .lesson-meta { display: flex; gap: 12px; margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .lesson-meta span { display: flex; align-items: center; gap: 4px; }
+
+    .lesson-action { flex-shrink: 0; }
+    
+    .btn-action { 
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; 
+      border-radius: 10px; font-weight: 700; font-size: 15px; transition: all 0.2s ease; border: 2px solid transparent;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; box-shadow: 0 4px 12px rgba(79,127,255,0.25); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(79,127,255,0.35); color: #fff; }
+    
+    .btn-outline { border-color: var(--border); color: var(--text); background: transparent; }
+    .btn-success { background: var(--mint-light); color: #00875f; border: 1px solid rgba(0, 200, 150, 0.3); }
+    .lesson-card:hover .btn-success { background: var(--mint); color: #fff; }
+
+    /* ================= Reveal ================= */
+    .reveal { opacity: 0; transform: translateY(20px); transition: all .5s cubic-bezier(.2,.8,.2,1); }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ================= Мобильная версия ================= */
+    @media (max-width: 768px) {
+      .lesson-card { flex-direction: column; align-items: flex-start; padding: 20px; gap: 16px; }
+      .lesson-action { width: 100%; }
+      .btn-action { width: 100%; }
+      .block-progress-wrap { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .progress-track { width: 100%; }
+    }
+    /* ================= Стиль для логотипа-картинки ================= */
+    .logo-img {
+      height: 38px; /* Высота под размер старого квадратика */
+      width: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 8px; /* Скругление, если нужно */
+    }
+    
+    /* Настройка для темного подвала (чтобы логотип не слился с фоном) */
+    footer .logo-img {
+      height: 42px;
+      background-color: #ffffff; /* Белая подложка */
+      padding: 4px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Логотип" class="logo-img">
+        <span>Математика<span class="logo-pro">Pro</span></span>
+      </a>
+      <div class="header-right">
+        <div class="user-profile" title="Личный кабинет" onclick="window.location.href='dashboard.html'">
+          <div class="user-avatar">А</div>
+          <span style="font-weight: 600; font-size: 14px;">Алексей</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="breadcrumbs-bar">
+    <div class="container">
+      <nav class="breadcrumbs">
+        <a href="dashboard.html">Личный кабинет</a>
+        <span class="sep">›</span>
+        <a href="#">ОГЭ</a>
+        <span class="sep">›</span>
+        <span class="current">Блок 0. Старт</span>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container">
+    
+    <!-- Заголовок блока -->
+    <div class="block-header reveal">
+      <span class="block-badge">ОГЭ · Блок 0</span>
+      <h1>Старт и знакомство с экзаменом</h1>
+      <p>Прежде чем решать уравнения, нужно понять правила игры. В этом блоке мы разберем структуру экзамена, научимся заполнять бланки и настроимся на продуктивную работу.</p>
+      
+      <!-- Прогресс по блоку -->
+      <div class="block-progress-wrap">
+        <div class="block-progress-text" id="progressText">Загрузка...</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div style="font-weight: 800; color: var(--primary);" id="progressPercent">0%</div>
+      </div>
+    </div>
+
+    <!-- Список уроков (Заполняется через JS) -->
+    <div class="lessons-list" id="lessonsContainer">
+      <!-- Карточки будут сгенерированы здесь -->
+    </div>
+
+  </main>
+
+  <script>
+    // Данные об уроках в этом блоке
+    const lessons = [
+      { 
+        id: 'oge-0-1-1', 
+        url: 'oge-0-1-1.html', 
+        title: '0.1.1. Структура КИМ ОГЭ и распределение времени', 
+        desc: 'Разберем, из чего состоит экзамен (Часть 1 и Часть 2) и как грамотно распределить 235 минут.',
+        icon: '📖', time: '5 мин', type: 'Теория + Тренажер'
+      },
+      { 
+        id: 'oge-0-1-2', 
+        url: 'oge-0-1-2.html', 
+        title: '0.1.2. Правила заполнения бланков', 
+        desc: 'Как не потерять баллы из-за неправильно написанной цифры. Разбор всех полей и типичных ошибок.',
+        icon: '📝', time: '7 мин', type: 'Теория + Практика'
+      },
+      { 
+        id: 'oge-0-1-3', 
+        url: 'oge-0-1-3.html', 
+        title: '0.1.3. Психология и тайм-менеджмент', 
+        desc: 'Как справляться с волнением на экзамене и что делать, если время поджимает.',
+        icon: '🧠', time: '5 мин', type: 'Теория'
+      }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('lessonsContainer');
+      const progressText = document.getElementById('progressText');
+      const progressFill = document.getElementById('progressFill');
+      const progressPercent = document.getElementById('progressPercent');
+
+      let completedCount = 0;
+      let previousCompleted = true; // Первый урок всегда доступен
+
+      // Проходимся по каждому уроку и проверяем его статус
+      lessons.forEach((lesson, index) => {
+        // Первый урок считаем пройденным по умолчанию (для теста)
+        // Для остальных проверяем localStorage
+        const isCompleted = lesson.id === 'oge-0-1-1' ? true : localStorage.getItem(`${lesson.id}-completed`) === 'true';
+        
+        if (isCompleted) completedCount++;
+
+        let cardClass = 'locked';
+        let actionHtml = '<span class="btn-action btn-outline" style="cursor: not-allowed;">🔒 Закрыто</span>';
+
+        if (isCompleted) {
+          cardClass = 'completed';
+          actionHtml = '<span class="btn-action btn-success">Повторить ✓</span>';
+        } else if (previousCompleted) {
+          cardClass = ''; // Активный
+          actionHtml = '<span class="btn-action btn-primary">Начать →</span>';
+        }
+
+        // Если урок заблокирован, не делаем его ссылкой
+        const tag = cardClass === 'locked' ? 'div' : 'a';
+        const href = cardClass === 'locked' ? '' : `href="${lesson.url}"`;
+
+        // Генерируем HTML карточки
+        const cardHTML = `
+          <${tag} ${href} class="lesson-card ${cardClass} reveal delay-${index + 1}">
+            <div class="lesson-icon">${lesson.icon}</div>
+            <div class="lesson-info">
+              <h3>${lesson.title}</h3>
+              <p>${lesson.desc}</p>
+              <div class="lesson-meta">
+                <span>⏱️ ${lesson.time}</span>
+                <span>🎯 ${lesson.type}</span>
+              </div>
+            </div>
+            <div class="lesson-action">
+              ${actionHtml}
+            </div>
+          </${tag}>
+        `;
+
+        container.innerHTML += cardHTML;
+
+        // Если текущий урок не пройден, следующий за ним будет заблокирован
+        if (!isCompleted) previousCompleted = false;
+      });
+
+      // Обновляем прогресс-бар
+      const total = lessons.length;
+      const percent = Math.round((completedCount / total) * 100);
+      
+      progressText.textContent = `Прогресс блока: ${completedCount} из ${total}`;
+      progressPercent.textContent = `${percent}%`;
+      
+      // Небольшая задержка для анимации заполнения полоски
+      setTimeout(() => {
+        progressFill.style.width = `${percent}%`;
+      }, 100);
+
+      // Запускаем анимацию появления
+      setTimeout(() => {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      }, 50);
+    });
+  </script>
+</body>
+</html>
