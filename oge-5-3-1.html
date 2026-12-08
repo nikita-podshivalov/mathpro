@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f7fff" />
+  <title>5.3.1. Векторы и клетчатая бумага | МатематикаPro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= Переменные ================= */
+    :root {
+      --primary: #4f7fff; --primary-dark: #2d5be3; --primary-light: #eaf0ff;
+      --violet: #7c5cff; --violet-light: #f0ecff; --mint: #00c896; --mint-light: #e0fbf1;
+      --accent: #ff9f43; --accent-light: #fff3e2; --error: #ff5b6e; --error-light: #ffe8eb;
+      --bg: #f7f9fc; --surface: #ffffff; --text: #141a2e; --muted: #5a6678; --border: #e4e9f2;
+      --radius: 16px; --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(20,40,80,0.05); --shadow: 0 8px 28px rgba(20,40,80,0.08); --shadow-lg: 0 20px 50px rgba(20,40,80,0.12);
+      --font-body: "Inter", sans-serif; --font-head: "Unbounded", sans-serif;
+    }
+
+    /* ================= Базовые стили ================= */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--font-body); color: var(--text); background: var(--bg); line-height: 1.65; font-size: 17px; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 16px; }
+    h1 { font-size: clamp(28px, 4vw, 40px); font-weight: 800; }
+    h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 700; }
+    h3 { font-size: 19px; font-weight: 600; }
+    p { margin: 0 0 14px; }
+    a { color: var(--primary); text-decoration: none; transition: color .15s ease; }
+    .container { width: 100%; max-width: 940px; margin: 0 auto; padding: 0 20px; }
+
+    /* ================= Логотип ================= */
+    .logo-img { height: 40px; width: 40px; object-fit: cover; border-radius: 50%; display: block; }
+    footer .logo-img { height: 46px; width: 46px; }
+
+    /* ================= Шапка ================= */
+    header.site-header { position: sticky; top: 0; background: rgba(255,255,255,0.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); z-index: 100; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 940px; margin: 0 auto; }
+    .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 700; font-size: 19px; color: var(--text); }
+    .logo-pro { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-ghost { color: var(--text); font-weight: 600; font-size: 15px; padding: 11px 18px; border-radius: 10px; transition: 0.2s; }
+    .btn-ghost:hover { background: var(--bg); color: var(--primary-dark); }
+
+    /* ================= Breadcrumbs ================= */
+    .breadcrumbs-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .breadcrumbs { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .breadcrumbs a { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; transition: all .15s ease; }
+    .breadcrumbs a:hover { color: var(--primary); background: var(--primary-light); }
+    .breadcrumbs .sep { color: var(--border); font-weight: 700; }
+    .breadcrumbs .current { color: var(--text); font-weight: 600; padding: 4px 8px; }
+
+    /* ================= Прогресс ================= */
+    .reading-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--primary), var(--violet)); z-index: 101; width: 0; transition: width .1s linear; }
+    .sticky-modules { position: sticky; top: 66px; background: var(--bg); z-index: 90; padding: 10px 0; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .modules-track { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .modules-track::-webkit-scrollbar { display: none; }
+    .module-pill { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; transition: all 0.3s; }
+    .module-pill.active { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+    .module-pill.done { background: var(--mint-light); color: #00875f; border-color: var(--mint); }
+
+    /* ================= Контент ================= */
+    .lesson-header { padding: 30px 0 20px; }
+    .lesson-tag { display: inline-flex; align-items: center; gap: 8px; background: var(--primary-light); color: var(--primary-dark); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 16px; }
+    .lesson-header h1 .num { background: linear-gradient(120deg, var(--primary), var(--violet)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .lesson-lead { color: var(--muted); font-size: 18px; max-width: 720px; }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm); margin-bottom: 24px; }
+    .card h2 { display: flex; align-items: center; gap: 12px; }
+    .card h2 .h2-num { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; font-family: var(--font-head); font-size: 15px; font-weight: 800; flex-shrink: 0; }
+
+    /* Стили для математических выражений */
+    .math { font-family: 'Times New Roman', serif; font-size: 19px; font-style: italic; line-height: 2; }
+    .formula-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px; text-align: center; font-size: 20px; margin: 16px 0; font-family: 'Times New Roman', serif; font-style: italic; }
+
+    /* Визуализация геометрии */
+    .visual-box { background: #fff; border: 2px solid var(--border); border-radius: var(--radius); padding: 20px; margin: 20px 0; text-align: center; overflow-x: auto; }
+    .visual-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+    /* Сетка для 2-х фигур */
+    .fig-grid { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 10px; }
+    .fig-item { flex: 1; min-width: 200px; text-align: center; }
+
+    /* ====== Чёрно-белые геометрические рисунки (как в 5-2-1) ====== */
+    .geo-shape  { fill: #fff; stroke: #000; stroke-width: 2; stroke-linejoin: round; }
+    .geo-special{ stroke: #000; stroke-width: 2; fill: none; stroke-linecap: round; }
+    .geo-mark   { stroke: #000; stroke-width: 1.6; fill: none; stroke-linecap: round; }
+    .geo-arc    { stroke: #000; stroke-width: 1.5; fill: none; }
+    .geo-dot    { fill: #000; }
+    .geo-label  { font-family: 'Times New Roman', serif; font-size: 18px; font-style: italic; font-weight: 700; fill: #000; }
+    .geo-annot  { font-family: 'Times New Roman', serif; font-size: 14px; font-style: italic; fill: #000; }
+    .geo-annot-sm { font-family: 'Times New Roman', serif; font-size: 11px; font-style: italic; fill: #000; }
+    .geo-tag    { font-family: 'Times New Roman', serif; font-size: 15px; font-style: italic; font-weight: 700; fill: #000; }
+
+    /* Callout */
+    .callout { margin-top: 24px; padding: 20px 22px; background: var(--accent-light); border: 1px solid #ffe2b8; border-radius: var(--radius); border-left: 4px solid var(--accent); display: flex; gap: 14px; }
+    .callout .callout-icon { font-size: 22px; flex-shrink: 0; }
+    .callout .callout-body { font-size: 15px; line-height: 1.6; }
+    .callout .callout-title { display: block; font-family: var(--font-head); font-weight: 700; font-size: 14px; color: #8a4a00; text-transform: uppercase; margin-bottom: 4px; }
+
+    /* ================= Практика ================= */
+    .practice-box { background: linear-gradient(160deg, #f4f7ff 0%, #ffffff 100%); border: 2px solid var(--primary-light); border-radius: var(--radius-lg); padding: 28px; margin-top: 32px; }
+    .practice-box h3 { color: var(--primary-dark); font-size: 18px; display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+    .question { background: var(--surface); padding: 20px; border-radius: var(--radius); margin-bottom: 16px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+    .question > p { font-weight: 600; margin-bottom: 12px; font-size: 16px; }
+
+    /* Поле ввода */
+    .input-answer { width: 100%; max-width: 300px; padding: 12px 16px; border-radius: 10px; border: 2px solid var(--border); font-size: 16px; font-family: inherit; transition: all 0.2s; }
+    .input-answer:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+
+    /* Варианты ответа */
+    .options { display: flex; flex-direction: column; gap: 10px; }
+    .option-label { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border: 2px solid var(--border); border-radius: 12px; cursor: pointer; font-size: 17px; background: #fff; transition: all 0.2s; line-height: 1.2; }
+    .option-label:hover { background: var(--bg); border-color: #c9d6ea; }
+    .option-label input[type="radio"] { width: 20px; height: 20px; accent-color: var(--primary); cursor: pointer; margin: 0; flex-shrink: 0; }
+    .option-label.correct { border-color: var(--mint); background: var(--mint-light); }
+    .option-label.incorrect { border-color: var(--error); background: var(--error-light); }
+
+    .quiz-feedback { margin-top: 10px; font-weight: 600; font-size: 14px; display: none; padding: 8px 12px; border-radius: 8px; }
+    .quiz-feedback.show { display: block; }
+    .feedback-success { color: #00875f; background: var(--mint-light); }
+    .feedback-error { color: #c92a2a; background: var(--error-light); }
+
+    .btn-check { background: var(--primary); color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; width: 100%; margin-top: 12px; }
+    .btn-check:hover { background: var(--primary-dark); }
+    .btn-check:disabled { background: var(--mint); cursor: default; }
+
+    /* ================= Навигация ================= */
+    .lesson-nav { display: flex; justify-content: space-between; gap: 16px; margin: 48px 0 64px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .btn { display: inline-flex; justify-content: center; align-items: center; padding: 14px 26px; border-radius: 12px; font-weight: 700; font-size: 16px; transition: all .2s; text-decoration: none; flex: 1; }
+    .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--border); }
+    .btn-outline:hover { background: var(--primary-light); border-color: var(--primary); }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), var(--violet)); color: #fff; border: 2px solid transparent; box-shadow: 0 4px 12px rgba(79,127,255,0.2); }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79,127,255,0.3); color: #fff; }
+    #nextBtn:disabled { background: #e4e9f2; color: #a5b1c6; cursor: not-allowed; box-shadow: none; }
+
+    /* ================= Reveal ================= */
+    .reveal { opacity: 0; transform: translateY(20px); transition: all .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Мобильная версия */
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+      .practice-box { padding: 20px; }
+      .lesson-nav { flex-direction: column-reverse; }
+      .option-label { font-size: 16px; padding: 12px 14px; }
+    }
+
+    /* Дроби */
+    .frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 4px; font-family: 'Times New Roman', serif; font-style: italic; font-size: 18px; line-height: 1.1; }
+    .frac-top { display: block; border-bottom: 1.5px solid var(--text); padding: 0 4px; }
+    .frac-bottom { display: block; padding: 0 4px; }
+  </style>
+</head>
+<body>
+
+  <div class="reading-progress" id="readingProgress"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">
+        <img src="logo.png" alt="Логотип" class="logo-img">
+        <span class="logo-text">Математика<span class="logo-pro">Pro</span></span>
+      </a>
+      <a href="dashboard.html" class="btn-ghost">В личный кабинет</a>
+    </div>
+  </header>
+
+  <div class="breadcrumbs-bar">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Хлебные крошки">
+        <a href="index.html">Главная</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="dashboard.html">Личный кабинет</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <a href="oge-block-5.html">Блок 5. Геометрия</a>
+        <span class="sep" aria-hidden="true">›</span>
+        <span class="current" aria-current="page">5.3.1. Векторы и клетчатая бумага</span>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Прогресс по модулям -->
+  <div class="sticky-modules">
+    <div class="container">
+      <div class="modules-track">
+        <div class="module-pill" id="pill-1">1. Понятие вектора</div>
+        <div class="module-pill" id="pill-2">2. Сложение векторов</div>
+        <div class="module-pill" id="pill-3">3. Вектор на клетках</div>
+        <div class="module-pill" id="pill-4">4. Формат ОГЭ №18</div>
+        <div class="module-pill" id="pill-5">5. Финальная практика</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <div class="lesson-header reveal">
+      <span class="lesson-tag">Блок 5. Геометрия</span>
+      <h1><span class="num">5.3.1.</span> Векторы и клетчатая бумага</h1>
+      <p class="lesson-lead">Разберем, что такое вектор, как складывать векторы и находить их длину на клетчатой бумаге. Эти навыки нужны для Заданий 18 и 19 ОГЭ.</p>
+    </div>
+
+    <!-- ================= МОДУЛЬ 1: ПОНЯТИЕ ВЕКТОРА ================= -->
+    <article class="card reveal" id="module-1">
+      <h2><span class="h2-num">1</span> Что такое вектор</h2>
+      <p><b>Вектор</b> — это направленный отрезок. У него есть начало, конец, длина (модуль) и направление. Вектор обозначают двумя буквами со стрелкой сверху: <span class="math">AB&#8407;</span>, или одной строчной: <span class="math">a&#8407;</span>.</p>
+
+      <p><b>Важно запомнить:</b></p>
+      <ul>
+        <li><b>Модуль вектора</b> |<span class="math">a&#8407;</span>| — это длина отрезка, без направления.</li>
+        <li>Два вектора <b>равны</b>, если они параллельны, одинаково направлены и имеют одинаковую длину.</li>
+        <li><b>Коллинеарные</b> векторы лежат на одной прямой или на параллельных прямых.</li>
+        <li>На клетчатой бумаге вектор удобно задавать «смещением»: сколько клеток вправо и сколько вверх нужно пройти из начала в конец.</li>
+      </ul>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Клетчатая бумага 10 на 6 и два равных вектора a и b, каждый смещается на 3 клетки вправо и 2 клетки вверх">
+          <defs>
+            <marker id="arr1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L9,3 L0,6 Z" fill="#000"/>
+            </marker>
+          </defs>
+          <!-- Клетчатая бумага: клетки 30 px, поле 300x180 -->
+          <g stroke="#c9d6ea" stroke-width="1">
+            <line x1="50" y1="40" x2="350" y2="40"/><line x1="50" y1="70" x2="350" y2="70"/>
+            <line x1="50" y1="100" x2="350" y2="100"/><line x1="50" y1="130" x2="350" y2="130"/>
+            <line x1="50" y1="160" x2="350" y2="160"/><line x1="50" y1="190" x2="350" y2="190"/>
+            <line x1="50" y1="220" x2="350" y2="220"/>
+            <line x1="50" y1="40" x2="50" y2="220"/><line x1="80" y1="40" x2="80" y2="220"/>
+            <line x1="110" y1="40" x2="110" y2="220"/><line x1="140" y1="40" x2="140" y2="220"/>
+            <line x1="170" y1="40" x2="170" y2="220"/><line x1="200" y1="40" x2="200" y2="220"/>
+            <line x1="230" y1="40" x2="230" y2="220"/><line x1="260" y1="40" x2="260" y2="220"/>
+            <line x1="290" y1="40" x2="290" y2="220"/><line x1="320" y1="40" x2="320" y2="220"/>
+            <line x1="350" y1="40" x2="350" y2="220"/>
+          </g>
+          <rect x="50" y="40" width="300" height="180" fill="none" stroke="#8fa3c4" stroke-width="1.5"/>
+
+          <!-- Вектор a: из (80,190) в (170,130): 3 вправо, 2 вверх -->
+          <line x1="80" y1="190" x2="170" y2="130" stroke="#000" stroke-width="2" marker-end="url(#arr1)"/>
+          <circle cx="80" cy="190" r="3.5" fill="#000"/>
+          <text x="66" y="205" class="geo-label" text-anchor="middle">A</text>
+          <text x="180" y="122" class="geo-tag" text-anchor="start">a&#8407;</text>
+
+          <!-- Вектор b: из (230,190) в (320,130): тот же сдвиг -->
+          <line x1="230" y1="190" x2="320" y2="130" stroke="#000" stroke-width="2" marker-end="url(#arr1)"/>
+          <circle cx="230" cy="190" r="3.5" fill="#000"/>
+          <text x="216" y="205" class="geo-label" text-anchor="middle">C</text>
+          <text x="330" y="122" class="geo-tag" text-anchor="start">b&#8407;</text>
+
+          <text x="200" y="30" class="geo-annot" text-anchor="middle">a = b: одинаковый сдвиг — 3 клетки вправо, 2 вверх</text>
+        </svg>
+      </div>
+
+      <div class="callout">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <span class="callout-title">Перенос вектора</span>
+          Вектор можно параллельно переносить в любое место клетки — он от этого не меняется. Поэтому на клетчатой бумаге важны не координаты начала, а <b>сдвиг</b>: «вправо на m, вверх на n».
+        </div>
+      </div>
+
+      <!-- Практика 1 -->
+      <div class="practice-box" id="practice-1">
+        <h3>✍️ Практика №1</h3>
+        <div class="question">
+          <p>1. Вектор AB имеет сдвиг «4 клетки вправо и 3 клетки вверх». Какой из векторов равен ему?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m1_q1" value="1"> вектор со сдвигом «4 влево и 3 вниз»</label>
+            <label class="option-label"><input type="radio" name="m1_q1" value="2" data-correct="true"> вектор со сдвигом «4 вправо и 3 вверх», начинающийся в другой точке</label>
+            <label class="option-label"><input type="radio" name="m1_q1" value="3"> вектор со сдвигом «3 вправо и 4 вверх»</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>2. Модуль вектора — это...</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m1_q2" value="1"> направление вектора</label>
+            <label class="option-label"><input type="radio" name="m1_q2" value="2"> координата его начала</label>
+            <label class="option-label"><input type="radio" name="m1_q2" value="3" data-correct="true"> длина вектора</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(1)">Проверить модуль 1</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 2: СКЛАДЫВАНИЕ ВЕКТОРОВ ================= -->
+    <article class="card reveal" id="module-2" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">2</span> Сложение и вычитание векторов</h2>
+      <p><b>Правило треугольника:</b> чтобы сложить два вектора, перенесем второй так, чтобы его начало совпало с концом первого. Тогда сумма — это вектор из начала первого в конец второго.</p>
+      <p><b>Правило параллелограмма:</b> если оба вектора отложены из одной точки, их сумма — диагональ построенного параллелограмма.</p>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Сложение векторов по правилу треугольника: вектор a из A в B, вектор b из B в C, сумма a+b является вектором AC">
+          <defs>
+            <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L9,3 L0,6 Z" fill="#000"/>
+            </marker>
+          </defs>
+          <!-- A(60,190), B(180,190), C(280,90) -->
+          <line x1="60" y1="190" x2="180" y2="190" stroke="#000" stroke-width="2" marker-end="url(#arr2)"/>
+          <line x1="180" y1="190" x2="280" y2="90" stroke="#000" stroke-width="2" marker-end="url(#arr2)"/>
+          <line x1="60" y1="190" x2="280" y2="90" stroke="#000" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr2)"/>
+
+          <circle cx="60" cy="190" r="3.5" fill="#000"/>
+          <circle cx="180" cy="190" r="3.5" fill="#000"/>
+          <circle cx="280" cy="90" r="3.5" fill="#000"/>
+
+          <text x="48" y="205" class="geo-label" text-anchor="middle">A</text>
+          <text x="180" y="212" class="geo-label" text-anchor="middle">B</text>
+          <text x="292" y="82" class="geo-label" text-anchor="middle">C</text>
+
+          <text x="120" y="178" class="geo-tag" text-anchor="middle">a&#8407;</text>
+          <text x="245" y="130" class="geo-tag" text-anchor="middle">b&#8407;</text>
+          <text x="150" y="120" class="geo-tag" text-anchor="middle">a + b&#8407;</text>
+        </svg>
+      </div>
+
+      <p><b>Вычитание:</b> <span class="math">a &minus; b</span>&#8407; = <span class="math">a + (&minus;b)</span>&#8407;, где &minus;<span class="math">b&#8407;</span> — вектор, противоположный <span class="math">b&#8407;</span> (та же длина, обратное направление). На клетках вычитать просто: из сдвига первого вектора вычитаем сдвиг второго.</p>
+
+      <div class="callout" style="background: var(--mint-light); border-color: #bce8d5; border-left-color: var(--mint);">
+        <span class="callout-icon">✨</span>
+        <div class="callout-body">
+          <span class="callout-title" style="color: #00875f;">Умножение на число</span>
+          Умножение вектора на число k меняет только его длину (в |k| раз). Если k &gt; 0 — направление то же, если k &lt; 0 — вектор разворачивается в обратную сторону.
+        </div>
+      </div>
+
+      <!-- Практика 2 -->
+      <div class="practice-box" id="practice-2">
+        <h3>✍️ Практика №2</h3>
+        <div class="question">
+          <p>1. По правилу треугольника вектор a идёт из точки A в точку B, а вектор b — из точки B в точку C. Чему равна сумма a + b?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m2_q1" value="1" data-correct="true"> вектору AC</label>
+            <label class="option-label"><input type="radio" name="m2_q1" value="2"> вектору CB</label>
+            <label class="option-label"><input type="radio" name="m2_q1" value="3"> вектору CA</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>2. Вектор a имеет сдвиг «2 клетки вправо и 1 клетка вверх». Чему равен сдвиг вектора 3a?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m2_q2" value="1"> «2 вправо и 3 вверх»</label>
+            <label class="option-label"><input type="radio" name="m2_q2" value="2" data-correct="true"> «6 вправо и 3 вверх»</label>
+            <label class="option-label"><input type="radio" name="m2_q2" value="3"> «5 вправо и 4 вверх»</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>3. Как выглядит вектор, противоположный данному?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m2_q3" value="1"> короче данного вдвое</label>
+            <label class="option-label"><input type="radio" name="m2_q3" value="2"> длиннее данного вдвое</label>
+            <label class="option-label"><input type="radio" name="m2_q3" value="3" data-correct="true"> той же длины, но направлен в обратную сторону</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(2)">Проверить модуль 2</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 3: ВЕКТОР НА КЛЕТКАХ ================= -->
+    <article class="card reveal" id="module-3" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">3</span> Длина вектора на клетчатой бумаге</h2>
+      <p>Если клетка — это 1 единица, то любой вектор можно замкнуть в прямоугольный треугольник: горизонтальный катет — сдвиг вправо, вертикальный катет — сдвиг вверх. Длину находим <b>по теореме Пифагора</b>.</p>
+
+      <div class="formula-box">
+        |a| = &radic;(m&sup2; + n&sup2;),&nbsp;&nbsp; где m — сдвиг по горизонтали, n — сдвиг по вертикали
+      </div>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Вектор со сдвигом 4 клетки вправо и 3 клетки вверх, замкнутый в прямоугольный треугольник с гипотенузой равной 5">
+          <defs>
+            <marker id="arr3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L9,3 L0,6 Z" fill="#000"/>
+            </marker>
+          </defs>
+          <!-- Клетки 30px: поле 300x180 -->
+          <g stroke="#c9d6ea" stroke-width="1">
+            <line x1="50" y1="40" x2="350" y2="40"/><line x1="50" y1="70" x2="350" y2="70"/>
+            <line x1="50" y1="100" x2="350" y2="100"/><line x1="50" y1="130" x2="350" y2="130"/>
+            <line x1="50" y1="160" x2="350" y2="160"/><line x1="50" y1="190" x2="350" y2="190"/>
+            <line x1="50" y1="220" x2="350" y2="220"/>
+            <line x1="50" y1="40" x2="50" y2="220"/><line x1="80" y1="40" x2="80" y2="220"/>
+            <line x1="110" y1="40" x2="110" y2="220"/><line x1="140" y1="40" x2="140" y2="220"/>
+            <line x1="170" y1="40" x2="170" y2="220"/><line x1="200" y1="40" x2="200" y2="220"/>
+            <line x1="230" y1="40" x2="230" y2="220"/><line x1="260" y1="40" x2="260" y2="220"/>
+            <line x1="290" y1="40" x2="290" y2="220"/><line x1="320" y1="40" x2="320" y2="220"/>
+            <line x1="350" y1="40" x2="350" y2="220"/>
+          </g>
+          <rect x="50" y="40" width="300" height="180" fill="none" stroke="#8fa3c4" stroke-width="1.5"/>
+
+          <!-- A(80,190), B(200,190), C(200,100) -->
+          <polygon points="80,190 200,190 200,100" fill="none" stroke="#000" stroke-width="1" stroke-dasharray="4 4"/>
+          <polyline points="190,190 190,180 200,180" fill="none" stroke="#000" stroke-width="1.6"/>
+
+          <line x1="80" y1="190" x2="200" y2="100" stroke="#000" stroke-width="2" marker-end="url(#arr3)"/>
+          <circle cx="80" cy="190" r="3.5" fill="#000"/>
+
+          <text x="66" y="205" class="geo-label" text-anchor="middle">A</text>
+          <text x="212" y="92" class="geo-label" text-anchor="middle">B</text>
+          <text x="140" y="207" class="geo-annot" text-anchor="middle">m = 4</text>
+          <text x="216" y="150" class="geo-annot" text-anchor="start">n = 3</text>
+          <text x="120" y="130" class="geo-tag" text-anchor="middle">a&#8407;</text>
+          <text x="255" y="60" class="geo-annot" text-anchor="start">|a| = &#8730;(4&#178;+3&#178;) = 5</text>
+        </svg>
+      </div>
+
+      <p><b>Типичные «клетчатые» длины:</b></p>
+      <ul>
+        <li>Сдвиг (3; 4) или (4; 3) → |a| = 5 (готовый египетский треугольник).</li>
+        <li>Сдвиг (6; 8) → |a| = 10.</li>
+        <li>Сдвиг (1; 1) → |a| = &radic;2, сдвиг (2; 1) → |a| = &radic;5 — ответ оставляем с корнем.</li>
+      </ul>
+
+      <div class="callout">
+        <span class="callout-icon">💡</span>
+        <div class="callout-body">
+          <span class="callout-title">Площади на клетках</span>
+          Рядом с векторами на ОГЭ любят спрашивать площадь фигуры на клетчатой бумаге. Площадь треугольника: <span class="math">S = <span class="frac"><span class="frac-top">1</span><span class="frac-bottom">2</span></span> · a · h</span> — половина произведения основания на высоту. Если фигура «косая» — достраивайте её до прямоугольника и вычитайте лишние треугольники.
+        </div>
+      </div>
+
+      <!-- Практика 3 -->
+      <div class="practice-box" id="practice-3">
+        <h3>✍️ Практика №3</h3>
+        <div class="question">
+          <p>1. Вектор на клетчатой бумаге имеет сдвиг «6 клеток вправо и 8 клеток вверх». Найдите его длину.</p>
+          <input type="text" class="input-answer" data-correct="10" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>2. Вектор имеет сдвиг «3 клетки вправо и 4 клетки вверх». Чему равен его модуль?</p>
+          <input type="text" class="input-answer" data-correct="5" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>3. Основание треугольника на клетчатой бумаге равно 6, высота, проведенная к нему, равна 4. Найдите площадь треугольника.</p>
+          <input type="text" class="input-answer" data-correct="12" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(3)">Проверить модуль 3</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 4: ФОРМАТ ОГЭ ================= -->
+    <article class="card reveal" id="module-4" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">4</span> Формат ОГЭ: Задания 18 и 19</h2>
+      <p>В <b>Задании 18</b> встречаются утверждения о векторах и треугольниках, в <b>Задании 19</b> — утверждения о четырехугольниках и многоугольниках на клетчатой бумаге. Нужно выбрать верные номера.</p>
+
+      <p><b>Алгоритм проверки утверждений:</b></p>
+      <ul>
+        <li>Не доверяйте рисунку «на глаз» — считайте по клеткам.</li>
+        <li>Сравнивая векторы, сравнивайте их сдвиги (вправо/вверх), а не место на рисунке.</li>
+        <li>Длину ищите через теорему Пифагора, площадь — через формулу или достраивание.</li>
+      </ul>
+
+      <p style="background: #fff; padding: 16px; border: 1px dashed var(--primary); border-radius: 8px;">
+        <b>Пример.</b> На клетчатой бумаге даны векторы: <span class="math">a&#8407;</span> со сдвигом (2; 3) и <span class="math">b&#8407;</span> со сдвигом (5; 1). Проверим утверждение: «сумма <span class="math">a + b</span>&#8407; имеет сдвиг (7; 4)».
+      </p>
+
+      <p><b>Решение:</b><br>
+      1) Складываем сдвиги по отдельности: по горизонтали 2 + 5 = 7.<br>
+      2) По вертикали 3 + 1 = 4.<br>
+      3) Получили сдвиг (7; 4) — утверждение <b>верно</b>.<br>
+      4) При желании найдем длину суммы: <span class="math">|a + b| = &#8730;(7&#178; + 4&#178;) = &#8730;65</span>.</p>
+
+      <!-- Практика 4 -->
+      <div class="practice-box" id="practice-4">
+        <h3>✍️ Практика №4</h3>
+        <div class="question">
+          <p>1. Вектор a имеет сдвиг (1; 2), вектор b — сдвиг (4; 1). Чему равен горизонтальный сдвиг суммы a + b?</p>
+          <input type="text" class="input-answer" data-correct="5" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>2. Вектор a со сдвигом (3; 2) и вектор b со сдвигом (3; 2) начинаются в разных точках клетки. Верно ли, что a = b?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m4_q2" value="1" data-correct="true"> Да, ведь векторы равны, если совпадают их сдвиги</label>
+            <label class="option-label"><input type="radio" name="m4_q2" value="2"> Нет, ведь они начинаются в разных точках</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>3. Вектор a имеет сдвиг (4; 0), вектор b — сдвиг (&minus;4; 0). Выберите верное утверждение.</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m4_q3" value="1"> Векторы a и b равны</label>
+            <label class="option-label"><input type="radio" name="m4_q3" value="2" data-correct="true"> Вектор b — противоположный к вектору a</label>
+            <label class="option-label"><input type="radio" name="m4_q3" value="3"> Векторы перпендикулярны</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(4)">Проверить модуль 4</button>
+      </div>
+    </article>
+
+    <!-- ================= МОДУЛЬ 5: ФИНАЛЬНАЯ ПРАКТИКА ================= -->
+    <article class="card reveal" id="module-5" style="opacity: 0.5; pointer-events: none;">
+      <h2><span class="h2-num">5</span> Финальная практика</h2>
+      <p>Соберем все навыки вместе: сдвиги, сложение, теорема Пифагора и площади на клетках.</p>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Треугольник ABC на клетчатой бумаге с основанием AC длиной 6 клеток и высотой 4 клетки, площадь равна 12">
+          <defs>
+            <marker id="arr5" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L9,3 L0,6 Z" fill="#000"/>
+            </marker>
+          </defs>
+          <!-- Клетки 30px: поле 300x180 -->
+          <g stroke="#c9d6ea" stroke-width="1">
+            <line x1="50" y1="40" x2="350" y2="40"/><line x1="50" y1="70" x2="350" y2="70"/>
+            <line x1="50" y1="100" x2="350" y2="100"/><line x1="50" y1="130" x2="350" y2="130"/>
+            <line x1="50" y1="160" x2="350" y2="160"/><line x1="50" y1="190" x2="350" y2="190"/>
+            <line x1="50" y1="220" x2="350" y2="220"/>
+            <line x1="50" y1="40" x2="50" y2="220"/><line x1="80" y1="40" x2="80" y2="220"/>
+            <line x1="110" y1="40" x2="110" y2="220"/><line x1="140" y1="40" x2="140" y2="220"/>
+            <line x1="170" y1="40" x2="170" y2="220"/><line x1="200" y1="40" x2="200" y2="220"/>
+            <line x1="230" y1="40" x2="230" y2="220"/><line x1="260" y1="40" x2="260" y2="220"/>
+            <line x1="290" y1="40" x2="290" y2="220"/><line x1="320" y1="40" x2="320" y2="220"/>
+            <line x1="350" y1="40" x2="350" y2="220"/>
+          </g>
+          <rect x="50" y="40" width="300" height="180" fill="none" stroke="#8fa3c4" stroke-width="1.5"/>
+
+          <!-- A(80,190), C(260,190), B(170,70) -->
+          <polygon points="80,190 260,190 170,70" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Высота из B -->
+          <line x1="170" y1="70" x2="170" y2="190" stroke="#000" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <polyline points="170,180 180,180 180,190" fill="none" stroke="#000" stroke-width="1.6"/>
+          <!-- Вектор AB -->
+          <line x1="80" y1="190" x2="170" y2="70" stroke="#000" stroke-width="2" marker-end="url(#arr5)"/>
+
+          <text x="66" y="205" class="geo-label" text-anchor="middle">A</text>
+          <text x="274" y="205" class="geo-label" text-anchor="middle">C</text>
+          <text x="170" y="58" class="geo-label" text-anchor="middle">B</text>
+          <text x="170" y="215" class="geo-annot" text-anchor="middle">AC = 6</text>
+          <text x="186" y="135" class="geo-annot" text-anchor="start">h = 4</text>
+        </svg>
+      </div>
+
+      <!-- Практика 5 -->
+      <div class="practice-box" id="practice-5">
+        <h3>✍️ Практика №5 (Финал)</h3>
+        <div class="question">
+          <p>1. Вектор a имеет сдвиг (5; 0), вектор b — сдвиг (0; 12). Найдите длину суммы a + b.</p>
+          <input type="text" class="input-answer" data-correct="13" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>2. На рисунке выше найдите площадь треугольника ABC (основание 6 клеток, высота 4 клетки).</p>
+          <input type="text" class="input-answer" data-correct="12" placeholder="Введите число">
+          <div class="quiz-feedback"></div>
+        </div>
+        <div class="question">
+          <p>3. Коллинеарны ли вектор a со сдвигом (2; 2) и вектор b со сдвигом (5; 1)?</p>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m5_q3" value="1"> Да, ведь они расположены рядом на клетках</label>
+            <label class="option-label"><input type="radio" name="m5_q3" value="2" data-correct="true"> Нет, их сдвиги не пропорциональны: 2:2 ≠ 5:1</label>
+            <label class="option-label"><input type="radio" name="m5_q3" value="3"> Да, ведь их разность равна (&minus;3; 1)</label>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+        <button class="btn-check" onclick="checkModule(5)">Завершить обучение 🎉</button>
+      </div>
+    </article>
+
+    <!-- Навигация -->
+    <div class="lesson-nav">
+      <a href="oge-5-2-2.html" class="btn btn-outline">← Предыдущий урок</a>
+      <a href="oge-5-4-1.html" class="btn btn-primary" id="nextBtn" disabled style="opacity: 0.6;">Следующий подраздел →</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer" style="background: #0d1426; color: #b8c4dd; padding: 32px 0; font-size: 14px;">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+      <div class="logo">
+        <img src="logo.png" alt="Логотип" class="logo-img">
+        <span class="logo-text" style="color:#fff;">Математика<span class="logo-pro">Pro</span></span>
+      </div>
+      <p style="margin: 0; color: #8fa3c4;">© 2024 МатематикаPro. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Прогресс чтения
+    const progressBar = document.getElementById('readingProgress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(pct, 100) + '%';
+    });
+
+    // Анимация появления
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    // === ПЕРЕМЕШИВАНИЕ ВАРИАНТОВ ОТВЕТОВ ===
+    function shuffleOptions() {
+      const optionsContainers = document.querySelectorAll('.options');
+      optionsContainers.forEach(container => {
+        const options = Array.from(container.children);
+        for (let i = options.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [options[i], options[j]] = [options[j], options[i]];
+        }
+        container.innerHTML = '';
+        options.forEach(option => container.appendChild(option));
+      });
+    }
+    document.addEventListener('DOMContentLoaded', shuffleOptions);
+
+    // === ЛОГИКА МОДУЛЕЙ ===
+    let completedModules = new Set();
+
+    function checkModule(moduleId) {
+      const practiceBox = document.getElementById(`practice-${moduleId}`);
+      const questions = practiceBox.querySelectorAll('.question');
+      let allCorrect = true;
+      let allAnswered = true;
+
+      questions.forEach(qBlock => {
+        const feedback = qBlock.querySelector('.quiz-feedback');
+        const textInput = qBlock.querySelector('.input-answer');
+        const radios = qBlock.querySelectorAll('input[type="radio"]');
+
+        feedback.textContent = '';
+        feedback.className = 'quiz-feedback';
+
+        if (textInput) {
+          if (textInput.value.trim() === '') {
+            allAnswered = false;
+            feedback.textContent = 'Введите ответ.';
+            feedback.classList.add('show', 'feedback-error');
+            return;
+          }
+
+          const userVal = textInput.value.trim().replace(',', '.');
+          const correctVal = textInput.dataset.correct;
+
+          let isCorrect = (userVal === correctVal);
+          if (!isCorrect) {
+            const uNum = parseFloat(userVal);
+            const cNum = parseFloat(correctVal);
+            if (!isNaN(uNum) && !isNaN(cNum) && Math.abs(uNum - cNum) < 0.01) {
+               isCorrect = true;
+            }
+          }
+
+          if (isCorrect) {
+            textInput.style.borderColor = 'var(--mint)';
+            textInput.style.background = 'var(--mint-light)';
+            feedback.textContent = 'Верно!';
+            feedback.classList.add('show', 'feedback-success');
+          } else {
+            textInput.style.borderColor = 'var(--error)';
+            textInput.style.background = 'var(--error-light)';
+            feedback.textContent = `Ошибка. Правильный ответ: ${correctVal}`;
+            feedback.classList.add('show', 'feedback-error');
+            allCorrect = false;
+          }
+        } else if (radios.length > 0) {
+          let selected = null;
+          radios.forEach(r => {
+            if (r.checked) selected = r;
+            r.closest('.option-label').classList.remove('correct', 'incorrect');
+          });
+
+          if (!selected) {
+            allAnswered = false;
+            feedback.textContent = 'Выберите вариант ответа.';
+            feedback.classList.add('show', 'feedback-error');
+            return;
+          }
+
+          if (selected.dataset.correct === 'true') {
+            selected.closest('.option-label').classList.add('correct');
+            feedback.textContent = 'Верно!';
+            feedback.classList.add('show', 'feedback-success');
+          } else {
+            selected.closest('.option-label').classList.add('incorrect');
+            feedback.textContent = 'Ошибка. Попробуйте еще раз.';
+            feedback.classList.add('show', 'feedback-error');
+            allCorrect = false;
+
+            radios.forEach(r => {
+              if (r.dataset.correct === 'true') {
+                r.closest('.option-label').classList.add('correct');
+              }
+            });
+          }
+        }
+      });
+
+      if (!allAnswered) return;
+
+      if (allCorrect) {
+        completedModules.add(moduleId);
+
+        const btn = practiceBox.querySelector('.btn-check');
+        btn.textContent = 'Модуль пройден ✓';
+        btn.disabled = true;
+        btn.style.background = 'var(--mint)';
+
+        document.getElementById(`pill-${moduleId}`).classList.add('done');
+        document.getElementById(`pill-${moduleId}`).classList.remove('active');
+
+        const nextModule = document.getElementById(`module-${moduleId + 1}`);
+        if (nextModule) {
+          nextModule.style.opacity = '1';
+          nextModule.style.pointerEvents = 'auto';
+          document.getElementById(`pill-${moduleId + 1}`).classList.add('active');
+
+          setTimeout(() => {
+            nextModule.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 300);
+        }
+
+        if (completedModules.size === 5) {
+          const nextBtn = document.getElementById('nextBtn');
+          nextBtn.removeAttribute('disabled');
+          nextBtn.style.opacity = '1';
+          nextBtn.style.background = 'linear-gradient(135deg, var(--primary), var(--violet))';
+
+          localStorage.setItem('oge-5-3-1-completed', 'true');
+        }
+      } else {
+        practiceBox.querySelector('.btn-check').textContent = 'Исправить ошибки';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('pill-1').classList.add('active');
+    });
+  </script>
+</body>
+</html>
